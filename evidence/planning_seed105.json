@@ -1,0 +1,7011 @@
+{
+  "results": {
+    "pure_bc": [
+      {
+        "scene": 1340000,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "06bff7bf23c2e651fbebd5848c4fe097648c844bbd26dd9468945b24e10fca72",
+        "action_hash": "bc228771ac6ce342a335e173d78b55d3beb6bcfe0a82f6082e9947093df53619",
+        "steps": 253,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          69,
+          14,
+          14,
+          24,
+          132
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340001,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "8840ff9dc3a64e5825ca27e6deb5ff677d9c192b03cd4dc960c374b23df7b681",
+        "action_hash": "2eef68e5c5ac3f8ee2c75c6648eca986f6b398d511f4f033eb37c74aa44c2691",
+        "steps": 153,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          29,
+          44,
+          13,
+          36,
+          31
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340002,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "903a220fdcbb15d471e639648976f248a8141358cc5dcc4e1e4fba0eb0f9d7e3",
+        "action_hash": "50802f23788cfd0e9333e588f8d3930ac5b0237a98282b29825b23ab479549af",
+        "steps": 203,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          42,
+          19,
+          14,
+          25,
+          103
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340003,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "0f89d68dcf69069777caac1a3fb69563defccbe189edcc2bc5d60b6cd7e67047",
+        "action_hash": "1c683780defd31d47ca414026b90188009bf0661494cf7f0ac69a49fb7b2d9e5",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          72,
+          34,
+          15,
+          71,
+          208
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340004,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "789691f8dc2c1cab58ab6c0fa1e27e2f17a005778f83bd496f581f1c0adcfa48",
+        "action_hash": "716e50df597def3c622613ce4a8f3a236248d9ba83cd9e48bc3f4ffba685f2fb",
+        "steps": 158,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          33,
+          33,
+          16,
+          30,
+          46
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340005,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "89155488e03376b9f83133f4dde07df93fd55eef41028293cc39c80195876661",
+        "action_hash": "b6bec579a20eb29cbaa53dc672346fe365432d3b45bb2c6721e7efd5d902ebbf",
+        "steps": 122,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          39,
+          21,
+          16,
+          19,
+          27
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340006,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "793761ba5960e71c428d38077edbd1e0d695993f258304a4b65c0e9d9923b666",
+        "action_hash": "8c1862e321bcdc2685fb3c15131e770be35d5d1673dbcbfd6cd4198ea5a8b902",
+        "steps": 180,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          49,
+          46,
+          16,
+          46,
+          23
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340007,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "19827f0bd011d223e73685b33baf61b14e278e945fe5deb61562d606d9062dfd",
+        "action_hash": "cb34af79f27b8688b46544a7da8afe5ef7f7d5f1311e4e480659e53abeb8cc0b",
+        "steps": 121,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          36,
+          23,
+          18,
+          17,
+          27
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340008,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "b3bc8602971a11c303fe8245303c4ae52a4c77c6c848aa795893a28818ca06dc",
+        "action_hash": "04df50a178d74a6dff10a85fad8f0cd44857d4853738754723f671ece9b355a6",
+        "steps": 127,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          38,
+          22,
+          19,
+          22,
+          26
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340009,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "782a040a960c7442661ffeb2bc73f5d6657b3db127b13d5117bdd804a8d11f23",
+        "action_hash": "5a2cde0a9463f9aeb11005fdb14b45b2bf5da2175b578d27c634292621803ac7",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340010,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "7b8164f7c479ba767fc793960e2a03baf4a256588b24d3ceee015e0d718dde5d",
+        "action_hash": "7cf51dc85bd571483db798367355d657edfae8d4f60c02e3996f04ff3100f36c",
+        "steps": 211,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          47,
+          36,
+          14,
+          91,
+          23
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340011,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "a1e1a094c0387e3d14ebe68ac1c43e9a5d96d4368abdb6fbc559145909ef4964",
+        "action_hash": "251c068e355087ebfada854fa5783c63129297bf20cd4ac3d96e566a93c9c79a",
+        "steps": 147,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          44,
+          37,
+          15,
+          19,
+          32
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340012,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "b5408e0f8acb0df3d6e226891726159654147226c83f946f288f24e9125695dc",
+        "action_hash": "037e92a78fb22e90484b093b7b018358c645ae9de2fb745bd4a83dc2f8d676a9",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          54,
+          29,
+          14,
+          303,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340013,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "fdcf35ea796abdfd1bd2bae0708d99ac6f5519d35e855219ccfbe3b87d19c477",
+        "action_hash": "b9922c9e408830006fdc36606ffa8a8d5d6d80532a473dcc773a7d3931ee266b",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          52,
+          22,
+          15,
+          114,
+          197
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340014,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d571f7703f4c3a734835bf4569125cba3018b26b87b7fe02073a80da50cb0729",
+        "action_hash": "6872de67e027373d8bf6a17707d93ac8a9b7f2c71ed6f99a5bdecf0b104e59e2",
+        "steps": 288,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          31,
+          40,
+          15,
+          73,
+          129
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340015,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "af2636ac641f4c7557f27f07309d410a740f82a646a84970ce4723a94d9a77ad",
+        "action_hash": "cdf93937f421af3735a30355c94b57da5d0013f21c2cfdaacb4ee9013381406d",
+        "steps": 168,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          30,
+          34,
+          16,
+          30,
+          58
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340016,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "365bf64ee383d8225e73642a87dd2c85d46c85d684cba8b79ec5ebb7d3e7141a",
+        "action_hash": "15d76845abbb491a53b9cb968772faf28753b18753ab38e6098a88ec2cf5d5ee",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          38,
+          24,
+          19,
+          30,
+          289
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340017,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2ba301b7765debddeee9cf1d278d247e1a20d49a99b9799d3ec6a0a97b540f6e",
+        "action_hash": "234eb8d0c14e61a27a33de331da80c08aafa85269d699204bb711afd83552814",
+        "steps": 157,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          32,
+          30,
+          16,
+          28,
+          51
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340018,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "8a2c9166f8c5852beac8a4c1744094c35e9b753a533f28b83c8d09f41e9e0a9e",
+        "action_hash": "71bcf76f44838966f5301e99efa24a3290b75f7068e501075e04a92db12154e0",
+        "steps": 362,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          48,
+          48,
+          29,
+          206,
+          31
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340019,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e01a4b59ec79ba56d36394c184bbb86b7e721768d6f0ff261847c9633f829955",
+        "action_hash": "1a62d8a346d81a771a059f19914b6df49db008b5aaad3d7f13c9902c48996c9f",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          52,
+          12,
+          14,
+          70,
+          252
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340020,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "fa4fe975cccb121b0923fef19dff672aa85cfe8a5856edd5bb04978f5469103a",
+        "action_hash": "2419800ce1d0d403044eb2057ad5cc8d1e0894bb53c6aa5752c1ea486f52e4b9",
+        "steps": 129,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          41,
+          19,
+          17,
+          21,
+          31
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340021,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "f8fcc5d683cdf8dd2196b195f1f6ae7f8f2529d32bfa2a4fbde7f3aaca74771f",
+        "action_hash": "7edbd32c3d94da52096cce6bcae0b8b98c19eed50a672572fb48943323bed776",
+        "steps": 161,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          39,
+          43,
+          14,
+          41,
+          24
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340022,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "09be00c19df1e6a423d084748f36b0957af921922cdc84e504634b25a09bcb34",
+        "action_hash": "26c09087e2bb8f5e52cb94a6ff4808984bae6ab7b3ec84928d7542da4eaacaec",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340023,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "fa3e5c51e9f907e7d6d3abe575a55e7d0914183e440f445ffbd30d9b08c7ad73",
+        "action_hash": "02766ea9aa3a955c105108cd3bfad700488e336219e3a877cd48f75e44e576ae",
+        "steps": 166,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          63,
+          33,
+          16,
+          19,
+          35
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340024,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "80d706aa2466b7ca980a8e96890746c4f441f68855dac74706c43a345c1cdb55",
+        "action_hash": "80970f8bcb3b966f731d7eb2c47fbc5e4921a39cc38126f9f93613e124cc9f56",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          142,
+          17,
+          19,
+          222,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340025,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d76572a68d286312a37ed1648dab904396704229fc9de3858c00b4fe956192dd",
+        "action_hash": "3703c77021adfd4efb5f1527393717cf00ddc28d49578cf8d985e70c7ee8be43",
+        "steps": 185,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          32,
+          34,
+          24,
+          19,
+          76
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340026,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "8c2ff4213d92981b4418927563d88c7e2a32cd347360274865121d46db205a06",
+        "action_hash": "4dbb5bd1b23423d5c031c47a812c3bdfa4782af640af908d5dde70913ecab4d9",
+        "steps": 203,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          116,
+          21,
+          21,
+          12,
+          33
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340027,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "9e44c1e7fc6457d5fa36213c61cbe70bd6b2cfec1c3e4d62e8016a1807dee8a8",
+        "action_hash": "2067cd95e89847d52248b564afd184b865e74e36f2f506cead3114a2f9c50b7f",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340028,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "8633d960dce24dbbf331c68e479dfa4ccc4204c9b9bfe064c7e165bc730443ee",
+        "action_hash": "a35e3249a6142033a3daa40ff23ed41d2fde67277431fbab2eac2c9d621f73ef",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          54,
+          31,
+          16,
+          14,
+          285
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340029,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "e4a36a45be6179ae61e0d32c13659752f22a4a224c796a664df5c0ae98c84efa",
+        "action_hash": "f55a2bf9c33d8b0ca5377a2f41b59eca3161c1cec457a58abad7ca9411eda55d",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340030,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "98cbba7b62784cc4c87d2f99910ee72c62eb3c986724c38c9f20fe1d4e5a97d4",
+        "action_hash": "bdf2e3a512bb586d5643415d4740ed03253e404ed06d55b0c97a0281810f2bea",
+        "steps": 153,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          59,
+          24,
+          15,
+          20,
+          35
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340031,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "b016a28bdd9c402c1b8a1881385414a2bf8f787a6abb35dd7333dddc97715108",
+        "action_hash": "e8066721e3133de0daaac89b1b9c54ca9bde34dfb8eae3576c1c59dfe42e6215",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          51,
+          29,
+          16,
+          12,
+          292
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340032,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "38c93342964700a721775801c72674df2d2e7b915ae81281d1b3148a93c4da85",
+        "action_hash": "29c1270c71d3711c7a5bb7022ff87306f6da69991b717821ede8530b99b56eee",
+        "steps": 129,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          43,
+          24,
+          18,
+          18,
+          26
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340033,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e55f05509f5f1cb3be8e17fc065386b6002e88b2942032acfaee8b04c18a3bce",
+        "action_hash": "01950f05616d22087dff72874c15345d43442e9cee4b28a7f61a9c38c790901f",
+        "steps": 150,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          34,
+          44,
+          20,
+          16,
+          36
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340034,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "82879cbf4a4d79cd6ca7b1675d23f6932598c04a369d7d2ce5eadd18b08a3163",
+        "action_hash": "e6767bef39e6cd41cf867fae8ecab5e17ff6fdb887b68fd3f24cc1dcdd07cb60",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          47,
+          258,
+          17,
+          47,
+          31
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340035,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e9a924302208c12a0178c16fc5283ed8fd487871eac2ec1dd94ee7a39e4116fa",
+        "action_hash": "b9d909493ad011d497823a0c345dfbeb96c48cc73d0a2981f414af971d34a803",
+        "steps": 162,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          33,
+          21,
+          19,
+          69,
+          20
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340036,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "fff54072825eee0a2272e5387003824a904b741c69f39b5d4255b744fd4a7b35",
+        "action_hash": "f939bacc52f5d42510c6555d452ba4caa2340c033a61ee9f3ed0a1d717687785",
+        "steps": 127,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          41,
+          19,
+          15,
+          21,
+          31
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340037,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "24acfae42f9a79c4ad50e221391aab8f1b2c6208ebd586608474c497ed641ca1",
+        "action_hash": "59434fa0f8828a3ec5bb071390f3e95b6b1994cf46be2d158ec44579214c77e2",
+        "steps": 157,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          49,
+          21,
+          22,
+          37,
+          28
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340038,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "2e34e1a3b84281304967783f1cef55739f6afdb0682e0f816bf15a52f601240b",
+        "action_hash": "9d4a2e38de556b839c6302faace1abd39223b2852a96f7625d2211db9b3ba8ba",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          52,
+          348,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340039,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d8be14cbe43beb5d9ffec5ec3a2e9b133cb7731fc0162cda2fe1f695b289582c",
+        "action_hash": "459484ab461f16e2099efcf429a397f9e81091a6c3a969c86962f156081cbbac",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          35,
+          23,
+          20,
+          20,
+          302
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340040,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "c8d0200b97ed239180801294951c28b75e0557c33f33f580fcc21db17c69bc59",
+        "action_hash": "715edede6e38b41c793d32443ea3031bb7c6356e4139ea4fe1a34511a584858e",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          43,
+          39,
+          18,
+          57,
+          243
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340041,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "5d2081f9d0f7c50c6d1d656ab1736b2413e90a815d1f200484cd2af3c37e5ac3",
+        "action_hash": "1e6fb6e80074f99ce10e95550ca42d872d054d7e5dd36565bfdec806653e5419",
+        "steps": 155,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          32,
+          44,
+          15,
+          44,
+          20
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340042,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d6c1d50b23935f8c7a01fdfd9b71fbd5ee6fda3850d4f5644b49005258240da6",
+        "action_hash": "4a49dd28f74f18be933360c194c5c41b3f6b6546d24c6a10e7f3ed4119729e17",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          44,
+          41,
+          16,
+          47,
+          252
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340043,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d007acd417fba155f670ba241f1665dde9c64fd6b99397138755459f1ecf111d",
+        "action_hash": "a3253d9586e0df0623f9ce4e1a99769d2f70e241f1e2b1db7fe56f1b67c19d5a",
+        "steps": 132,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          35,
+          26,
+          18,
+          36,
+          17
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340044,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "ed8d82ac2660e18c0a0ef6447fa37b90a681397f4a8f75c1f751689dd6a3cdc1",
+        "action_hash": "f6c4404d910363c3d3016565f762c183c6413bcf328ac83ef2d2b67c10da0aef",
+        "steps": 142,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          52,
+          15,
+          20,
+          18,
+          37
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340045,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "74a5c4bb6de89a514ffe9a3ba6811520dc331259d0788e86656981e3e73bf622",
+        "action_hash": "0dec739ee658e686f6879ef7726c037d2ad30953d5cfb40fd54242d36e56c029",
+        "steps": 125,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          41,
+          22,
+          13,
+          22,
+          27
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340046,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "01f99d0b7517d691d26bb6c40426204e5734fb91d1879c2eaafc9cc326f2bf3a",
+        "action_hash": "a74954a443c5cd6a478c59fad8304b79c8387464d508fab383c94d1514ef43e0",
+        "steps": 176,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          47,
+          45,
+          14,
+          49,
+          21
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340047,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2bd1e3d1c7c846bccee5853da2e81ab3e17db2cb05e1b84056d672444a4322e8",
+        "action_hash": "eed86b1e0c77ae16e01658c41b627e83733e574415d427a2c0981e3742fbd948",
+        "steps": 158,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          51,
+          20,
+          15,
+          21,
+          51
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340048,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "4634276099ad8c680364cc4a29689ea07c0064b5c95da36b3321a36943214bfb",
+        "action_hash": "4e4ce8dbbd4d3d4b5ff1e453b2dd8af7057f941004c78a7330e8f9e4d152fee5",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          35,
+          349,
+          16,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340049,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d5e0d62ec994eb4a745d4246780f1dd70edf2a08336b70a6ba72e87572ae9566",
+        "action_hash": "4dbf1088cfc6f9ec5d8ff8aa982eefe6233052219c80330bcde1db6059c82809",
+        "steps": 138,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          37,
+          18,
+          14,
+          28,
+          41
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340050,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "764e5d26748979a1a8368efd94815a8b951d06d6c8d1ef516fac8e13ac1d50e7",
+        "action_hash": "33ceed0a27a065a632de066d37cd3a1fd7ceb199c2f4fd4c8546c0a94767b62d",
+        "steps": 155,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          49,
+          15,
+          17,
+          21,
+          53
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340051,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2d7362fdee558acdef522c1911af64d417bd2f4499b2ae3f8473eee084146d15",
+        "action_hash": "4b37a7143ffdca23c61fdde8627ed3227e314368fe2cf868a46c891ec3043d55",
+        "steps": 143,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          30,
+          25,
+          18,
+          26,
+          44
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340052,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "d6e9d26238c37b89c1582770d75e1942b51e8fba1fb998315252ed0f78a51f7e",
+        "action_hash": "546a6fefad5a87c146f7ccc33bc9d1fbe9abf57b25960259007910d56a102c36",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          40,
+          20,
+          16,
+          324,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340053,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "ad90c69c132c986340f17055f161efdd59a403dc3dbdc6856971dda2963faff6",
+        "action_hash": "b8e71adab601ab2adfc907e37d28af3cc8792013e693a9c0c5d4891ce84bd2d8",
+        "steps": 181,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          59,
+          25,
+          15,
+          9,
+          73
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340054,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "7b3d6a8871ee0553787ed8fc06f3b0e432e8459d825061eb10152450ea23215d",
+        "action_hash": "9317bbcdbc7130a1c62adf467dadff96f3a97fadd327ac6843e36c97c123a760",
+        "steps": 153,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          43,
+          18,
+          19,
+          5,
+          68
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340055,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "14f71ae2b50ac44f4cd87751b6849708c8baaa55a90d17daa35e5488b2d49347",
+        "action_hash": "ec36673d66dd367c7b3a3b6032f747dd93d93e3754604062ac8113d6cdc0bb18",
+        "steps": 171,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          42,
+          45,
+          13,
+          38,
+          33
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340056,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "cd7549d412297b7b21d5373992bc3aedbee250d8672038b51726dd284a2bfd7a",
+        "action_hash": "175e3680b8da44933ff747df0766a0397b10bc7b8feeb02860627acbbf881c16",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          39,
+          36,
+          28,
+          36,
+          261
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340057,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e6f061a85e16d193e1d5a8ef9074f024f61db3a4e99d0386ce5e35c8f4dcbd29",
+        "action_hash": "1e39c40523974dd84bc8e35bae0e3e96f1b96dfca609141f184e6d7fee68b225",
+        "steps": 154,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          50,
+          28,
+          15,
+          21,
+          40
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340058,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "353deab7cd23e40239911f61058e5c9ef8ca9fa20192c3c00bf1ef76bc1abdee",
+        "action_hash": "16fd3b716de8f8e07d88289b6de56b981579727beed4a5e090d3074745932594",
+        "steps": 157,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          33,
+          33,
+          15,
+          32,
+          44
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340059,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "630c8428d49427467df15e17085525054938baabc8815c99a56c18869b09b7ae",
+        "action_hash": "1abb4977bf86fd34b57d733c36c300f04c79ca933018b75a5784a93e49b7d627",
+        "steps": 258,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          42,
+          44,
+          13,
+          115,
+          44
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340060,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2acaabbf0002e04f3fb1500bbd71ddd3e4659c076979467a7a0ae91d47d9576c",
+        "action_hash": "23cca2f492249644f128d6ccdb53b64088499023d053aef2b1e578a1778e0e65",
+        "steps": 396,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          140,
+          152,
+          14,
+          61,
+          29
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340061,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "bac8e4e9e87a358bad9379cfc30f1090f434452fae2caad80c568931bac8aa1f",
+        "action_hash": "c37339612bc816d3481c83fade296a1def305bd73c86182826ff52d9dcb69130",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          57,
+          30,
+          15,
+          34,
+          264
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340062,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d983732fbf13c2e19fe1a9fd679ee65f89d67f6bfa1412cc014072e609f3a816",
+        "action_hash": "1e7403c7abfbf749d279727bb4149af5a15497c6cbc4378c0709e46bb8691f05",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          44,
+          86,
+          12,
+          12,
+          246
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340063,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "d22e3ff33c9f4a183f4d17bb437e74b489b3e36b25af76a7766a07704d5c9b46",
+        "action_hash": "5fbf265ac4790ba41d143fca4a446377739288556ccd9a561646086df444de05",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          50,
+          17,
+          15,
+          318,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340064,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "68f8263c2ecd216e8c3838961a926a7f31c339312eeedb973081b47b7ccb88ed",
+        "action_hash": "5eab0ba421e937e00e383bff8af4b7dd54cfcd2578eb7066b19fb53df3a2e38d",
+        "steps": 208,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          45,
+          37,
+          15,
+          10,
+          101
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340065,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "07c245fa593294c94da1f90dd22ea70eadff17e878c5b28e9401fce3469248eb",
+        "action_hash": "b94e394e04492f45b89aa0c2814e0d7d9f02a654e8d661dfa099674033f0cb6b",
+        "steps": 161,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          38,
+          25,
+          18,
+          34,
+          46
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340066,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "2baafcc877bb8a217a7e8b1ab295ccee36990e6423d85e247abca59c983112a3",
+        "action_hash": "c89aa8cde1a5b0723d6bc69c7a63038e7caa665d041c31524340a277799ed015",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          52,
+          27,
+          16,
+          305,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340067,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "13409abbeb804ed026775aa79719ab1a4a71ccf3141e800369ef1bc143b34dc8",
+        "action_hash": "d08f43d415a7e2084126520d982e1e7d87253e36c9d893b1e3cd2267fbc26fb9",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          42,
+          358,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340068,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "8c60201f81a42a6f77c89d7a325806bd49c9f67be0fe07eb1377b1861693d195",
+        "action_hash": "ef7b0e11972630aea024ae3bdb18c19ddb0056cad4a83102e653d83748a570ff",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          70,
+          330,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340069,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "73ee9d8c55d48c3f6e0c0d43195e25cdf3af4d8df335565845fb331af4e9961c",
+        "action_hash": "b1e7329bc6a85de23e3da01398f6c630b9531171fe74a0b58124cb591b7871b0",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          75,
+          325,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340070,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "57b419a8626b85e32da4e0fcec78d713ba66438c3cc2b0d374b8e6cf65708603",
+        "action_hash": "7a9b5458a4d3685f2733839e9f9d14e470aa6cb1fd241e00472e9a9b925d2db8",
+        "steps": 152,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          56,
+          28,
+          16,
+          27,
+          25
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340071,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "8a8e1a5c1323ac6e1da637b9d80ef10a69c7c8b51cdc519d9dc1afc9b0ca0779",
+        "action_hash": "9babe22cb0b7871b8da69f1cfcacbb8b03037e94c6d418416512b897d1cdf05c",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          37,
+          20,
+          22,
+          321,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340072,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "9063a9864b09d7f41efaa3c254217c6a74197726eed3b0819f9a12756e525a17",
+        "action_hash": "34e53d96a2900eee062c3458539f609025f96eae013fb47ceb4910da4c4e82c6",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          57,
+          231,
+          17,
+          23,
+          72
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340073,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "47c6ba68189030efa443f3a30aceffd24409fae997f1dd735cf63e8e4094a4d8",
+        "action_hash": "81b85c20a2ff5d14727b825fa7b0b975d2319443ac55a8e8571bdf0c5a044810",
+        "steps": 149,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          36,
+          23,
+          20,
+          39,
+          31
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340074,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d5e1dc45e5f348a4805195a5df1af8f923112aea577463a21c95b7f3c9bfd264",
+        "action_hash": "dd0b83fe45f42fa19e77ae944ae062d545d0de6753095f5773f8405806133cda",
+        "steps": 261,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          30,
+          23,
+          15,
+          25,
+          168
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340075,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "7aec6b9f6308a3e930acb695a77e718c319cf3937ed43dbbbb31d24b6a51beef",
+        "action_hash": "2bfc55bc461fc580e18adb5aeff0edd484268176f4f0a4cd5f12488eefcd9654",
+        "steps": 286,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          56,
+          145,
+          21,
+          30,
+          34
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340076,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "9d986ca41c33b6dcd7d43ed038095ebced9434fc84cf5d39279f683dc0ec0139",
+        "action_hash": "0d826118edf87e8b609f72047f84a69cc7a2b2d28c057e7971addf140f966e77",
+        "steps": 162,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          39,
+          41,
+          16,
+          29,
+          37
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340077,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "aeb2ecabd4ab27e734ca4c7d2a92a4c9b9b46936f79eefe45b79974c65b686c9",
+        "action_hash": "badbe90f8bc60f72f979f9b226e866957c7d6fa9cade863012299ef4cb78b7b8",
+        "steps": 175,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          56,
+          37,
+          14,
+          33,
+          35
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340078,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "611894e1ead228605c89b40dbe8dcbccd84e14d70549efe6541cd28395206547",
+        "action_hash": "62f4ed0d396016b89798701a1dc08ebbce68d6aea76009a5a2f037126669d731",
+        "steps": 161,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          42,
+          43,
+          14,
+          30,
+          32
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340079,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "5d41e282eabd3cc9ff940fd324ce06317b0f45b708941807c51fad1ab69e4c12",
+        "action_hash": "05cf151bb04fe77b056f15a3dab9da08ff63bfe59a560c1f25d6e539406cf0e9",
+        "steps": 167,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          37,
+          50,
+          14,
+          30,
+          36
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340080,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e112f3bd98098af63698f7e3976c070a585d08846a4c58ec5d84de807e9c9f70",
+        "action_hash": "d1479c01283cface724bb1109924bf90c1113f6bbcb5c217c24f8b7be44f54a6",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          42,
+          13,
+          14,
+          23,
+          308
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340081,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "9670d0b3ed08549b2f144606fcd87fcd881abf3cb91b128beb551c8596211353",
+        "action_hash": "0f24a29932454ad967d5a570fe5452c50c89a64471fcf9104accf351e3e82197",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          56,
+          334,
+          10,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340082,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "695bf8adb0b5e569d3435a089b74f4e724ce2cddc865bc6d4838ac959fe9389d",
+        "action_hash": "4a1d0ddfceb3587654d4e8f99f788bed7225246ba2692bded16f13ba1985849b",
+        "steps": 385,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          47,
+          100,
+          21,
+          9,
+          208
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340083,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "3e7447d2fd71f36f9d01332f031b5eeffa787eb26b526417021fff6f58239d4a",
+        "action_hash": "0c4b427b85eb55c46a3aabdea6a515188155e85fa069ba70ae7d5b6b0bc56ddb",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340084,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "5da3d3ed7ff39664d7a4f2efd7b6a4bef6827b744890c3633c758f448c79207a",
+        "action_hash": "974fdad01d97448a5c015bc98a80d521d9e894233b83a0fa131586b08464f183",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340085,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "a2352a3ae0feaf81f06eacde3147fd7f3c8798bba1709dea199698d50ae76db1",
+        "action_hash": "0cf7061510c635213c58fd1bb30d42b30086ac7aeea93af796991c5d86bf9dee",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340086,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "040ec2d0b29219c0beb92e501383481f99469a060492cbaa5b1c1fd55a3ea64f",
+        "action_hash": "0b4f205f5b6998e9c983becb72a235950bc5240c0946c26a584295f74f8da636",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340087,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "26100a64f335b762be64a2126e3bcb39d75affc1b4eeb3866265b7b740ed8041",
+        "action_hash": "d36f463dc15bbc1e21504b8f7170ebed581245b711095d4b6b1b46310d6cc05d",
+        "steps": 177,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          67,
+          25,
+          14,
+          38,
+          33
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340088,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2b6a2eeeb2066216fd4977caf1f182dbed11806fa46981a23c78b6c49288e05f",
+        "action_hash": "d9ad1924cca59fa8f1e53ee1a482634e2a76b0533802d87c052394f5d443044d",
+        "steps": 377,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          125,
+          21,
+          19,
+          45,
+          167
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340089,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "9be85c07ba6707a3163112dee7ffa3ec7b41004c3d2faa952e361aa710c16002",
+        "action_hash": "5fed942f3a246a21238d7add64bb5755604cfe2a7b1c8853a5c555bd4aba2e5b",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          34,
+          25,
+          15,
+          18,
+          308
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340090,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e5ddc5d552c899c467822b536c246003e49814f7519710f108949ab81242c5bd",
+        "action_hash": "5579dd7b8ddb47c2234e8857d8470ba9f1d7efda2b7690e147ec68d7938114e8",
+        "steps": 169,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          34,
+          31,
+          16,
+          35,
+          53
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340091,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "a91b5f3c0701aa30b112644ab7a59869ce585a30b677fdd479c0e30f0e499b60",
+        "action_hash": "280faa9ff221210ad249ebf6fee7844b4631439e86cf3400b6c247a72a29cd32",
+        "steps": 196,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          41,
+          18,
+          15,
+          23,
+          99
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340092,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "f43d6fc64ef0e0c24e7bfaab26c30378dce1cef9b727aa4bca471039908a5e8f",
+        "action_hash": "bddb2d861ad34649021f2f18d441a23fc30da9f5322c11820620d94e63a97b15",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          49,
+          351,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340093,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "05a136f94a3330482daee34b01265bfe0939d265f20d6c1c79955dece2476f3c",
+        "action_hash": "1d2be09dfa51f9a99bff7a66634e827b9fd9136c281ebdd025f916cb0dee25cd",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          45,
+          20,
+          14,
+          321,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340094,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "219a18b0ae2645f662f088dcc383de4cdaadcc9330b313c844cf186354d74887",
+        "action_hash": "1e3a851205d04e1948a2f24bdec4dbfc4e7730c44b4f1fa7896a31c088d268ef",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          38,
+          148,
+          43,
+          171,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340095,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "b9eba948c5a8613dc85d77c2514116d7c8661e4b232b98f5f17cfc24aca23b79",
+        "action_hash": "8123554a74afcc7cc1801a6b6651b5d845c9ea323cc7f31f5d049ad4860b4440",
+        "steps": 156,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          59,
+          29,
+          15,
+          23,
+          30
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340096,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "ec5c54751fdfd542d55bb5a1c696acc508f630f2c1b805c6ac48e1d2da5f5783",
+        "action_hash": "333f607b04804bcbad10b69283065287d9dbf6209be827ba1bb022028319df81",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          39,
+          47,
+          14,
+          36,
+          264
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340097,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "ccabbb43893aff7cbfed92bc41fbff0ab586bfb4b3308be4abe6201b096e71bc",
+        "action_hash": "1352035b1cca39ea4978dfd322332fa5e163f363504bb1300ae37bfe607c924a",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          72,
+          325,
+          3,
+          0,
+          0
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340098,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "438031364ed1a6cea867c6dfabcbfce2a86ed4c2d8aad584cb254dd84ea9f13d",
+        "action_hash": "bfb2e224c14c9767ffcca07c6fe40ed72ea049b3347e273ce7651b0a9f377e35",
+        "steps": 173,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          51,
+          12,
+          18,
+          22,
+          70
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      },
+      {
+        "scene": 1340099,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "7c99cfae8784e5d95e57bd02e8ab6d7acb8d1dc79336a47722bd7e01243c3de6",
+        "action_hash": "7cf326e784fbc6edf1230ed43db4f7272e0caa2e5df266d9d27190e5288713f8",
+        "steps": 154,
+        "candidate_counts": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_counts": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          56,
+          17,
+          15,
+          18,
+          48
+        ],
+        "scoring_ms": null,
+        "physics_error": null
+      }
+    ],
+    "raw": [
+      {
+        "scene": 1340000,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "06bff7bf23c2e651fbebd5848c4fe097648c844bbd26dd9468945b24e10fca72",
+        "action_hash": "9093d87a7f555bcd37ec3b1413b0a5ffc2463faf23af852a8d5b4a37b2fc1fa0",
+        "steps": 290,
+        "candidate_counts": [
+          0,
+          8,
+          32,
+          17,
+          1,
+          42,
+          161
+        ],
+        "stage_counts": [
+          58,
+          15,
+          11,
+          24,
+          153
+        ],
+        "stage_dwell": [
+          64,
+          17,
+          12,
+          26,
+          171
+        ],
+        "scoring_ms": 0.6133789924540739,
+        "physics_error": null
+      },
+      {
+        "scene": 1340001,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "8840ff9dc3a64e5825ca27e6deb5ff677d9c192b03cd4dc960c374b23df7b681",
+        "action_hash": "384bc8d91a802d8277ba7697fe9463f3652dadbb1e82dde36d5c451baef7d45f",
+        "steps": 148,
+        "candidate_counts": [
+          0,
+          14,
+          9,
+          12,
+          1,
+          42,
+          56
+        ],
+        "stage_counts": [
+          25,
+          40,
+          12,
+          36,
+          21
+        ],
+        "stage_dwell": [
+          27,
+          45,
+          13,
+          40,
+          23
+        ],
+        "scoring_ms": 0.6184237453141319,
+        "physics_error": null
+      },
+      {
+        "scene": 1340002,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "903a220fdcbb15d471e639648976f248a8141358cc5dcc4e1e4fba0eb0f9d7e3",
+        "action_hash": "8ea2da47b1776f8f349c17654a5fe7ca87b4f3f9ca3f466ff20121c614a108d0",
+        "steps": 108,
+        "candidate_counts": [
+          0,
+          12,
+          14,
+          0,
+          7,
+          16,
+          49
+        ],
+        "stage_counts": [
+          36,
+          18,
+          12,
+          9,
+          23
+        ],
+        "stage_dwell": [
+          39,
+          20,
+          14,
+          10,
+          25
+        ],
+        "scoring_ms": 0.621875139827631,
+        "physics_error": null
+      },
+      {
+        "scene": 1340003,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "0f89d68dcf69069777caac1a3fb69563defccbe189edcc2bc5d60b6cd7e67047",
+        "action_hash": "d0a5e2a72246a7eb845d332ae4e02b3ac230e395b6abc2344214f298720aaca1",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          81,
+          19,
+          10,
+          20,
+          63,
+          167
+        ],
+        "stage_counts": [
+          65,
+          111,
+          13,
+          51,
+          120
+        ],
+        "stage_dwell": [
+          72,
+          123,
+          14,
+          57,
+          134
+        ],
+        "scoring_ms": 0.6106211803853512,
+        "physics_error": null
+      },
+      {
+        "scene": 1340004,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "789691f8dc2c1cab58ab6c0fa1e27e2f17a005778f83bd496f581f1c0adcfa48",
+        "action_hash": "dd37ce84bcc63583b0655c4fa498bf885fce6169396316b479b2e43204567461",
+        "steps": 133,
+        "candidate_counts": [
+          0,
+          28,
+          14,
+          4,
+          2,
+          42,
+          30
+        ],
+        "stage_counts": [
+          34,
+          22,
+          16,
+          31,
+          17
+        ],
+        "stage_dwell": [
+          37,
+          25,
+          17,
+          35,
+          19
+        ],
+        "scoring_ms": 0.6183644640259445,
+        "physics_error": null
+      },
+      {
+        "scene": 1340005,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "89155488e03376b9f83133f4dde07df93fd55eef41028293cc39c80195876661",
+        "action_hash": "2655b5856266ca5e92a75f98791eadd0e10f0853321806a68ec7c38006701888",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          39,
+          27,
+          45,
+          7,
+          170,
+          72
+        ],
+        "stage_counts": [
+          38,
+          21,
+          15,
+          9,
+          277
+        ],
+        "stage_dwell": [
+          42,
+          23,
+          17,
+          10,
+          308
+        ],
+        "scoring_ms": 0.6104182025107245,
+        "physics_error": null
+      },
+      {
+        "scene": 1340006,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "793761ba5960e71c428d38077edbd1e0d695993f258304a4b65c0e9d9923b666",
+        "action_hash": "1d75849dc4ad5a9116157ce58c597d7910d7bf78bd59ab471268df0b89e6be0b",
+        "steps": 196,
+        "candidate_counts": [
+          0,
+          44,
+          20,
+          9,
+          2,
+          54,
+          48
+        ],
+        "stage_counts": [
+          45,
+          34,
+          12,
+          64,
+          22
+        ],
+        "stage_dwell": [
+          49,
+          38,
+          14,
+          71,
+          24
+        ],
+        "scoring_ms": 0.6176290197013798,
+        "physics_error": null
+      },
+      {
+        "scene": 1340007,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "19827f0bd011d223e73685b33baf61b14e278e945fe5deb61562d606d9062dfd",
+        "action_hash": "bf3e63edcadf562dc05a0c0ecf3e83a42b2e6f032bab51529a697ecd9e7984ed",
+        "steps": 118,
+        "candidate_counts": [
+          0,
+          7,
+          17,
+          4,
+          1,
+          31,
+          47
+        ],
+        "stage_counts": [
+          39,
+          17,
+          16,
+          15,
+          20
+        ],
+        "stage_dwell": [
+          43,
+          19,
+          17,
+          17,
+          22
+        ],
+        "scoring_ms": 0.618729775197038,
+        "physics_error": null
+      },
+      {
+        "scene": 1340008,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "b3bc8602971a11c303fe8245303c4ae52a4c77c6c848aa795893a28818ca06dc",
+        "action_hash": "cc0ada29652b09915d37e82f0e24a8de83f41fe87ec4607937e4f6d15cc41f6d",
+        "steps": 121,
+        "candidate_counts": [
+          0,
+          15,
+          18,
+          9,
+          0,
+          35,
+          32
+        ],
+        "stage_counts": [
+          36,
+          21,
+          14,
+          18,
+          20
+        ],
+        "stage_dwell": [
+          39,
+          24,
+          15,
+          20,
+          23
+        ],
+        "scoring_ms": 0.616366688777274,
+        "physics_error": null
+      },
+      {
+        "scene": 1340009,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "782a040a960c7442661ffeb2bc73f5d6657b3db127b13d5117bdd804a8d11f23",
+        "action_hash": "f40d480da64255eb0ea222f1414d4c3f05bca103077cbd5d368055b944c1eea0",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          13,
+          63,
+          128,
+          8,
+          118,
+          30
+        ],
+        "stage_counts": [
+          88,
+          272,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          97,
+          303,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6130433408543468,
+        "physics_error": null
+      },
+      {
+        "scene": 1340010,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "7b8164f7c479ba767fc793960e2a03baf4a256588b24d3ceee015e0d718dde5d",
+        "action_hash": "8fb11b86cba372180c2e108a029530e717733c29d17030cc8eb74166039d35a1",
+        "steps": 129,
+        "candidate_counts": [
+          0,
+          25,
+          2,
+          9,
+          6,
+          21,
+          54
+        ],
+        "stage_counts": [
+          39,
+          29,
+          13,
+          17,
+          19
+        ],
+        "stage_dwell": [
+          43,
+          32,
+          14,
+          19,
+          21
+        ],
+        "scoring_ms": 0.617298329424145,
+        "physics_error": null
+      },
+      {
+        "scene": 1340011,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "a1e1a094c0387e3d14ebe68ac1c43e9a5d96d4368abdb6fbc559145909ef4964",
+        "action_hash": "4f50c2a5ca3880ae1d2840e92f78bf3da631be28c02b4957948698a331765797",
+        "steps": 142,
+        "candidate_counts": [
+          0,
+          37,
+          3,
+          4,
+          0,
+          38,
+          46
+        ],
+        "stage_counts": [
+          39,
+          34,
+          14,
+          15,
+          26
+        ],
+        "stage_dwell": [
+          43,
+          38,
+          15,
+          17,
+          29
+        ],
+        "scoring_ms": 0.6173801521072164,
+        "physics_error": null
+      },
+      {
+        "scene": 1340012,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "b5408e0f8acb0df3d6e226891726159654147226c83f946f288f24e9125695dc",
+        "action_hash": "05f3d1e445bba0655a91f22d3dce3bffbcdfdf1ff3125aa1aa13d1572394fb83",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          199,
+          27,
+          13,
+          10,
+          60,
+          51
+        ],
+        "stage_counts": [
+          53,
+          24,
+          13,
+          270,
+          0
+        ],
+        "stage_dwell": [
+          58,
+          27,
+          15,
+          300,
+          0
+        ],
+        "scoring_ms": 0.6100754770967695,
+        "physics_error": null
+      },
+      {
+        "scene": 1340013,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "fdcf35ea796abdfd1bd2bae0708d99ac6f5519d35e855219ccfbe3b87d19c477",
+        "action_hash": "9a99920f4884147081e522aeda8abb84f1e3f20862f4e5961d14249d5e68c6e8",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          63,
+          10,
+          38,
+          13,
+          38,
+          198
+        ],
+        "stage_counts": [
+          45,
+          22,
+          13,
+          73,
+          207
+        ],
+        "stage_dwell": [
+          50,
+          24,
+          14,
+          82,
+          230
+        ],
+        "scoring_ms": 0.61213250996338,
+        "physics_error": null
+      },
+      {
+        "scene": 1340014,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d571f7703f4c3a734835bf4569125cba3018b26b87b7fe02073a80da50cb0729",
+        "action_hash": "1ad10d32a873a4827ecb125fa17c649e041b817a24dd9751e2ab9f12190ace1c",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          110,
+          3,
+          7,
+          10,
+          50,
+          180
+        ],
+        "stage_counts": [
+          26,
+          190,
+          27,
+          20,
+          97
+        ],
+        "stage_dwell": [
+          28,
+          212,
+          29,
+          23,
+          108
+        ],
+        "scoring_ms": 0.612818560976949,
+        "physics_error": null
+      },
+      {
+        "scene": 1340015,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "af2636ac641f4c7557f27f07309d410a740f82a646a84970ce4723a94d9a77ad",
+        "action_hash": "2e93ae29a763d6904d2b004e9fd4a5368a1e00a49e9b105051ba4e868155c462",
+        "steps": 188,
+        "candidate_counts": [
+          0,
+          25,
+          28,
+          7,
+          3,
+          34,
+          73
+        ],
+        "stage_counts": [
+          28,
+          24,
+          14,
+          28,
+          76
+        ],
+        "stage_dwell": [
+          31,
+          26,
+          16,
+          31,
+          84
+        ],
+        "scoring_ms": 0.6167202831848579,
+        "physics_error": null
+      },
+      {
+        "scene": 1340016,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "365bf64ee383d8225e73642a87dd2c85d46c85d684cba8b79ec5ebb7d3e7141a",
+        "action_hash": "11ce64a9ad894ebee289f9c1391e469889f9d4a056c453c8accefbf716cd24c3",
+        "steps": 129,
+        "candidate_counts": [
+          0,
+          31,
+          17,
+          6,
+          2,
+          23,
+          38
+        ],
+        "stage_counts": [
+          34,
+          20,
+          16,
+          27,
+          20
+        ],
+        "stage_dwell": [
+          37,
+          22,
+          18,
+          30,
+          22
+        ],
+        "scoring_ms": 0.6184137434276761,
+        "physics_error": null
+      },
+      {
+        "scene": 1340017,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2ba301b7765debddeee9cf1d278d247e1a20d49a99b9799d3ec6a0a97b540f6e",
+        "action_hash": "324b82182b5943ed3d41da84800a3002cdb20203b714855d24e8e335f3205d74",
+        "steps": 164,
+        "candidate_counts": [
+          0,
+          17,
+          19,
+          17,
+          1,
+          48,
+          46
+        ],
+        "stage_counts": [
+          30,
+          29,
+          16,
+          24,
+          49
+        ],
+        "stage_dwell": [
+          33,
+          32,
+          18,
+          27,
+          54
+        ],
+        "scoring_ms": 0.6191607948543655,
+        "physics_error": null
+      },
+      {
+        "scene": 1340018,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "8a2c9166f8c5852beac8a4c1744094c35e9b753a533f28b83c8d09f41e9e0a9e",
+        "action_hash": "965048a457d9415ace8f1a2dabfbe3bfeb27a91a2b1eb38320b4ece01c48daff",
+        "steps": 314,
+        "candidate_counts": [
+          0,
+          53,
+          21,
+          22,
+          3,
+          92,
+          92
+        ],
+        "stage_counts": [
+          48,
+          38,
+          12,
+          163,
+          22
+        ],
+        "stage_dwell": [
+          53,
+          42,
+          13,
+          181,
+          25
+        ],
+        "scoring_ms": 0.6152333596280312,
+        "physics_error": null
+      },
+      {
+        "scene": 1340019,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e01a4b59ec79ba56d36394c184bbb86b7e721768d6f0ff261847c9633f829955",
+        "action_hash": "47c17df81f37e2135f53fdee909c494db4f367306796d664b0d9abefb87fd4de",
+        "steps": 224,
+        "candidate_counts": [
+          0,
+          3,
+          34,
+          6,
+          5,
+          27,
+          127
+        ],
+        "stage_counts": [
+          44,
+          11,
+          13,
+          24,
+          110
+        ],
+        "stage_dwell": [
+          48,
+          13,
+          14,
+          27,
+          122
+        ],
+        "scoring_ms": 0.6171518932142765,
+        "physics_error": null
+      },
+      {
+        "scene": 1340020,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "fa4fe975cccb121b0923fef19dff672aa85cfe8a5856edd5bb04978f5469103a",
+        "action_hash": "13326e05dec744baf5c4a8f3741af48044a438307c38e5ef341fab0451efd686",
+        "steps": 125,
+        "candidate_counts": [
+          0,
+          16,
+          17,
+          5,
+          0,
+          25,
+          50
+        ],
+        "stage_counts": [
+          36,
+          18,
+          16,
+          19,
+          24
+        ],
+        "stage_dwell": [
+          40,
+          20,
+          17,
+          21,
+          27
+        ],
+        "scoring_ms": 0.62334363192188,
+        "physics_error": null
+      },
+      {
+        "scene": 1340021,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "f8fcc5d683cdf8dd2196b195f1f6ae7f8f2529d32bfa2a4fbde7f3aaca74771f",
+        "action_hash": "c0177dadc31a58def7c9751634b66bcf8eee5135a4e7f63fa2185f20fc3aa986",
+        "steps": 171,
+        "candidate_counts": [
+          0,
+          28,
+          14,
+          13,
+          1,
+          56,
+          42
+        ],
+        "stage_counts": [
+          37,
+          42,
+          12,
+          44,
+          19
+        ],
+        "stage_dwell": [
+          41,
+          46,
+          14,
+          48,
+          22
+        ],
+        "scoring_ms": 0.6161125153061244,
+        "physics_error": null
+      },
+      {
+        "scene": 1340022,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "09be00c19df1e6a423d084748f36b0957af921922cdc84e504634b25a09bcb34",
+        "action_hash": "160c9423926feae97a55a842c1b8e99382ac6659ba47ebfb13be3a367e682197",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          14,
+          42,
+          52,
+          10,
+          166,
+          76
+        ],
+        "stage_counts": [
+          255,
+          105,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          283,
+          117,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6127162073324952,
+        "physics_error": null
+      },
+      {
+        "scene": 1340023,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "fa3e5c51e9f907e7d6d3abe575a55e7d0914183e440f445ffbd30d9b08c7ad73",
+        "action_hash": "ecddea812d0465552e63d01eb028fee55c153826299bd51b8432833e7183a883",
+        "steps": 178,
+        "candidate_counts": [
+          0,
+          33,
+          12,
+          8,
+          15,
+          42,
+          51
+        ],
+        "stage_counts": [
+          55,
+          50,
+          13,
+          16,
+          27
+        ],
+        "stage_dwell": [
+          61,
+          55,
+          15,
+          17,
+          30
+        ],
+        "scoring_ms": 0.6182267018217847,
+        "physics_error": null
+      },
+      {
+        "scene": 1340024,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "80d706aa2466b7ca980a8e96890746c4f441f68855dac74706c43a345c1cdb55",
+        "action_hash": "5e70c4aa73d83f0b7ca4035af6e0cde0af9519566e9a14c5b1013ad32fc8bd8a",
+        "steps": 149,
+        "candidate_counts": [
+          0,
+          26,
+          11,
+          6,
+          3,
+          28,
+          61
+        ],
+        "stage_counts": [
+          42,
+          15,
+          14,
+          28,
+          36
+        ],
+        "stage_dwell": [
+          46,
+          17,
+          15,
+          32,
+          39
+        ],
+        "scoring_ms": 0.6163339613488427,
+        "physics_error": null
+      },
+      {
+        "scene": 1340025,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d76572a68d286312a37ed1648dab904396704229fc9de3858c00b4fe956192dd",
+        "action_hash": "d10715f098b90af49bcac6f0f93fd4e6d4b0b606186aa8c4d5df0697842fd29f",
+        "steps": 119,
+        "candidate_counts": [
+          0,
+          25,
+          7,
+          2,
+          9,
+          11,
+          54
+        ],
+        "stage_counts": [
+          27,
+          32,
+          19,
+          9,
+          21
+        ],
+        "stage_dwell": [
+          29,
+          36,
+          21,
+          10,
+          23
+        ],
+        "scoring_ms": 0.6185656292708936,
+        "physics_error": null
+      },
+      {
+        "scene": 1340026,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "8c2ff4213d92981b4418927563d88c7e2a32cd347360274865121d46db205a06",
+        "action_hash": "cb967133c5a3de837df35d701bc6a7bb211badf8bcdc105d2f4ca1d3f0387e2c",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          58,
+          18,
+          17,
+          1,
+          80,
+          186
+        ],
+        "stage_counts": [
+          104,
+          16,
+          13,
+          22,
+          205
+        ],
+        "stage_dwell": [
+          115,
+          18,
+          14,
+          25,
+          228
+        ],
+        "scoring_ms": 0.6112818722613156,
+        "physics_error": null
+      },
+      {
+        "scene": 1340027,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "9e44c1e7fc6457d5fa36213c61cbe70bd6b2cfec1c3e4d62e8016a1807dee8a8",
+        "action_hash": "d16a3044c00f4c69f6fffb6bf6cd0c739e4be331c912520bf200c996853ed954",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          57,
+          10,
+          0,
+          12,
+          257,
+          24
+        ],
+        "stage_counts": [
+          52,
+          308,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          57,
+          343,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6105313582035403,
+        "physics_error": null
+      },
+      {
+        "scene": 1340028,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "8633d960dce24dbbf331c68e479dfa4ccc4204c9b9bfe064c7e165bc730443ee",
+        "action_hash": "eb677b201bb91e06f8a76353322fe5ee166f233aa6787d75136626c5de047190",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          23,
+          30,
+          5,
+          7,
+          52,
+          243
+        ],
+        "stage_counts": [
+          49,
+          26,
+          13,
+          11,
+          261
+        ],
+        "stage_dwell": [
+          54,
+          29,
+          14,
+          13,
+          290
+        ],
+        "scoring_ms": 0.6115264013513094,
+        "physics_error": null
+      },
+      {
+        "scene": 1340029,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "e4a36a45be6179ae61e0d32c13659752f22a4a224c796a664df5c0ae98c84efa",
+        "action_hash": "88af4ee748343931e44e815e2fe22228fb559bc943d39a10739b6b7d95eafcbb",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          83,
+          27,
+          15,
+          32,
+          44,
+          159
+        ],
+        "stage_counts": [
+          41,
+          309,
+          10,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          45,
+          344,
+          11,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6124043190437887,
+        "physics_error": null
+      },
+      {
+        "scene": 1340030,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "98cbba7b62784cc4c87d2f99910ee72c62eb3c986724c38c9f20fe1d4e5a97d4",
+        "action_hash": "fac3de33ed5bdbb55fc73d657f4ea485916f62655ee128b259ceb48f0e7f18ed",
+        "steps": 160,
+        "candidate_counts": [
+          0,
+          16,
+          26,
+          11,
+          13,
+          34,
+          44
+        ],
+        "stage_counts": [
+          67,
+          27,
+          13,
+          17,
+          20
+        ],
+        "stage_dwell": [
+          74,
+          30,
+          14,
+          19,
+          23
+        ],
+        "scoring_ms": 0.6164534295546926,
+        "physics_error": null
+      },
+      {
+        "scene": 1340031,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "b016a28bdd9c402c1b8a1881385414a2bf8f787a6abb35dd7333dddc97715108",
+        "action_hash": "07d5cefaa6cfd63d09e606754fce6a604335db06a3c2dbd2631c476cb7823f06",
+        "steps": 309,
+        "candidate_counts": [
+          0,
+          13,
+          57,
+          16,
+          13,
+          31,
+          149
+        ],
+        "stage_counts": [
+          45,
+          28,
+          13,
+          15,
+          178
+        ],
+        "stage_dwell": [
+          50,
+          31,
+          14,
+          17,
+          197
+        ],
+        "scoring_ms": 0.6123840722078491,
+        "physics_error": null
+      },
+      {
+        "scene": 1340032,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "38c93342964700a721775801c72674df2d2e7b915ae81281d1b3148a93c4da85",
+        "action_hash": "57b89e46bb44e3f4846b171fcd6fa2222e525aa47934d716e5ab5fc629ca09b9",
+        "steps": 215,
+        "candidate_counts": [
+          0,
+          23,
+          31,
+          21,
+          6,
+          36,
+          77
+        ],
+        "stage_counts": [
+          80,
+          46,
+          11,
+          24,
+          33
+        ],
+        "stage_dwell": [
+          88,
+          51,
+          13,
+          26,
+          37
+        ],
+        "scoring_ms": 0.6159382209796267,
+        "physics_error": null
+      },
+      {
+        "scene": 1340033,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e55f05509f5f1cb3be8e17fc065386b6002e88b2942032acfaee8b04c18a3bce",
+        "action_hash": "b9e14cc024fb086745861068537836906843e2bd04f8c00d930dc32bfd9fe0de",
+        "steps": 207,
+        "candidate_counts": [
+          0,
+          33,
+          10,
+          10,
+          1,
+          77,
+          56
+        ],
+        "stage_counts": [
+          31,
+          50,
+          15,
+          61,
+          30
+        ],
+        "stage_dwell": [
+          34,
+          55,
+          17,
+          68,
+          33
+        ],
+        "scoring_ms": 0.616997169121542,
+        "physics_error": null
+      },
+      {
+        "scene": 1340034,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "82879cbf4a4d79cd6ca7b1675d23f6932598c04a369d7d2ce5eadd18b08a3163",
+        "action_hash": "71d8781ca8e015ea7e4ca06e252aee5c4452445da1e001b043c9adcad6de3592",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          99,
+          17,
+          29,
+          9,
+          29,
+          177
+        ],
+        "stage_counts": [
+          41,
+          313,
+          6,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          45,
+          348,
+          7,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6112623791624274,
+        "physics_error": null
+      },
+      {
+        "scene": 1340035,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "e9a924302208c12a0178c16fc5283ed8fd487871eac2ec1dd94ee7a39e4116fa",
+        "action_hash": "e7398647a408191dfed2da10fcb62e365e95291baf67d3ac848e97a5b4d7d3d0",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          146,
+          14,
+          4,
+          34,
+          39,
+          123
+        ],
+        "stage_counts": [
+          33,
+          21,
+          18,
+          288,
+          0
+        ],
+        "stage_dwell": [
+          36,
+          24,
+          19,
+          321,
+          0
+        ],
+        "scoring_ms": 0.6120279314927757,
+        "physics_error": null
+      },
+      {
+        "scene": 1340036,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "fff54072825eee0a2272e5387003824a904b741c69f39b5d4255b744fd4a7b35",
+        "action_hash": "45bb588303ad3a46a827c54b42b27491e55681a83d9514a3a84ca32d5cd65d34",
+        "steps": 145,
+        "candidate_counts": [
+          0,
+          19,
+          17,
+          8,
+          2,
+          26,
+          59
+        ],
+        "stage_counts": [
+          36,
+          18,
+          16,
+          20,
+          41
+        ],
+        "stage_dwell": [
+          39,
+          21,
+          17,
+          22,
+          46
+        ],
+        "scoring_ms": 0.6204081222926843,
+        "physics_error": null
+      },
+      {
+        "scene": 1340037,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "24acfae42f9a79c4ad50e221391aab8f1b2c6208ebd586608474c497ed641ca1",
+        "action_hash": "eaedc09f22dacc9d09c069863583b599f22e3e5a57f6738ecd976ffe2369c3fa",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          120,
+          5,
+          10,
+          5,
+          72,
+          148
+        ],
+        "stage_counts": [
+          40,
+          234,
+          13,
+          16,
+          57
+        ],
+        "stage_dwell": [
+          44,
+          260,
+          14,
+          18,
+          64
+        ],
+        "scoring_ms": 0.6129061311690344,
+        "physics_error": null
+      },
+      {
+        "scene": 1340038,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2e34e1a3b84281304967783f1cef55739f6afdb0682e0f816bf15a52f601240b",
+        "action_hash": "083b225e59d13732924c4ea9b4be5e4f937b21ba7152076f2e12ad9c5a3ad70a",
+        "steps": 162,
+        "candidate_counts": [
+          1,
+          32,
+          6,
+          11,
+          11,
+          47,
+          38
+        ],
+        "stage_counts": [
+          48,
+          45,
+          10,
+          20,
+          23
+        ],
+        "stage_dwell": [
+          53,
+          50,
+          11,
+          22,
+          26
+        ],
+        "scoring_ms": 0.6175641965580313,
+        "physics_error": null
+      },
+      {
+        "scene": 1340039,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d8be14cbe43beb5d9ffec5ec3a2e9b133cb7731fc0162cda2fe1f695b289582c",
+        "action_hash": "19c48739ad555684290d28a16c912018815e57439b4ccf4d827bfd6e549b193a",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          71,
+          15,
+          3,
+          29,
+          29,
+          213
+        ],
+        "stage_counts": [
+          36,
+          18,
+          17,
+          19,
+          270
+        ],
+        "stage_dwell": [
+          39,
+          21,
+          18,
+          21,
+          301
+        ],
+        "scoring_ms": 0.6119874215477871,
+        "physics_error": null
+      },
+      {
+        "scene": 1340040,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "c8d0200b97ed239180801294951c28b75e0557c33f33f580fcc21db17c69bc59",
+        "action_hash": "4d036dceb8de4ff38ed3305c7332f3bd42d57b83d60e05122a42db137c4371f3",
+        "steps": 139,
+        "candidate_counts": [
+          0,
+          22,
+          5,
+          7,
+          10,
+          47,
+          35
+        ],
+        "stage_counts": [
+          36,
+          36,
+          14,
+          40,
+          0
+        ],
+        "stage_dwell": [
+          40,
+          39,
+          16,
+          44,
+          0
+        ],
+        "scoring_ms": 0.6194376490182347,
+        "physics_error": null
+      },
+      {
+        "scene": 1340041,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "5d2081f9d0f7c50c6d1d656ab1736b2413e90a815d1f200484cd2af3c37e5ac3",
+        "action_hash": "60b6ad7e4abeb0fd481cf6eae434526c5b7f21eb50c43dad123eb523179da8c6",
+        "steps": 167,
+        "candidate_counts": [
+          0,
+          50,
+          12,
+          11,
+          0,
+          40,
+          38
+        ],
+        "stage_counts": [
+          27,
+          35,
+          12,
+          57,
+          20
+        ],
+        "stage_dwell": [
+          29,
+          39,
+          14,
+          63,
+          22
+        ],
+        "scoring_ms": 0.6201137227333144,
+        "physics_error": null
+      },
+      {
+        "scene": 1340042,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "d6c1d50b23935f8c7a01fdfd9b71fbd5ee6fda3850d4f5644b49005258240da6",
+        "action_hash": "f9ffb5c7145a6de92b33370f78ce36e73106fc66326a8d194d4104d4b7153515",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          46,
+          6,
+          9,
+          3,
+          220,
+          76
+        ],
+        "stage_counts": [
+          34,
+          326,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          37,
+          363,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6101440146772398,
+        "physics_error": null
+      },
+      {
+        "scene": 1340043,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d007acd417fba155f670ba241f1665dde9c64fd6b99397138755459f1ecf111d",
+        "action_hash": "3ee4a772b17d6f45bbc9fa13107647099370a88d2810a13f4a01df423edbbdb0",
+        "steps": 129,
+        "candidate_counts": [
+          0,
+          39,
+          17,
+          6,
+          4,
+          25,
+          26
+        ],
+        "stage_counts": [
+          33,
+          23,
+          13,
+          32,
+          16
+        ],
+        "stage_dwell": [
+          36,
+          26,
+          14,
+          36,
+          17
+        ],
+        "scoring_ms": 0.6192883389054711,
+        "physics_error": null
+      },
+      {
+        "scene": 1340044,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "ed8d82ac2660e18c0a0ef6447fa37b90a681397f4a8f75c1f751689dd6a3cdc1",
+        "action_hash": "828781c0ffebc6b3e974956d60eead602ef76989b8290486d2d96cea3dc0a47a",
+        "steps": 148,
+        "candidate_counts": [
+          0,
+          14,
+          21,
+          8,
+          3,
+          25,
+          63
+        ],
+        "stage_counts": [
+          46,
+          15,
+          15,
+          10,
+          48
+        ],
+        "stage_dwell": [
+          51,
+          16,
+          17,
+          11,
+          53
+        ],
+        "scoring_ms": 0.618304668077782,
+        "physics_error": null
+      },
+      {
+        "scene": 1340045,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "74a5c4bb6de89a514ffe9a3ba6811520dc331259d0788e86656981e3e73bf622",
+        "action_hash": "e10b9fc82f114190ab8b9113759d52536e786cbacef6d9f22d538df31336807d",
+        "steps": 127,
+        "candidate_counts": [
+          0,
+          11,
+          20,
+          9,
+          2,
+          32,
+          41
+        ],
+        "stage_counts": [
+          38,
+          20,
+          16,
+          18,
+          23
+        ],
+        "stage_dwell": [
+          42,
+          22,
+          18,
+          20,
+          25
+        ],
+        "scoring_ms": 0.6208439722009328,
+        "physics_error": null
+      },
+      {
+        "scene": 1340046,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "01f99d0b7517d691d26bb6c40426204e5734fb91d1879c2eaafc9cc326f2bf3a",
+        "action_hash": "ad7319f668e987ecb84f8d5e361ae2beb241ca6f30ca8490601d851197758e07",
+        "steps": 168,
+        "candidate_counts": [
+          0,
+          19,
+          8,
+          13,
+          4,
+          53,
+          55
+        ],
+        "stage_counts": [
+          40,
+          41,
+          12,
+          42,
+          17
+        ],
+        "stage_dwell": [
+          44,
+          46,
+          13,
+          47,
+          18
+        ],
+        "scoring_ms": 0.6165467968553697,
+        "physics_error": null
+      },
+      {
+        "scene": 1340047,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2bd1e3d1c7c846bccee5853da2e81ab3e17db2cb05e1b84056d672444a4322e8",
+        "action_hash": "b2ff82c2bbd0c68260bf1f172389352a190f8e12bcd5a8c9b1ac8bc136c78007",
+        "steps": 133,
+        "candidate_counts": [
+          0,
+          27,
+          25,
+          13,
+          2,
+          26,
+          27
+        ],
+        "stage_counts": [
+          47,
+          16,
+          13,
+          23,
+          21
+        ],
+        "stage_dwell": [
+          52,
+          18,
+          14,
+          25,
+          24
+        ],
+        "scoring_ms": 0.6193212272288898,
+        "physics_error": null
+      },
+      {
+        "scene": 1340048,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "4634276099ad8c680364cc4a29689ea07c0064b5c95da36b3321a36943214bfb",
+        "action_hash": "d9e1ba0785f79e68fe43a960a5ac6d88de2b606ff2a3902bbdace5248d5fce76",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          56,
+          20,
+          11,
+          9,
+          70,
+          194
+        ],
+        "stage_counts": [
+          29,
+          70,
+          16,
+          245,
+          0
+        ],
+        "stage_dwell": [
+          32,
+          78,
+          17,
+          273,
+          0
+        ],
+        "scoring_ms": 0.6125913312037786,
+        "physics_error": null
+      },
+      {
+        "scene": 1340049,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d5e0d62ec994eb4a745d4246780f1dd70edf2a08336b70a6ba72e87572ae9566",
+        "action_hash": "d196a5800a8ebf7d774bd0c4f266541e93553e49dcfcebfb8ad3375fd82ced23",
+        "steps": 124,
+        "candidate_counts": [
+          0,
+          19,
+          8,
+          5,
+          2,
+          30,
+          48
+        ],
+        "stage_counts": [
+          34,
+          18,
+          11,
+          18,
+          31
+        ],
+        "stage_dwell": [
+          37,
+          20,
+          13,
+          19,
+          35
+        ],
+        "scoring_ms": 0.6211645709949413,
+        "physics_error": null
+      },
+      {
+        "scene": 1340050,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "764e5d26748979a1a8368efd94815a8b951d06d6c8d1ef516fac8e13ac1d50e7",
+        "action_hash": "46d1118ba87025e846c21c2a06b178df8db83c18b3a54992becac4b2269c6a35",
+        "steps": 145,
+        "candidate_counts": [
+          0,
+          21,
+          9,
+          15,
+          0,
+          39,
+          47
+        ],
+        "stage_counts": [
+          45,
+          10,
+          15,
+          20,
+          41
+        ],
+        "stage_dwell": [
+          49,
+          12,
+          16,
+          22,
+          46
+        ],
+        "scoring_ms": 0.6202134154452623,
+        "physics_error": null
+      },
+      {
+        "scene": 1340051,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2d7362fdee558acdef522c1911af64d417bd2f4499b2ae3f8473eee084146d15",
+        "action_hash": "e898ad30564c216ee43dd46a3bf44bfd221164d5e9630b9cebc3da70e219efe2",
+        "steps": 142,
+        "candidate_counts": [
+          0,
+          13,
+          10,
+          17,
+          1,
+          23,
+          64
+        ],
+        "stage_counts": [
+          27,
+          18,
+          16,
+          24,
+          43
+        ],
+        "stage_dwell": [
+          30,
+          20,
+          17,
+          27,
+          48
+        ],
+        "scoring_ms": 0.6180293421493843,
+        "physics_error": null
+      },
+      {
+        "scene": 1340052,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "d6e9d26238c37b89c1582770d75e1942b51e8fba1fb998315252ed0f78a51f7e",
+        "action_hash": "b0755951a9fe19ec3956f01d53a694e60e81f3d31f43e5112d38cc89412ac4ba",
+        "steps": 400,
+        "candidate_counts": [
+          1,
+          88,
+          23,
+          17,
+          15,
+          74,
+          142
+        ],
+        "stage_counts": [
+          37,
+          22,
+          13,
+          288,
+          0
+        ],
+        "stage_dwell": [
+          41,
+          24,
+          14,
+          321,
+          0
+        ],
+        "scoring_ms": 0.610570446588099,
+        "physics_error": null
+      },
+      {
+        "scene": 1340053,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "ad90c69c132c986340f17055f161efdd59a403dc3dbdc6856971dda2963faff6",
+        "action_hash": "c68f1376c170664aa18795d3984fbcd05ee48a9beffbd1a881f24ff2dda47894",
+        "steps": 158,
+        "candidate_counts": [
+          0,
+          41,
+          13,
+          5,
+          12,
+          41,
+          31
+        ],
+        "stage_counts": [
+          58,
+          23,
+          12,
+          30,
+          20
+        ],
+        "stage_dwell": [
+          64,
+          25,
+          14,
+          33,
+          22
+        ],
+        "scoring_ms": 0.6215417581786227,
+        "physics_error": null
+      },
+      {
+        "scene": 1340054,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "7b3d6a8871ee0553787ed8fc06f3b0e432e8459d825061eb10152450ea23215d",
+        "action_hash": "f750392ccc899989f3c58bbe79904d18f4c9da95fd1466ccb15fbb905a0be56d",
+        "steps": 159,
+        "candidate_counts": [
+          0,
+          16,
+          16,
+          12,
+          2,
+          25,
+          73
+        ],
+        "stage_counts": [
+          38,
+          17,
+          17,
+          6,
+          66
+        ],
+        "stage_dwell": [
+          42,
+          19,
+          18,
+          7,
+          73
+        ],
+        "scoring_ms": 0.6146185850310656,
+        "physics_error": null
+      },
+      {
+        "scene": 1340055,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "14f71ae2b50ac44f4cd87751b6849708c8baaa55a90d17daa35e5488b2d49347",
+        "action_hash": "847be1af6c6cac1903e8fc3f66cdb766b0d5f4bb68e081b3586cb261bfbf4ce8",
+        "steps": 157,
+        "candidate_counts": [
+          0,
+          32,
+          10,
+          13,
+          5,
+          34,
+          48
+        ],
+        "stage_counts": [
+          37,
+          39,
+          12,
+          19,
+          35
+        ],
+        "stage_dwell": [
+          41,
+          43,
+          13,
+          21,
+          39
+        ],
+        "scoring_ms": 0.6183367878408499,
+        "physics_error": null
+      },
+      {
+        "scene": 1340056,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "cd7549d412297b7b21d5373992bc3aedbee250d8672038b51726dd284a2bfd7a",
+        "action_hash": "060eeffe12b6094d6f233640b69e5ac7adbd10b6decc83e1d1e54fd2368e6640",
+        "steps": 172,
+        "candidate_counts": [
+          0,
+          28,
+          15,
+          3,
+          4,
+          40,
+          65
+        ],
+        "stage_counts": [
+          35,
+          34,
+          16,
+          32,
+          38
+        ],
+        "stage_dwell": [
+          38,
+          38,
+          18,
+          36,
+          42
+        ],
+        "scoring_ms": 0.6186354124257641,
+        "physics_error": null
+      },
+      {
+        "scene": 1340057,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e6f061a85e16d193e1d5a8ef9074f024f61db3a4e99d0386ce5e35c8f4dcbd29",
+        "action_hash": "49219bd9009b0dee65946201c97f6593dd1a6ebe77a406c2ca1b81e82e9252dc",
+        "steps": 143,
+        "candidate_counts": [
+          0,
+          16,
+          14,
+          16,
+          13,
+          30,
+          40
+        ],
+        "stage_counts": [
+          45,
+          28,
+          13,
+          20,
+          23
+        ],
+        "stage_dwell": [
+          49,
+          32,
+          14,
+          22,
+          26
+        ],
+        "scoring_ms": 0.6205556921429874,
+        "physics_error": null
+      },
+      {
+        "scene": 1340058,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "353deab7cd23e40239911f61058e5c9ef8ca9fa20192c3c00bf1ef76bc1abdee",
+        "action_hash": "f0d74c48c1253bb2af7ae6a7e5418e59ba95d592967fa5fad62357eeac496f20",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          48,
+          8,
+          27,
+          7,
+          122,
+          148
+        ],
+        "stage_counts": [
+          33,
+          25,
+          25,
+          19,
+          258
+        ],
+        "stage_dwell": [
+          36,
+          29,
+          27,
+          21,
+          287
+        ],
+        "scoring_ms": 0.6111835931531258,
+        "physics_error": null
+      },
+      {
+        "scene": 1340059,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "630c8428d49427467df15e17085525054938baabc8815c99a56c18869b09b7ae",
+        "action_hash": "2b2cdf2bcbb6ac4f3da17252a408c37f0c6cc8b5f4fed827964a414b79be843b",
+        "steps": 330,
+        "candidate_counts": [
+          0,
+          26,
+          31,
+          14,
+          4,
+          143,
+          79
+        ],
+        "stage_counts": [
+          34,
+          38,
+          12,
+          186,
+          27
+        ],
+        "stage_dwell": [
+          37,
+          43,
+          13,
+          207,
+          30
+        ],
+        "scoring_ms": 0.6127360054238477,
+        "physics_error": null
+      },
+      {
+        "scene": 1340060,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2acaabbf0002e04f3fb1500bbd71ddd3e4659c076979467a7a0ae91d47d9576c",
+        "action_hash": "90b21fbaf0a97e4e377d79eb48dbedf5b5980d8abd94d9b2a7aca1730377f625",
+        "steps": 388,
+        "candidate_counts": [
+          0,
+          43,
+          34,
+          6,
+          7,
+          116,
+          144
+        ],
+        "stage_counts": [
+          227,
+          66,
+          12,
+          13,
+          32
+        ],
+        "stage_dwell": [
+          252,
+          73,
+          13,
+          15,
+          35
+        ],
+        "scoring_ms": 0.6118703966162035,
+        "physics_error": null
+      },
+      {
+        "scene": 1340061,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "bac8e4e9e87a358bad9379cfc30f1090f434452fae2caad80c568931bac8aa1f",
+        "action_hash": "8c25885c06bfbb6af13cba70efd36437d295a47a0f44ca1ecef6dd4a889907d7",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          24,
+          8,
+          9,
+          12,
+          45,
+          262
+        ],
+        "stage_counts": [
+          53,
+          26,
+          12,
+          16,
+          253
+        ],
+        "stage_dwell": [
+          58,
+          29,
+          14,
+          17,
+          282
+        ],
+        "scoring_ms": 0.6142521496965653,
+        "physics_error": null
+      },
+      {
+        "scene": 1340062,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d983732fbf13c2e19fe1a9fd679ee65f89d67f6bfa1412cc014072e609f3a816",
+        "action_hash": "6b6794ad22e7a26a913f427c7396fb9bbd133bcc56e797b1417543c4da4b7aba",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          58,
+          11,
+          21,
+          1,
+          162,
+          107
+        ],
+        "stage_counts": [
+          36,
+          67,
+          13,
+          18,
+          226
+        ],
+        "stage_dwell": [
+          40,
+          74,
+          14,
+          20,
+          252
+        ],
+        "scoring_ms": 0.6123405208604202,
+        "physics_error": null
+      },
+      {
+        "scene": 1340063,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "d22e3ff33c9f4a183f4d17bb437e74b489b3e36b25af76a7766a07704d5c9b46",
+        "action_hash": "23ebdecb99612ebcda8c9b5a3554aa62ad88af55c0eb366c15d303223c67e5d1",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          85,
+          49,
+          11,
+          8,
+          54,
+          153
+        ],
+        "stage_counts": [
+          40,
+          17,
+          12,
+          291,
+          0
+        ],
+        "stage_dwell": [
+          44,
+          19,
+          13,
+          324,
+          0
+        ],
+        "scoring_ms": 0.6110753023272587,
+        "physics_error": null
+      },
+      {
+        "scene": 1340064,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "68f8263c2ecd216e8c3838961a926a7f31c339312eeedb973081b47b7ccb88ed",
+        "action_hash": "9ade83a6a2f94d83153db3d884faaf16941b7cbee1fa28e880e6ff35e0c8b332",
+        "steps": 159,
+        "candidate_counts": [
+          0,
+          29,
+          4,
+          3,
+          4,
+          44,
+          60
+        ],
+        "stage_counts": [
+          40,
+          37,
+          13,
+          27,
+          27
+        ],
+        "stage_dwell": [
+          44,
+          41,
+          15,
+          29,
+          30
+        ],
+        "scoring_ms": 0.6156840083551489,
+        "physics_error": null
+      },
+      {
+        "scene": 1340065,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "07c245fa593294c94da1f90dd22ea70eadff17e878c5b28e9401fce3469248eb",
+        "action_hash": "9f5eaf4bdaebf1bdfc770f381604074dcf67e97527790276e1088133bdb13842",
+        "steps": 127,
+        "candidate_counts": [
+          0,
+          9,
+          10,
+          13,
+          2,
+          43,
+          38
+        ],
+        "stage_counts": [
+          38,
+          20,
+          15,
+          20,
+          22
+        ],
+        "stage_dwell": [
+          42,
+          22,
+          17,
+          22,
+          24
+        ],
+        "scoring_ms": 0.6210442875390468,
+        "physics_error": null
+      },
+      {
+        "scene": 1340066,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "2baafcc877bb8a217a7e8b1ab295ccee36990e6423d85e247abca59c983112a3",
+        "action_hash": "741da71c4a656d41b1e31c6c0f75996c950c187eaf6b543c7c3d315bf1e2b26c",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          69,
+          23,
+          27,
+          12,
+          56,
+          173
+        ],
+        "stage_counts": [
+          47,
+          29,
+          14,
+          29,
+          241
+        ],
+        "stage_dwell": [
+          52,
+          32,
+          15,
+          33,
+          268
+        ],
+        "scoring_ms": 0.6121361472954353,
+        "physics_error": null
+      },
+      {
+        "scene": 1340067,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "13409abbeb804ed026775aa79719ab1a4a71ccf3141e800369ef1bc143b34dc8",
+        "action_hash": "32c8831c9bc08eae641a30cb3c709b13559ff07081a7e09b4740ab73c606a8b6",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          11,
+          6,
+          2,
+          7,
+          0,
+          334
+        ],
+        "stage_counts": [
+          36,
+          262,
+          62,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          39,
+          293,
+          68,
+          0,
+          0
+        ],
+        "scoring_ms": 0.611948480622636,
+        "physics_error": null
+      },
+      {
+        "scene": 1340068,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "8c60201f81a42a6f77c89d7a325806bd49c9f67be0fe07eb1377b1861693d195",
+        "action_hash": "76fde12c96c253e404f36d701ec573f99401dd803a0e419e205154b3449b4121",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          69,
+          12,
+          43,
+          18,
+          109,
+          109
+        ],
+        "stage_counts": [
+          234,
+          126,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          260,
+          140,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6160566104679471,
+        "physics_error": null
+      },
+      {
+        "scene": 1340069,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "73ee9d8c55d48c3f6e0c0d43195e25cdf3af4d8df335565845fb331af4e9961c",
+        "action_hash": "7a44fe154b55429604ac4b2d87f8d87abd754e2c533b83a1e56b5ccd9434e032",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          73,
+          21,
+          0,
+          29,
+          19,
+          218
+        ],
+        "stage_counts": [
+          360,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6102373823523521,
+        "physics_error": null
+      },
+      {
+        "scene": 1340070,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "57b419a8626b85e32da4e0fcec78d713ba66438c3cc2b0d374b8e6cf65708603",
+        "action_hash": "f3ad57782fdec35bab8adb37ca673c5f1bc62b83345150970b491e31f54f92ff",
+        "steps": 164,
+        "candidate_counts": [
+          0,
+          30,
+          24,
+          17,
+          13,
+          28,
+          36
+        ],
+        "stage_counts": [
+          52,
+          29,
+          13,
+          22,
+          32
+        ],
+        "stage_dwell": [
+          57,
+          32,
+          15,
+          24,
+          36
+        ],
+        "scoring_ms": 0.6202839981965922,
+        "physics_error": null
+      },
+      {
+        "scene": 1340071,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "8a8e1a5c1323ac6e1da637b9d80ef10a69c7c8b51cdc519d9dc1afc9b0ca0779",
+        "action_hash": "cd5f632bd75312e9972b779439bd4a8a3086381da215ac695d50f1dc19b2cbc4",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          273,
+          12,
+          4,
+          0,
+          45,
+          26
+        ],
+        "stage_counts": [
+          35,
+          18,
+          19,
+          288,
+          0
+        ],
+        "stage_dwell": [
+          38,
+          20,
+          22,
+          320,
+          0
+        ],
+        "scoring_ms": 0.6117561909680566,
+        "physics_error": null
+      },
+      {
+        "scene": 1340072,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "9063a9864b09d7f41efaa3c254217c6a74197726eed3b0819f9a12756e525a17",
+        "action_hash": "c0f18cbe23edddc7acb907219b7cbcadf8687aa7f72c408223af4491b04cb445",
+        "steps": 400,
+        "candidate_counts": [
+          1,
+          42,
+          25,
+          8,
+          67,
+          74,
+          143
+        ],
+        "stage_counts": [
+          48,
+          16,
+          11,
+          23,
+          262
+        ],
+        "stage_dwell": [
+          53,
+          18,
+          12,
+          25,
+          292
+        ],
+        "scoring_ms": 0.6115853838208648,
+        "physics_error": null
+      },
+      {
+        "scene": 1340073,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "47c6ba68189030efa443f3a30aceffd24409fae997f1dd735cf63e8e4094a4d8",
+        "action_hash": "da3995df143c74b2e03c6aa60c5bb993e81c96a003facea856d143aa46ad50b3",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          59,
+          4,
+          146,
+          6,
+          64,
+          81
+        ],
+        "stage_counts": [
+          36,
+          17,
+          18,
+          26,
+          263
+        ],
+        "stage_dwell": [
+          39,
+          19,
+          20,
+          29,
+          293
+        ],
+        "scoring_ms": 0.6125748118696113,
+        "physics_error": null
+      },
+      {
+        "scene": 1340074,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "d5e1dc45e5f348a4805195a5df1af8f923112aea577463a21c95b7f3c9bfd264",
+        "action_hash": "46ccc82bc2959fe9dfbbef009b53feaa23ce2bb8433b978fd79d7d0f3bee64bc",
+        "steps": 150,
+        "candidate_counts": [
+          0,
+          18,
+          2,
+          9,
+          1,
+          30,
+          75
+        ],
+        "stage_counts": [
+          28,
+          18,
+          15,
+          22,
+          52
+        ],
+        "stage_dwell": [
+          31,
+          20,
+          16,
+          25,
+          58
+        ],
+        "scoring_ms": 0.6183278436462084,
+        "physics_error": null
+      },
+      {
+        "scene": 1340075,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "7aec6b9f6308a3e930acb695a77e718c319cf3937ed43dbbbb31d24b6a51beef",
+        "action_hash": "a4f748ce51f574e7ca815d6cb58737ad8007ff66f3ec6632107511352ecd26c5",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          10,
+          3,
+          0,
+          9,
+          309,
+          29
+        ],
+        "stage_counts": [
+          45,
+          315,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          49,
+          351,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6108616621026562,
+        "physics_error": null
+      },
+      {
+        "scene": 1340076,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "9d986ca41c33b6dcd7d43ed038095ebced9434fc84cf5d39279f683dc0ec0139",
+        "action_hash": "051dd8df81713a9c257efd75e32b179580f2196db17e09a6eece305ecd11faa3",
+        "steps": 158,
+        "candidate_counts": [
+          0,
+          29,
+          7,
+          15,
+          3,
+          37,
+          52
+        ],
+        "stage_counts": [
+          34,
+          38,
+          13,
+          23,
+          35
+        ],
+        "stage_dwell": [
+          37,
+          42,
+          15,
+          26,
+          38
+        ],
+        "scoring_ms": 0.6196600827876921,
+        "physics_error": null
+      },
+      {
+        "scene": 1340077,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "aeb2ecabd4ab27e734ca4c7d2a92a4c9b9b46936f79eefe45b79974c65b686c9",
+        "action_hash": "642163859ac5e122b27a7d11bc1bec3722282aa85c754743c297119fb3988ef3",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          56,
+          34,
+          20,
+          10,
+          50,
+          190
+        ],
+        "stage_counts": [
+          49,
+          29,
+          12,
+          37,
+          233
+        ],
+        "stage_dwell": [
+          54,
+          32,
+          14,
+          41,
+          259
+        ],
+        "scoring_ms": 0.61139651418974,
+        "physics_error": null
+      },
+      {
+        "scene": 1340078,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "611894e1ead228605c89b40dbe8dcbccd84e14d70549efe6541cd28395206547",
+        "action_hash": "7605a131e1872c527138e80151a637c108604bc033b58fc6b69aa049e86ae3dd",
+        "steps": 156,
+        "candidate_counts": [
+          0,
+          26,
+          6,
+          13,
+          13,
+          37,
+          46
+        ],
+        "stage_counts": [
+          39,
+          35,
+          14,
+          30,
+          23
+        ],
+        "stage_dwell": [
+          43,
+          39,
+          15,
+          34,
+          25
+        ],
+        "scoring_ms": 0.6195292279705511,
+        "physics_error": null
+      },
+      {
+        "scene": 1340079,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "5d41e282eabd3cc9ff940fd324ce06317b0f45b708941807c51fad1ab69e4c12",
+        "action_hash": "04ef462371319c9f8cc4b80be3a5b0c807b344ef22f7ee18f10105d20c221ffe",
+        "steps": 167,
+        "candidate_counts": [
+          0,
+          32,
+          17,
+          6,
+          0,
+          36,
+          60
+        ],
+        "stage_counts": [
+          36,
+          42,
+          12,
+          30,
+          31
+        ],
+        "stage_dwell": [
+          39,
+          47,
+          14,
+          33,
+          34
+        ],
+        "scoring_ms": 0.6181380637483487,
+        "physics_error": null
+      },
+      {
+        "scene": 1340080,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e112f3bd98098af63698f7e3976c070a585d08846a4c58ec5d84de807e9c9f70",
+        "action_hash": "dce0c72964f430bae6247ee3a4b6b59b4186d600fe8b03454db5723af4f6f07d",
+        "steps": 137,
+        "candidate_counts": [
+          0,
+          8,
+          26,
+          9,
+          0,
+          32,
+          49
+        ],
+        "stage_counts": [
+          39,
+          15,
+          12,
+          20,
+          38
+        ],
+        "stage_dwell": [
+          43,
+          17,
+          13,
+          22,
+          42
+        ],
+        "scoring_ms": 0.621160420949661,
+        "physics_error": null
+      },
+      {
+        "scene": 1340081,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "9670d0b3ed08549b2f144606fcd87fcd881abf3cb91b128beb551c8596211353",
+        "action_hash": "93d4c4825cc1a336ccc0891c16fbc9cc85fe487e677c981cf0b882dc5f2894e8",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          56,
+          11,
+          17,
+          3,
+          161,
+          112
+        ],
+        "stage_counts": [
+          52,
+          308,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          57,
+          343,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6128071548624171,
+        "physics_error": null
+      },
+      {
+        "scene": 1340082,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "695bf8adb0b5e569d3435a089b74f4e724ce2cddc865bc6d4838ac959fe9389d",
+        "action_hash": "50d0e30d74d1a3bd7e40d6b5186f625e82860b674565b98468705dbd72888c4b",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          38,
+          9,
+          7,
+          8,
+          255,
+          43
+        ],
+        "stage_counts": [
+          39,
+          309,
+          12,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          43,
+          343,
+          14,
+          0,
+          0
+        ],
+        "scoring_ms": 0.613360832600544,
+        "physics_error": null
+      },
+      {
+        "scene": 1340083,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "3e7447d2fd71f36f9d01332f031b5eeffa787eb26b526417021fff6f58239d4a",
+        "action_hash": "600c4b698b755cd55600e056f20e67dc08daa1f276f7c81def79e0067044d130",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          75,
+          13,
+          15,
+          1,
+          28,
+          228
+        ],
+        "stage_counts": [
+          39,
+          78,
+          13,
+          47,
+          183
+        ],
+        "stage_dwell": [
+          43,
+          86,
+          15,
+          52,
+          204
+        ],
+        "scoring_ms": 0.6109052234225802,
+        "physics_error": null
+      },
+      {
+        "scene": 1340084,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "5da3d3ed7ff39664d7a4f2efd7b6a4bef6827b744890c3633c758f448c79207a",
+        "action_hash": "71aaf4eb3d92dce74526ead0e8dd9b696c330acc6ac150379bf0f2bb8bf4776d",
+        "steps": 142,
+        "candidate_counts": [
+          0,
+          22,
+          13,
+          8,
+          3,
+          29,
+          53
+        ],
+        "stage_counts": [
+          42,
+          22,
+          12,
+          23,
+          29
+        ],
+        "stage_dwell": [
+          46,
+          25,
+          13,
+          26,
+          32
+        ],
+        "scoring_ms": 0.619202466623392,
+        "physics_error": null
+      },
+      {
+        "scene": 1340085,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "a2352a3ae0feaf81f06eacde3147fd7f3c8798bba1709dea199698d50ae76db1",
+        "action_hash": "bdbc4832dfd12a8ef7c03b8f3add7d9ee87d32591303a7a2eff40ba12dc6a864",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          49,
+          76,
+          2,
+          9,
+          71,
+          153
+        ],
+        "stage_counts": [
+          198,
+          162,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          219,
+          181,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6128956874211628,
+        "physics_error": null
+      },
+      {
+        "scene": 1340086,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "040ec2d0b29219c0beb92e501383481f99469a060492cbaa5b1c1fd55a3ea64f",
+        "action_hash": "2a46e14d0cd3c2bd940c95885f9433f5a793ad14f6572edda98e4183afd9eedb",
+        "steps": 397,
+        "candidate_counts": [
+          0,
+          61,
+          24,
+          16,
+          4,
+          64,
+          189
+        ],
+        "stage_counts": [
+          223,
+          45,
+          24,
+          20,
+          46
+        ],
+        "stage_dwell": [
+          247,
+          50,
+          27,
+          22,
+          51
+        ],
+        "scoring_ms": 0.6145842115826614,
+        "physics_error": null
+      },
+      {
+        "scene": 1340087,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "26100a64f335b762be64a2126e3bcb39d75affc1b4eeb3866265b7b740ed8041",
+        "action_hash": "837006ca25e886993995e9b6d5323f8648c4441176c5b0869e4b323829091760",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          136,
+          28,
+          1,
+          18,
+          38,
+          139
+        ],
+        "stage_counts": [
+          360,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.611918621386091,
+        "physics_error": null
+      },
+      {
+        "scene": 1340088,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "2b6a2eeeb2066216fd4977caf1f182dbed11806fa46981a23c78b6c49288e05f",
+        "action_hash": "6d705c745bc9f8ff94ab9de12bbdb0ac27e9cc312bc1a706cb09bd0108ea0153",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          67,
+          35,
+          8,
+          13,
+          131,
+          106
+        ],
+        "stage_counts": [
+          133,
+          28,
+          14,
+          185,
+          0
+        ],
+        "stage_dwell": [
+          147,
+          31,
+          16,
+          206,
+          0
+        ],
+        "scoring_ms": 0.610462265710036,
+        "physics_error": null
+      },
+      {
+        "scene": 1340089,
+        "success": false,
+        "approach": false,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "9be85c07ba6707a3163112dee7ffa3ec7b41004c3d2faa952e361aa710c16002",
+        "action_hash": "25f7f9c7f8b0f9d57d1457cc2bac98f6617f09c847428dccd7886be66df80080",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          4,
+          101,
+          0,
+          0,
+          0,
+          255
+        ],
+        "stage_counts": [
+          360,
+          0,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          400,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6105787288914952,
+        "physics_error": null
+      },
+      {
+        "scene": 1340090,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "e5ddc5d552c899c467822b536c246003e49814f7519710f108949ab81242c5bd",
+        "action_hash": "1aeb4872c4fbf41612d82952190d37bb6d30868aeff8418de9be837729e4d378",
+        "steps": 160,
+        "candidate_counts": [
+          0,
+          23,
+          14,
+          2,
+          1,
+          30,
+          74
+        ],
+        "stage_counts": [
+          35,
+          30,
+          12,
+          32,
+          35
+        ],
+        "stage_dwell": [
+          38,
+          34,
+          13,
+          36,
+          39
+        ],
+        "scoring_ms": 0.6156885291501465,
+        "physics_error": null
+      },
+      {
+        "scene": 1340091,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "a91b5f3c0701aa30b112644ab7a59869ce585a30b677fdd479c0e30f0e499b60",
+        "action_hash": "4bf2d71470c950f8cfcbb26cae538d998e06442aa724025b52c4198a9fc941be",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          7,
+          50,
+          50,
+          1,
+          40,
+          212
+        ],
+        "stage_counts": [
+          32,
+          16,
+          14,
+          18,
+          280
+        ],
+        "stage_dwell": [
+          35,
+          18,
+          15,
+          20,
+          312
+        ],
+        "scoring_ms": 0.6126330285850499,
+        "physics_error": null
+      },
+      {
+        "scene": 1340092,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "f43d6fc64ef0e0c24e7bfaab26c30378dce1cef9b727aa4bca471039908a5e8f",
+        "action_hash": "737044e04eeecf401fef5d7bd10278c16e14fe35f73d5377e57aceeab627e2b2",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          52,
+          13,
+          25,
+          7,
+          120,
+          143
+        ],
+        "stage_counts": [
+          43,
+          18,
+          11,
+          11,
+          277
+        ],
+        "stage_dwell": [
+          47,
+          20,
+          12,
+          13,
+          308
+        ],
+        "scoring_ms": 0.6105328211560845,
+        "physics_error": null
+      },
+      {
+        "scene": 1340093,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": false,
+        "initial_hash": "05a136f94a3330482daee34b01265bfe0939d265f20d6c1c79955dece2476f3c",
+        "action_hash": "69c8da7f6e1e7810cf761df70c062368a30b25973b494600adfbd583d1a7a481",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          121,
+          14,
+          17,
+          3,
+          32,
+          173
+        ],
+        "stage_counts": [
+          39,
+          18,
+          12,
+          291,
+          0
+        ],
+        "stage_dwell": [
+          43,
+          20,
+          13,
+          324,
+          0
+        ],
+        "scoring_ms": 0.6112684107696017,
+        "physics_error": null
+      },
+      {
+        "scene": 1340094,
+        "success": false,
+        "approach": true,
+        "lift": false,
+        "aligned": false,
+        "initial_hash": "219a18b0ae2645f662f088dcc383de4cdaadcc9330b313c844cf186354d74887",
+        "action_hash": "469afc83afcd1498d2a654d3a36d06efc5a3be2616ee4208e2303989f427c394",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          114,
+          2,
+          0,
+          4,
+          0,
+          240
+        ],
+        "stage_counts": [
+          35,
+          325,
+          0,
+          0,
+          0
+        ],
+        "stage_dwell": [
+          38,
+          362,
+          0,
+          0,
+          0
+        ],
+        "scoring_ms": 0.6105487674681678,
+        "physics_error": null
+      },
+      {
+        "scene": 1340095,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "b9eba948c5a8613dc85d77c2514116d7c8661e4b232b98f5f17cfc24aca23b79",
+        "action_hash": "572162b46886cfe1bd920a28e6bf6fe7681d08059c839fb5a39f4bfd7aff964b",
+        "steps": 151,
+        "candidate_counts": [
+          0,
+          34,
+          13,
+          6,
+          10,
+          40,
+          33
+        ],
+        "stage_counts": [
+          53,
+          27,
+          12,
+          24,
+          20
+        ],
+        "stage_dwell": [
+          58,
+          30,
+          14,
+          26,
+          23
+        ],
+        "scoring_ms": 0.6174605976625839,
+        "physics_error": null
+      },
+      {
+        "scene": 1340096,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "ec5c54751fdfd542d55bb5a1c696acc508f630f2c1b805c6ac48e1d2da5f5783",
+        "action_hash": "ff4a00d1894b302d566a37e7dd9b29df1da7cbbf4f8cea289bdb1538e18d4fb0",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          59,
+          13,
+          20,
+          9,
+          42,
+          217
+        ],
+        "stage_counts": [
+          34,
+          43,
+          13,
+          28,
+          242
+        ],
+        "stage_dwell": [
+          37,
+          48,
+          14,
+          32,
+          269
+        ],
+        "scoring_ms": 0.6120280841261977,
+        "physics_error": null
+      },
+      {
+        "scene": 1340097,
+        "success": false,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "ccabbb43893aff7cbfed92bc41fbff0ab586bfb4b3308be4abe6201b096e71bc",
+        "action_hash": "29937b3ddbf8c336e40443fb69cdb824729ed7808a736420f83970fdfb265986",
+        "steps": 400,
+        "candidate_counts": [
+          0,
+          23,
+          3,
+          1,
+          4,
+          19,
+          310
+        ],
+        "stage_counts": [
+          51,
+          13,
+          12,
+          14,
+          270
+        ],
+        "stage_dwell": [
+          56,
+          15,
+          13,
+          15,
+          301
+        ],
+        "scoring_ms": 0.6125782060229944,
+        "physics_error": null
+      },
+      {
+        "scene": 1340098,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "438031364ed1a6cea867c6dfabcbfce2a86ed4c2d8aad584cb254dd84ea9f13d",
+        "action_hash": "ab5aad6bb633cdc3eca3ffb43627c0460275b1a3b62666132855b59ea3f42791",
+        "steps": 132,
+        "candidate_counts": [
+          0,
+          26,
+          4,
+          7,
+          0,
+          29,
+          53
+        ],
+        "stage_counts": [
+          42,
+          14,
+          14,
+          19,
+          30
+        ],
+        "stage_dwell": [
+          46,
+          16,
+          15,
+          21,
+          34
+        ],
+        "scoring_ms": 0.6206964236535445,
+        "physics_error": null
+      },
+      {
+        "scene": 1340099,
+        "success": true,
+        "approach": true,
+        "lift": true,
+        "aligned": true,
+        "initial_hash": "7c99cfae8784e5d95e57bd02e8ab6d7acb8d1dc79336a47722bd7e01243c3de6",
+        "action_hash": "7e95b24016a259038412272721dfc2ab20aab6f82ec2e9d644e73784d83a0d79",
+        "steps": 140,
+        "candidate_counts": [
+          0,
+          16,
+          20,
+          3,
+          2,
+          33,
+          52
+        ],
+        "stage_counts": [
+          46,
+          20,
+          13,
+          13,
+          34
+        ],
+        "stage_dwell": [
+          51,
+          22,
+          14,
+          15,
+          38
+        ],
+        "scoring_ms": 0.6137903528435836,
+        "physics_error": null
+      }
+    ]
+  },
+  "completed": 200,
+  "total": 200,
+  "elapsed_seconds": 1292.166203737259
+}

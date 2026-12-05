@@ -1,0 +1,12 @@
+{
+  "core": {
+    "filename": "square_d1.hdf5",
+    "bytes": 1659441082,
+    "sha256": "bdb88ebb36f791645ed4b42512b5cf92e337c1673a71ddf4a7a6295c446fabdf"
+  },
+  "graph": {
+    "filename": "square_d1.hdf5",
+    "bytes": 135979164,
+    "sha256": "ccbcc4767f28b9af40c7f23d97a5b082f53d022e0ff4eb8fab888da8e49ad4f4"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "training_smoke": [
+    "bc_rnn",
+    "temporal_bc",
+    "svreg"
+  ],
+  "updates_per_component": 2,
+  "archived_full_rollout_parity": [
+    "pure_bc",
+    "raw"
+  ],
+  "policy_seed": 103,
+  "scene": 1340000,
+  "exact_action_hash": true,
+  "graph_preprocessing_exact_two_demos": true,
+  "target_bank_exact_80_demos": true,
+  "notebook_code_cells": "passed on CPU",
+  "evidence_checks": "passed",
+  "full_training_rerun": false,
+  "clean_environment_install": "not independently tested; smoke used recorded pinned runtime",
+  "standalone_fixed_evaluation": {
+    "bc_rnn": {
+      "policy_seed": 101,
+      "scene": 950000,
+      "success_steps_initial_hash_match": true
+    },
+    "temporal_bc": {
+      "policy_seed": 103,
+      "scene": 950000,
+      "success_steps_initial_hash_match": true
+    }
+  }
+}

@@ -1,0 +1,10 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "squared1-eval"
+version = "0.1.0"
+description = "Square D1: nongraph BC-RNN, Temporal GNN BC, and SVReg raw all-stage scoring"
+requires-python = ">=3.11"
+[tool.setuptools.packages.find]
+include = ["squared1*"]

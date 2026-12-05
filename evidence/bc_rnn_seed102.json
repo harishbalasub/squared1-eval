@@ -1,0 +1,1014 @@
+{
+  "checkpoint": "model_epoch_300_Square_D1_success_0.62.pth",
+  "horizon": 400,
+  "requested": 100,
+  "completed": 100,
+  "successes": 58,
+  "success_rate": 0.58,
+  "wilson95": [
+    0.4820630799889527,
+    0.672017750814887
+  ],
+  "episodes": [
+    {
+      "seed": 950000,
+      "success": true,
+      "steps": 171,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": "seed_950000.mp4",
+      "initial_state_sha256": "35b737fe0a413de458a3a4120f308e06afc282c892d0981d6c63c6a8d827e14d"
+    },
+    {
+      "seed": 950001,
+      "success": true,
+      "steps": 159,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "1b1f17f0e1b2171394c8102314da0697b8cc52eb74222621e76fdda67a5d2422"
+    },
+    {
+      "seed": 950002,
+      "success": true,
+      "steps": 161,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "ddcc4874eab000348f15bc4c81812aa73c1d5b351ffa1d53adee62c980695d90"
+    },
+    {
+      "seed": 950003,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "7ffdc4c7a6458c07c9fc59d565fd453810f4dfb0082634b220fbe36522797ae0"
+    },
+    {
+      "seed": 950004,
+      "success": true,
+      "steps": 121,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "31ee86b4c45d76f4df2ab1ffb300b0df94eb86b717f80337edc41c09f43c4d04"
+    },
+    {
+      "seed": 950005,
+      "success": true,
+      "steps": 126,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "8378ca14f8db4905d5ed14ebc8868a15dc6b482e9b03526eb8cbbd1fb41e1368"
+    },
+    {
+      "seed": 950006,
+      "success": true,
+      "steps": 138,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "e92389608b0c6ca70759b413e2c1b9337df7a9f48e7f39f855bb23d062bebd9e"
+    },
+    {
+      "seed": 950007,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "bec3f8509c2e21930a916762d75d6f112551eca81769468cdcbfa2b9d782d425"
+    },
+    {
+      "seed": 950008,
+      "success": true,
+      "steps": 164,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "eba59bfcc1eb15c4c4364eba6e70c40198deb3b6a55501813833c6bea9b59910"
+    },
+    {
+      "seed": 950009,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "fded4a9007791546a232e2e4f22e6d966b0cdfa459106ddbd8ba313bfc7d02d4"
+    },
+    {
+      "seed": 950010,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "c07b6462144d16f11c7dec3ee2804867d679fb1e43892c72e9e2be0cbf316924"
+    },
+    {
+      "seed": 950011,
+      "success": true,
+      "steps": 140,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "e2e9f8fe5bbdbd90d660dbc40fa1f8cb5f5176f225efae64b388290430cf8aec"
+    },
+    {
+      "seed": 950012,
+      "success": true,
+      "steps": 323,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "51822e0ddafe67887c6c873a2a17464dd7474796c66af6acf64d21c5026334a0"
+    },
+    {
+      "seed": 950013,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "07434602e73017b3c9883c7742896711843de60f68282cdfa0adcfb21d8870e6"
+    },
+    {
+      "seed": 950014,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "637813aff62a59311ad72eeb71881ed3512763149f064a75c12e31b60dbee53e"
+    },
+    {
+      "seed": 950015,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "384cc5c14f1542f9ab89e45704d235a2273e7a2ff47c4789eca866a1312f7e69"
+    },
+    {
+      "seed": 950016,
+      "success": true,
+      "steps": 171,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "4713e8d218d5b8f7fccccc3622c73bf3783a856261f3bd50051b2b2db2669b93"
+    },
+    {
+      "seed": 950017,
+      "success": true,
+      "steps": 167,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "c5417ef86fed12f56c658d38b357ba24ce4c0db84a9c6d1170c038facf0743a9"
+    },
+    {
+      "seed": 950018,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "859f1ca9b8bcd63ab5972e43cdb9151fea537021d7399c701469136c726ec634"
+    },
+    {
+      "seed": 950019,
+      "success": true,
+      "steps": 145,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "f2a36a2d8371213af68be1e70fe727ef9f1923fabe16b89aaa14ba1e5d5ed8e5"
+    },
+    {
+      "seed": 950020,
+      "success": true,
+      "steps": 138,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "266c71fd420ccdb15feab796e13aaddecb144fe37b897f15e14dc4820c1e7f19"
+    },
+    {
+      "seed": 950021,
+      "success": true,
+      "steps": 134,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "50a38d82f8c9cef496af73c5609cef5a6951640f02519b7160444a18de869048"
+    },
+    {
+      "seed": 950022,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "58829828eee8ff7b8239f503d7c6b38d9d41474dcff9fd6591d9125faf107c3b"
+    },
+    {
+      "seed": 950023,
+      "success": true,
+      "steps": 167,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "d68ff20baf5e5a35a8a595e2dff0931a3f4acaf69ecaf7e4fda55cd19c157482"
+    },
+    {
+      "seed": 950024,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "6ff264e5fa2acbc11e4e2051bfe21ce6ae2a47ff3e0c0d7cac7325d6584db31e"
+    },
+    {
+      "seed": 950025,
+      "success": true,
+      "steps": 171,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "25fb99a8a188f108c477dc06bf47e0d569f29706493844d61b8c0462bcf95994"
+    },
+    {
+      "seed": 950026,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "f1f7806eb2b399d76fa2a4e69198da6ed9f64fd4175973a774ea8d0fbd4ec2ab"
+    },
+    {
+      "seed": 950027,
+      "success": true,
+      "steps": 256,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "bfb23343d396933072b00b28cbc98cba6c9816d69b158140edb38f6711514293"
+    },
+    {
+      "seed": 950028,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "f7beadec32f724a0a636044ae71725eaa9363c4f8d2081e446a0b9bc09a0818d"
+    },
+    {
+      "seed": 950029,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "d4fac690ff112ac65e1b32fbc5994e46605ba65e2b3f3b43e50afa4147aa2bdb"
+    },
+    {
+      "seed": 950030,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "1aafa8e4f94d9a3f8ddb1d56dd4e0d1691548871374ee091258ec7b2d55fbd59"
+    },
+    {
+      "seed": 950031,
+      "success": true,
+      "steps": 362,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "1e8af6a33527a4399b73c79c7189bac806541fb66b915291d1ada1e1af934dbc"
+    },
+    {
+      "seed": 950032,
+      "success": true,
+      "steps": 151,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "ed2083bb55d0311e215aecd0cd2822aeda3375c26b48650a98ec97c47cae89d3"
+    },
+    {
+      "seed": 950033,
+      "success": true,
+      "steps": 141,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "b260621f641c8f14b4c306e088bda3ca484020fd18d75e38b45301a1b2eebf36"
+    },
+    {
+      "seed": 950034,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "437ffea34ed1f9560b58db0049fd1ed63ffb33b9c4a561c15ba1b771bf070b5d"
+    },
+    {
+      "seed": 950035,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "0533a07c8058cd023ba9f8a7a963b45626ced0a09c3f165d9966aafb648ddfe0"
+    },
+    {
+      "seed": 950036,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "b35be8b6d4d9e301c826f1f1a25e2ec397f1cd6dc34ea74bf8034276b5d53654"
+    },
+    {
+      "seed": 950037,
+      "success": true,
+      "steps": 132,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "42262a2f849a3aeb3e163c0b9e95b15d46057e1478d70249077277cf8b8310fc"
+    },
+    {
+      "seed": 950038,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "8cb414f8eb1da76c304f4ead6c7b09519789bd4a88e81eb7a1fb5a176262d681"
+    },
+    {
+      "seed": 950039,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "f080df56a937b47691012ce75d24881843e1d5e52d2b22327dc71de20e35704d"
+    },
+    {
+      "seed": 950040,
+      "success": true,
+      "steps": 144,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "543898208d9983a7d3d96d01e117676d54633620c8991f8efa2480434474f0dc"
+    },
+    {
+      "seed": 950041,
+      "success": true,
+      "steps": 132,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "b4bb066b31b68b193ec2de9907540756421d2fdc11bf1477c06a3d0bbdbbaef4"
+    },
+    {
+      "seed": 950042,
+      "success": true,
+      "steps": 161,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "919c2269d18fee863e21d5bf09b69f011f1ec691aeb3cec7bad0d0490310b7e1"
+    },
+    {
+      "seed": 950043,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "8e834b4a4fd5ccd46b71b2221898b954252973dca885ef3556c19cdafcb73bd1"
+    },
+    {
+      "seed": 950044,
+      "success": true,
+      "steps": 122,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "21be8725c415aa85b44059179c0bc1e99b7245ab63a7226ef68c4d7b181c1d78"
+    },
+    {
+      "seed": 950045,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "a9ff3b4d9affa290429d3f30d6444072406a7b89949d4ec381ea47348389d208"
+    },
+    {
+      "seed": 950046,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "ab9586be459b028be668c7903d7234af4fa2faf2afc4f01dded8f140e8ddd982"
+    },
+    {
+      "seed": 950047,
+      "success": true,
+      "steps": 177,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "be3281eeb870742d54fc52a1025d0187258f6c0ef141d7a96d20b83c4694ad34"
+    },
+    {
+      "seed": 950048,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "b6a1d2592b65fab5091cbd95ae9cc11dd177eb23938e827ca1260834476e4d0d"
+    },
+    {
+      "seed": 950049,
+      "success": true,
+      "steps": 140,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "e4038fefe3b47e61c463c86d01b9ecf6b73b195f76df834f3eb448a20f3f9c85"
+    },
+    {
+      "seed": 950050,
+      "success": true,
+      "steps": 161,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "9ca3c67e07701a25ec025b344c36234b2c6f47d9be07c3285f6a9b74fcdd148b"
+    },
+    {
+      "seed": 950051,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "3b354066b6fa041d534d1cfbc3da40d8da66ff3273ef6a45b713b42d469e1dc7"
+    },
+    {
+      "seed": 950052,
+      "success": true,
+      "steps": 135,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "430061ca148b721008d740a43f5c4455cacd043b6a4e95b6e1a0930e3fca16ad"
+    },
+    {
+      "seed": 950053,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "3708a8b4f2a465254d3dc76ce786a0a1b256689ecff1a766e36afcc56ea8413e"
+    },
+    {
+      "seed": 950054,
+      "success": true,
+      "steps": 137,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "23583b3f4b4c67dc186a581085eee36758829853f19b462f5936672ee147d018"
+    },
+    {
+      "seed": 950055,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "6a8f9608b690f21928feba665db361470e9d9d3734c33c9251108c93304072de"
+    },
+    {
+      "seed": 950056,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "ed559fa9f05a96337e5de61d14c4e1d2398e46f32053d9ac9ac226992cf0e478"
+    },
+    {
+      "seed": 950057,
+      "success": true,
+      "steps": 132,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "5910a0b3c23b21cbc40e73a98028d20d7ee9e068a09409a64e09a337853b7b0c"
+    },
+    {
+      "seed": 950058,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "85756c2fc226fc6ea69315801332c7104d58ebe334dd65acf5a9bc6b975f9ebe"
+    },
+    {
+      "seed": 950059,
+      "success": true,
+      "steps": 168,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "2552c0f6d7ee45759dc58448b348c3ade1f4d4152fd969607bdd1dcb9735c924"
+    },
+    {
+      "seed": 950060,
+      "success": true,
+      "steps": 128,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "d6d01927a4e4e8b55b68ea682d160e7d240092380d644dbb8e70b1b8e2d77f43"
+    },
+    {
+      "seed": 950061,
+      "success": true,
+      "steps": 192,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "727e9ebd7e8c2dc63f79d23b615127ba1730b1b141c04f1a622a31921225754e"
+    },
+    {
+      "seed": 950062,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "656f738d5edb664a7db11a92c7dcc4f1d3f8291449233c660ad023e321da43a6"
+    },
+    {
+      "seed": 950063,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "308d7fac358fe7ecb566574f410df34c55293f916338edd875e72926faab9281"
+    },
+    {
+      "seed": 950064,
+      "success": true,
+      "steps": 167,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "84c1bb979839191e737c9a4e7ef61206e65caa300634329aaed6e9e5aa8bc170"
+    },
+    {
+      "seed": 950065,
+      "success": true,
+      "steps": 135,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "a8b995e1a0e0b10444657d01cef905987badec7a354c62aa9fb3ad8bbeb12db5"
+    },
+    {
+      "seed": 950066,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "6af081483eb31f9c2f53b5db8d178622c20d78a67e8343244ffa0c487c9dfa93"
+    },
+    {
+      "seed": 950067,
+      "success": true,
+      "steps": 143,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "48395d75b461e54cc8282a7372b90249b0f7ec09c906b846294196df8cf99816"
+    },
+    {
+      "seed": 950068,
+      "success": true,
+      "steps": 131,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "74814d3441d4b976f3b9e28cc9583d3bde1a17808aeb8d2bd6b30ab470e4bd39"
+    },
+    {
+      "seed": 950069,
+      "success": true,
+      "steps": 129,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "0b29c4de6ad85293df1685f4f604e38126c6ccb8ab711d07ae16f64d201cdbaf"
+    },
+    {
+      "seed": 950070,
+      "success": true,
+      "steps": 183,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "b0411b992978ebeea96389b57a1cc4eb47934226197b3add475c47accda6c2c2"
+    },
+    {
+      "seed": 950071,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "f43973becd5dc267c1bc417e58b00cbb550cb69960809cc4effce6ecc3e27108"
+    },
+    {
+      "seed": 950072,
+      "success": true,
+      "steps": 146,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "ac60e6df76eab2677b41bb840cde7b9617f003da401e1ccd77af830742e29ace"
+    },
+    {
+      "seed": 950073,
+      "success": true,
+      "steps": 147,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "67147f268c6dc8d930d7b43384fc1852b6091e66c8e215a21f06ddac4477a18b"
+    },
+    {
+      "seed": 950074,
+      "success": true,
+      "steps": 142,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "ca4fbb1d9340d2f48fa7cc480fe1854c4ec1509d5deafc5b2448086f5d013fcc"
+    },
+    {
+      "seed": 950075,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "7cdaca0676ee114ef6d105cdae85049342e9a5d981e594b186f3dd6270a1ffc7"
+    },
+    {
+      "seed": 950076,
+      "success": true,
+      "steps": 151,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "bcd640fa576e546a8e37babef271bfec843fc66c2209e54bc623332301e7f52f"
+    },
+    {
+      "seed": 950077,
+      "success": true,
+      "steps": 158,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "598984abb3e182e81132534e7962ff8f2cfef5049b09498179eeb3c308015455"
+    },
+    {
+      "seed": 950078,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "50eda1dee41c192dec2547b4dce019ed9268b8d217df8d7cb5f9097866ba4423"
+    },
+    {
+      "seed": 950079,
+      "success": true,
+      "steps": 159,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "5573e9f4fd1ed9735c26cdc7c377ac067024a68d6e3c8b4a374f547d268fb7ae"
+    },
+    {
+      "seed": 950080,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "5b69a32a94603989d8ddce33164989cb8e49b8ecc36642e903501531f9f413a7"
+    },
+    {
+      "seed": 950081,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "6071dc071923c7d48e41b6f34fc3430abbc401eed9eafea58003b4c79a7169ec"
+    },
+    {
+      "seed": 950082,
+      "success": true,
+      "steps": 248,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "13b1fc67666197bf165101e677e1f433134351106157517d8bb577ccafa4ffb7"
+    },
+    {
+      "seed": 950083,
+      "success": true,
+      "steps": 248,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "b9ba361ded23afb4540d5bb1b6a8e29e33805feb2e558cacc5861b01c38eae4c"
+    },
+    {
+      "seed": 950084,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "40e832c65110edfc3bfadd3804b7796fe4a950edaa1b997bc53e6c61ab884cf1"
+    },
+    {
+      "seed": 950085,
+      "success": true,
+      "steps": 183,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "b6254609ca733062b08844f21c5e78e1a25c8d3d544fc328d5112c17d0531699"
+    },
+    {
+      "seed": 950086,
+      "success": true,
+      "steps": 161,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "1c01531b2f231ee3ccc1b480c0663c4231581a7b601deee12a3fec1a60f4018a"
+    },
+    {
+      "seed": 950087,
+      "success": true,
+      "steps": 254,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "cb4bd26e5c7851a02f2c085e831ec72f7458c5b47d25cd78ceba32312bcca48a"
+    },
+    {
+      "seed": 950088,
+      "success": true,
+      "steps": 155,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "7aba82914db5c6954f260c5367d494fd5ceebc8aba1fca7ccaa3d565bacbdb64"
+    },
+    {
+      "seed": 950089,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "abf5faedd0ed092875f610341ac3e83c9fc6628b4bb02aab42f05efbb1201139"
+    },
+    {
+      "seed": 950090,
+      "success": true,
+      "steps": 150,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "8c76b42a3916cdab95aeb0e1e50f6500f12be7f660a23fea8a15235983381ed3"
+    },
+    {
+      "seed": 950091,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "cb7e33e54cd3ff0e81cbf9e8af3405e264bc806c900905d288e535d0b217d22a"
+    },
+    {
+      "seed": 950092,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "2b71af5881e61e33f334763ab5b846495e2bb1d51c6b4dede2bf593071a65b02"
+    },
+    {
+      "seed": 950093,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "40dbfd8ee07f42d11eb6a61d1db9785cf91675e94dad277979eafde99927ad63"
+    },
+    {
+      "seed": 950094,
+      "success": true,
+      "steps": 273,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "d03196fdabd13c0d969ae4b4e1c378671c08b4f897bc75f179381513ae8b916a"
+    },
+    {
+      "seed": 950095,
+      "success": true,
+      "steps": 153,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "714e23a7a2c24ec45a8d7db43d5870f568c3b2d5316e9708559347b4c6ebd906"
+    },
+    {
+      "seed": 950096,
+      "success": false,
+      "steps": 400,
+      "reward": 0.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "9c1a7712c576d1a94f8f7435729cf451d47ebe34c79439f79e51f97289ed04df"
+    },
+    {
+      "seed": 950097,
+      "success": true,
+      "steps": 159,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "4534448f23e903cea259a8d0ec18b0c73adb8bfdcf8a20dc0bce7deefc096ada"
+    },
+    {
+      "seed": 950098,
+      "success": true,
+      "steps": 131,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "0cc00483d566b341705724d0a50b0ec0a8c563cdfdfe40f49a4c1c522e5a0a0d"
+    },
+    {
+      "seed": 950099,
+      "success": true,
+      "steps": 164,
+      "reward": 1.0,
+      "first_piece_assembled": false,
+      "physics_error": null,
+      "video": null,
+      "initial_state_sha256": "6cb8e9ed545a74c50bd0a4b39f77958fee8c7d1da9febeeb824bb9cd0c768de7"
+    }
+  ]
+}

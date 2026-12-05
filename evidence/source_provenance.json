@@ -1,0 +1,7 @@
+{
+  "source_root": "GraphJEPA-demo/mimicgen-benchmark",
+  "temporal_bc": "temporal300",
+  "svreg": "temporal_aux300",
+  "raw_controller": "allstage_trained_pilot raw arm",
+  "adaptation": "Package imports and explicit paths; removed unrelated objectives/arms. Validate action parity before claiming archived score reproduction."
+}

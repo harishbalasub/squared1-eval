@@ -1,0 +1,72 @@
+{
+  "101": {
+    "svreg": {
+      "filename": "model_epoch_300_Square_D1_success_0.62.pth",
+      "sha256": "a4037789308fe62ca8f00679da783ce91055f4a3acf0ab34a22a3f63509f1771"
+    },
+    "bc_rnn": {
+      "filename": "model_epoch_300.pth",
+      "sha256": "c1b6be4540650ccc283878be1566b106955cf62a01512bd96e9b35074d2123ee"
+    },
+    "temporal_bc": {
+      "filename": "model_epoch_300_Square_D1_success_0.6.pth",
+      "sha256": "3860624d536731b2fbb45108d5fa030cf5163b8561e43ca2d2c6cab85bd1f873"
+    }
+  },
+  "102": {
+    "svreg": {
+      "filename": "model_epoch_300_Square_D1_success_0.72.pth",
+      "sha256": "5602273251834ce3225187cfd9f032982db2be1e8d6891e2a21fc068bd6e6915"
+    },
+    "bc_rnn": {
+      "filename": "model_epoch_300_Square_D1_success_0.62.pth",
+      "sha256": "2e219bf06be83ced831233018c0bea996ee7558097bcbfc37f68fa6fae96bc39"
+    },
+    "temporal_bc": {
+      "filename": "model_epoch_300.pth",
+      "sha256": "0e43c9a4d00623b6f30fcb3468c1ca5d40a39275cc92ffaf81b10f3bd19698a4"
+    }
+  },
+  "103": {
+    "svreg": {
+      "filename": "model_epoch_300.pth",
+      "sha256": "dc5e9122f5d3295ead4f0409f14db9f8fd52408d3b81bd43d3d2c169adaec73f"
+    },
+    "bc_rnn": {
+      "filename": "model_epoch_300_Square_D1_success_0.72.pth",
+      "sha256": "bdd7f6b00bcebfdc9e170693a9acbadb9a06125dacbbaf2f706fbb7f6da98ade"
+    },
+    "temporal_bc": {
+      "filename": "model_epoch_300_Square_D1_success_0.64.pth",
+      "sha256": "b1e0d08efd00ddd81c14c84d0f210aa0484f82a3eb30db9561e522fa4c41ae76"
+    }
+  },
+  "104": {
+    "svreg": {
+      "filename": "model_epoch_300_Square_D1_success_0.72.pth",
+      "sha256": "ac7f9bf0dd316f1b6ed7b6319e8f610cb357ad524b68a97909f8394a6fd2a36f"
+    },
+    "bc_rnn": {
+      "filename": "model_epoch_300_Square_D1_success_0.58.pth",
+      "sha256": "7a4a9c94c9233a579cc6898cd8d1480133c1df31c16cff7ccc343843eae99402"
+    },
+    "temporal_bc": {
+      "filename": "model_epoch_300_Square_D1_success_0.72.pth",
+      "sha256": "e561908bd47cb75dda2bf5468724dcb5eae0b89af242957f4720281c65a77383"
+    }
+  },
+  "105": {
+    "svreg": {
+      "filename": "model_epoch_300.pth",
+      "sha256": "e0495551b4aa2909ebb9f8f6ef8c79593870b0543332ce91aea39b75dfddb2af"
+    },
+    "bc_rnn": {
+      "filename": "model_epoch_300_Square_D1_success_0.6.pth",
+      "sha256": "30ab2dbe204c688d374f56ddc44b37237a8934cd8cb6411bc697c5a39ea76999"
+    },
+    "temporal_bc": {
+      "filename": "model_epoch_300.pth",
+      "sha256": "1e9ce303e4b224fc08da674c228882e6e08dcc578e2811df4f260f7d5261519b"
+    }
+  }
+}
