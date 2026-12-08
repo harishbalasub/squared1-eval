@@ -14,8 +14,8 @@ with zipfile.ZipFile(PUB/'colab_bundle.zip') as z:
     existing = {n:z.read(n) for n in z.namelist()}
 with zipfile.ZipFile(PUB/'colab_bundle.zip', 'w', zipfile.ZIP_DEFLATED) as z:
     for name, data in existing.items():
-        if name not in ('colab/temporal_runtime.zip', 'colab/temporal_playback_example.html'):
+        if name not in ('colab/temporal_runtime.zip', 'colab/temporal_playback_example.html', 'colab/svreg_playback_example.html'):
             z.writestr(name, data)
-    for name in ('temporal_runtime.zip', 'temporal_playback_example.html'):
+    for name in ('temporal_runtime.zip', 'temporal_playback_example.html', 'svreg_playback_example.html'):
         z.write(PUB/name, 'colab/'+name)
 print('Refreshed Colab runtime source bundle and recorded example.')

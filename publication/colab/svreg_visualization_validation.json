@@ -1,0 +1,20 @@
+{
+  "scene": 1340000,
+  "training_seed": 101,
+  "success": true,
+  "steps": 218,
+  "initial_hash": "06bff7bf23c2e651fbebd5848c4fe097648c844bbd26dd9468945b24e10fca72",
+  "action_hash": "862f8df96ab34bf15865ef95b9a436e889a396ebe89c077a8f60b409f93fe8f0",
+  "native_action_parity": true,
+  "fps": 20,
+  "checkpoint_hashes": {
+    "pure": "3860624d536731b2fbb45108d5fa030cf5163b8561e43ca2d2c6cab85bd1f873",
+    "svreg": "a4037789308fe62ca8f00679da783ce91055f4a3acf0ab34a22a3f63509f1771"
+  },
+  "targets_sha256": "7101035bc5688a342d9d46fb4fda2ec654bfd6eb707789efce1e385f137d8e7f",
+  "score_definition": "Minimum over 8 retrieved demo targets of mean squared normalized latent difference; lower is preferred",
+  "physics_error": null,
+  "archive_match": true,
+  "rendering_verified": false,
+  "shutdown_warning": "EGL destructor warnings after successful exit; no rollout physics error."
+}
