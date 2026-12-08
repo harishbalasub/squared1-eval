@@ -1,0 +1,22 @@
+{
+  "scene": 950000,
+  "training_seed": 101,
+  "checkpoint": "model_epoch_300_Square_D1_success_0.6.pth",
+  "checkpoint_sha256": "3860624d536731b2fbb45108d5fa030cf5163b8561e43ca2d2c6cab85bd1f873",
+  "success": true,
+  "steps": 151,
+  "fps": 20,
+  "initial_state_sha256": "35b737fe0a413de458a3a4120f308e06afc282c892d0981d6c63c6a8d827e14d",
+  "action_sha256": "92a1628c333853274c3c3f189cc93d1f788de32291a5f478ed4d02c85ca9acd2",
+  "native_action_parity": true,
+  "physics_error": null,
+  "diagnostic_alignment": "Pre-action observation; final frame holds last memory",
+  "validation": "Real DGX rollout; exact native action parity and archived hash/outcome/steps match. Hosted Colab setup not yet executed.",
+  "notebook_code_syntax": true,
+  "javascript_syntax": true,
+  "playback_control_logic": "Passed DOM-mock checks: initialization, node/layer selection, frame seeking, reset/final labels, play control. Not a rendered browser test.",
+  "hosted_colab_verified": false,
+  "browser_layout_verified": false,
+  "archived_initial_hash_success_steps_match": true,
+  "ten_step_memory_resets_verified": true
+}

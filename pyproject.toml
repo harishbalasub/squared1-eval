@@ -8,3 +8,6 @@ description = "Square D1: nongraph BC-RNN, Temporal GNN BC, and SVReg raw all-st
 requires-python = ">=3.11"
 [tool.setuptools.packages.find]
 include = ["squared1*"]
+
+[tool.setuptools.package-data]
+squared1 = ["temporal_playback.html"]
