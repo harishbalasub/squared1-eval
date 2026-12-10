@@ -1,0 +1,30 @@
+{
+  "earlier": {
+    "rescues": 120,
+    "regressions": 129
+  },
+  "development": {
+    "rescues": 125,
+    "regressions": 135
+  },
+  "final": {
+    "rescues": 129,
+    "regressions": 116
+  },
+  "new1": {
+    "rescues": 120,
+    "regressions": 136
+  },
+  "new2": {
+    "rescues": 117,
+    "regressions": 152
+  },
+  "new3": {
+    "rescues": 94,
+    "regressions": 135
+  },
+  "all_six": {
+    "rescues": 705,
+    "regressions": 803
+  }
+}
