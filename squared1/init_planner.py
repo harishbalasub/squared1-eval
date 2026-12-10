@@ -1,6 +1,6 @@
 import argparse,json,hashlib
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--pure',type=Path,required=True);p.add_argument('--svreg',type=Path,required=True);p.add_argument('--dataset',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--seed',type=int,choices=range(101,106),required=True);p.add_argument('--seed-start',type=int,default=1340000);p.add_argument('--episodes',type=int,default=100);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--pure',type=Path,required=True);p.add_argument('--svreg',type=Path,required=True);p.add_argument('--dataset',type=Path,required=True);p.add_argument('--run',type=Path,required=True);p.add_argument('--seed',type=int,choices=range(101,111),required=True);p.add_argument('--seed-start',type=int,default=1340000);p.add_argument('--episodes',type=int,default=100);a=p.parse_args()
 if a.run.exists():raise FileExistsError(a.run)
 assert a.dataset.is_file()
 def ckpt(p):

@@ -15,9 +15,11 @@ No retired graph/global-LSTM models, Slow SVReg, SADL, learned value heads, MRGI
 - `evidence/`: per-episode outcomes, checksums and recorded aggregate results, separate from newly generated runs.
 - `publication/blog/`: standalone HTML/CSS and only the displayed GIFs.
 - `publication/colab/`: runnable offline algorithm notebook and its companion assets ZIP.
-- `docs/REPRODUCE.md`: installation and complete train → evaluate commands for seeds 101–105.
+- `docs/REPRODUCE.md`: installation and train → evaluate commands, including optional clipped models for seeds 101–110.
 
 **Start with [the replication guide](docs/REPRODUCE.md).** Training is expensive and is never started automatically by installing or importing this repository. No dataset or trained checkpoint is bundled. Download the official dataset and train locally. Checkpoint hashes identify archived experiments; they are not downloadable weights. Reproducing an exact archived trajectory additionally requires the matching checkpoint and runtime. New training runs reproduce the protocol, not a guarantee of identical percentages across hardware.
+
+Optional **global gradient clipping** is supported for Temporal GNN BC and joint SVReg training with `--max-grad-norm 10`. Defaults remain unclipped, and Temporal BC keeps its original pooled readout. See the [clipping instructions](docs/REPRODUCE.md#optional-temporal-bc-and-svreg-gradient-clipping) and [clipped raw-scoring workflow](docs/REPRODUCE.md#clipped-svreg-raw-scoring-with-clipped-temporal-bc).
 
 ## Recorded results (successes / 100)
 
