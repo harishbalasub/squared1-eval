@@ -22,7 +22,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting? Does a graph-based policy outperform behavior cloning with a recurrent neural network (BC-RNN), the baseline used by MimicGen? Does a Joint Embedding Predictive Architecture (JEPA)-inspired latent predictor with sliced variance regularization (SVReg) improve action selection on Square D1? Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history."
+    "text": "Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting Does a graph-based policy outperform behavior cloning with a recurrent neural network (BC-RNN), the baseline used by MimicGen Does a Joint Embedding Predictive Architecture (JEPA)-inspired latent predictor with sliced variance regularization (SVReg) improve action selection on Square D1 Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history."
   },
   {
     "kind": "paragraph",
