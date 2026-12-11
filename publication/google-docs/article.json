@@ -35,7 +35,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Graphs can represent robot structure, interacting objects, maps, or teams. A scene graph is a representation; learning messages on it is an additional modeling choice. The robotics survey [10] places our work among these applications."
+    "text": "Graphs are used in robotics to represent several types of relationships. For example, nodes and edges can describe kinematic connections between robot links, spatial relationships among interacting objects, connectivity in a map, or coordination within a multi-robot team [10]. A scene graph specifies which entities and relationships are represented, but it does not by itself determine how information should be processed. Using a GNN to learn how messages are computed and aggregated along the graph’s edges is an additional modeling choice. Our project makes this choice to study robot–object dynamics and control."
   },
   {
     "kind": "table",
@@ -84,7 +84,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "MimicGen adapts object-centric segments of a small collection of human demonstrations to generate trajectories for new configurations [1]; DexMimicGen [2] extends the same idea to bimanual dexterous manipulation. In Square, a Panda arm grasps a square nut, lifts it, aligns it with a peg, and inserts it. D0 and D1 denote two initialization distributions; D1 changes the starting configurations. These are variations of one task, rather than unseen-task learning."
+    "text": "MimicGen adapts object-centric segments of a small collection of human demonstrations to generate trajectories for new configurations [1]; DexMimicGen [2] extends the same idea to bimanual dexterous manipulation. In Square, a Panda arm grasps a square nut, lifts it, aligns it with a peg, and inserts it. D0 and D1 use the same Square assembly task but differ in their initial configurations. Therefore, the D1 evaluation measures robustness to an initialization shift rather than generalization to an unseen task."
   },
   {
     "kind": "paragraph",
