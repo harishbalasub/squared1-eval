@@ -1,0 +1,6 @@
+Application,Graph representation and example
+Dynamics and control,Bodies or robot links exchange geometric context. Our study uses robot–object pose histories for forecasting and action prediction.
+Autonomous driving,"VectorNet [11] encodes road polylines and agent trajectories, then models their interactions."
+Semantic mapping,ConceptGraphs [12] builds open-vocabulary three-dimensional (3D) object graphs from visual observations for planning.
+Interactive manipulation,RoboEXP [13] discovers action-conditioned scene relationships through interaction. Our graph assumes object poses are available.
+Multi-robot planning,Shared 3D scene graphs connect robot capabilities and object maps to task and motion planning [14].
