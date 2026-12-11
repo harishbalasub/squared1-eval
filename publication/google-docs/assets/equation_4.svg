@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="406.41pt" height="34.62pt" viewBox="0 0 406.41 34.62" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="619.2pt" height="46.8pt" viewBox="0 0 619.2 46.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-10T16:21:42.510243</dc:date>
+    <dc:date>2026-12-10T16:56:09.326823</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -21,16 +21,16 @@
  </defs>
  <g id="figure_1">
   <g id="patch_1">
-   <path d="M 0 34.62
-L 406.41 34.62
-L 406.41 -0
-L 0 -0
+   <path d="M 0 46.8
+L 619.2 46.8
+L 619.2 0
+L 0 0
 z
 " style="fill: #e6f1ed"/>
   </g>
   <g id="text_1">
    <!-- $\mathcal{L}=\mathcal{L}_{\mathrm{BC}}+\mathrm{MSE}\!\left(P(z_t,a_t),z_{t+1}\right)+\mathbb{E}_{u}\!\left[\max\!\left(0,1-\mathrm{std}(z\cdot u)\right)^{2}\right]$ -->
-   <g style="fill: #142e36" transform="translate(8.64 22.290469) scale(0.17 -0.17)">
+   <g style="fill: #142e36" transform="translate(21.672 28.380469) scale(0.17 -0.17)">
     <defs>
      <path id="STIXNonUnicode-Italic-e238" d="M 4070 915
 L 4179 800
