@@ -174,12 +174,12 @@
   },
   {
     "kind": "paragraph",
-    "text": "PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation with the same IncomingMean layer, built on PyG’s MessagePassing interface, that the companion notebook uses; the notebook and checks numerical agreement with the archived implementation."
+    "text": "PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation; the companion notebook implements mean aggregation with PyG’s MessagePassing interface and checks numerical agreement with the archived implementation."
   },
   {
     "kind": "code",
     "title": "Spatial messages and mean aggregation",
-    "text": "class IncomingMean(MessagePassing):\n    \"\"\"Average precomputed edge messages at each destination node.\"\"\"\n    def __init__(self):\n        super().__init__(aggr=\"mean\", flow=\"source_to_target\")\n    def forward(self, edge_index, edge_messages, node_count):\n        return self.propagate(edge_index, edge_attr=edge_messages,\n                              size=(node_count, node_count))\n    def message(self, edge_attr):\n        return edge_attr  # messages come from the learned MLP below\n\ntopology = Batch.from_data_list([graph] * (batch * time))  # one copy per frame\nsrc, dst = topology.edge_index\naggregate = IncomingMean()\nfor message, update in zip(messages, updates):\n    msg = message(torch.cat([h[src], h[dst], edge], -1))\n    incoming = aggregate(topology.edge_index, msg, len(h))\n    h = h + update(torch.cat([h, incoming], -1))"
+    "text": "import torch\nfrom torch_geometric.data import Batch\nfrom torch_geometric.nn import MessagePassing\n\n\nclass IncomingMean(MessagePassing):\n    \"\"\"Average precomputed edge messages at each destination node.\"\"\"\n\n    def __init__(self):\n        super().__init__(aggr=\"mean\", flow=\"source_to_target\")\n\n    def forward(self, edge_index, edge_messages, node_count):\n        return self.propagate(edge_index, edge_attr=edge_messages,\n                              size=(node_count, node_count))\n\n    def message(self, edge_attr):\n        return edge_attr  # messages come from the learned MLP below\n\n\ntopology = Batch.from_data_list([graph] * (batch * time))  # one copy per frame\nsrc, dst = topology.edge_index\naggregate = IncomingMean()\nfor message, update in zip(messages, updates):\n    msg = message(torch.cat([h[src], h[dst], edge], -1))\n    incoming = aggregate(topology.edge_index, msg, len(h))\n    h = h + update(torch.cat([h, incoming], -1))"
   },
   {
     "kind": "equation",
