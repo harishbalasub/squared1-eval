@@ -143,7 +143,7 @@ output = [f'''<!doctype html>
 <header class="hero" id="top">
 <div class="header-inner">
 <p class="eyebrow">CS224W · MACHINE LEARNING WITH GRAPHS · DECEMBER 2026</p>
-<h1>Graph learning for<br>robotic assembly</h1>
+<h1>{esc(title)}</h1>
 <p class="subtitle">{prose(subtitle, seen_terms=set())}</p>
 <p class="byline">{esc(byline)}</p>
 <nav aria-label="Article navigation">
