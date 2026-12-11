@@ -142,10 +142,10 @@ output = [f'''<!doctype html>
 <a class="skip-link" href="#main">Skip to article</a>
 <header class="hero" id="top">
 <div class="header-inner">
+<p class="byline"><em>{esc(byline)}</em></p>
 <p class="eyebrow">CS224W · MACHINE LEARNING WITH GRAPHS · DECEMBER 2026</p>
 <h1>{esc(title)}</h1>
 <p class="subtitle">{prose(subtitle, seen_terms=set())}</p>
-<p class="byline">{esc(byline)}</p>
 <nav aria-label="Article navigation">
 <a href="#setup">Setup</a><a href="#methods">Architectures</a><a href="#forecasting">Forecasting</a><a href="#results">Policy results</a><a href="#colab">Code &amp; Colab</a><a href="#references">References</a>
 </nav>
