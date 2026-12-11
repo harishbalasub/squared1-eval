@@ -50,6 +50,10 @@ def prose(text, *, seen_terms=None):
             else:
                 number = TERM_REFERENCES[key]
                 parts.append(f'<a class="reference-term" href="#ref-{number}" title="Reference {number}">{esc(value)}</a>')
+                following = re.match(r'\s*\[(\d+(?:,\s*\d+)*)\]', text[match.end():])
+                cited_numbers = re.findall(r'\d+', following[1]) if following else []
+                if str(number) not in cited_numbers:
+                    parts.append(f' <a class="citation" href="#ref-{number}">[{number}]</a>')
                 seen.add(key)
         end = match.end()
     parts.append(esc(text[end:]))
