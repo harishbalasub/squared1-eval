@@ -291,6 +291,7 @@ chosen = candidates[latent_distances.argmin()]</code></pre></div>
 <p class="table-note">Table 1. Mean position error ± sample SD in centimeters. History MLP flattens the four frames; GRU reads the same state sequence as a vector; Messages off retains the graph architecture and parameter allocation but zeroes incoming messages.</p>
 <p>Temporal GNN has the lowest mean in all six split/data-size comparisons. At 800 demonstrations, its error is 7.1% below GRU on D0 and 17.8% below GRU on D1. Paired 95% intervals exclude zero for all D0 sizes and D1 at 80 demonstrations. For D1 at 200 and 800, the gains over Messages off are 0.0116 and 0.0279 cm, with intervals spanning zero.</p>
 <p>The graph encoder receives the proposed actions before spatial and temporal encoding, whereas the vector GRU receives them after encoding its state history. Their comparison therefore reflects both architecture and action-conditioning design. Messages off keeps the conditioning design fixed and more directly isolates spatial message passing.</p>
+<p>We also tested <strong>peg-frame canonicalization</strong>: expressing scene geometry and action vectors in a coordinate system centered on and aligned with the peg, then converting predicted displacements back to world coordinates. This did not consistently improve forecasting accuracy over the directly supervised Temporal GNN.</p>
 </section>
 <section id="results" aria-labelledby="results-title">
 <h2 id="results-title">Experiment 2: Impact of GNN and latent planning on Square D1</h2>
