@@ -443,7 +443,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "All sets use the same Square D1 randomization rules. They are distinct samples, not six difficulty levels. Each model has 6,000 evaluated episodes: 600 unique scenes reused across ten training seeds. Matching initial states support paired comparisons. Sets A–C were used during model selection; sets D–F were held out from that process. We report the D–F comparison alongside the descriptive aggregate across all six sets."
+    "text": "All sets use the same Square D1 randomization rules. They are distinct samples, not six difficulty levels. Each model has 6,000 evaluated episodes: 600 unique scenes reused across ten training seeds. Matching initial states support paired comparisons."
   },
   {
     "kind": "figure",
