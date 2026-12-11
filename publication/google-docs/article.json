@@ -231,11 +231,11 @@
     "text": "L = LBC + MSE(P(zₜ, aₜ), zₜ₊₁) + Eᵤ[max(0, 1 − std(z · u))²]",
     "notes": "MSE means mean squared error. Each u is a random unit direction in latent space; std is standard deviation. We use 256 directions and a 128-dimensional action-conditioned GRU predictor. All three loss weights are one. Gradients reach both encoded branches; there is no exponential-moving-average teacher or stop-gradient target.",
     "latex": [
-      "\\mathcal{L}=\\mathcal{L}_{\\mathrm{BC}}+\\mathrm{MSE}\\!\\left(P(z_t,a_t),z_{t+1}\\right)",
-      "\\qquad\\quad+\\mathbb{E}_{u}\\!\\left[\\max\\!\\left(0,1-\\mathrm{std}(z\\cdot u)\\right)^{2}\\right]"
+      "\\mathcal{L}=\\mathcal{L}_{\\mathrm{BC}}+\\mathrm{MSE}\\!\\left(P(z_t,a_t),z_{t+1}\\right)+\\mathbb{E}_{u}\\!\\left[\\max\\!\\left(0,1-\\mathrm{std}(z\\cdot u)\\right)^{2}\\right]"
     ],
     "math_image": "assets/equation_4.png",
-    "math_svg": "assets/equation_4.svg"
+    "math_svg": "assets/equation_4.svg",
+    "compact": true
   },
   {
     "kind": "paragraph",

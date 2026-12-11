@@ -149,7 +149,8 @@ for block in BLOCKS[3:]:
         table_number += 1
         output.append(table_html(block, section, table_number))
     elif kind == 'equation':
-        output.append(f'<h4>{esc(block["title"])}</h4><div class="equation" role="group" aria-label="{esc(block["title"])}"><img src="{esc(block["math_svg"])}" alt="{esc(block["text"])}"></div><p class="equation-notes">{prose(block["notes"])}</p>')
+        equation_class = 'equation compact' if block.get('compact') else 'equation'
+        output.append(f'<h4>{esc(block["title"])}</h4><div class="{equation_class}" role="group" aria-label="{esc(block["title"])}"><img src="{esc(block["math_svg"])}" alt="{esc(block["text"])}"></div><p class="equation-notes">{prose(block["notes"])}</p>')
     elif kind == 'code':
         output.append(f'<div class="code-block"><div class="code-caption"><span>{esc(block["title"])}</span><span class="language">Python</span></div><pre tabindex="0"><code>{code_html(text)}</code></pre></div>')
     elif kind == 'panel':
