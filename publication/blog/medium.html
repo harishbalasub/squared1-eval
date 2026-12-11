@@ -14,7 +14,7 @@
 <div class="header-inner">
 <p class="eyebrow">CS224W · MACHINE LEARNING WITH GRAPHS · DECEMBER 2026</p>
 <h1>Graph learning for<br>robotic assembly</h1>
-<p class="subtitle">Motion forecasting, temporal imitation and latent planning on MimicGen Square</p>
+<p class="subtitle">Motion forecasting, temporal imitation and latent planning on <a class="reference-term" href="#ref-1" title="Reference 1">MimicGen</a> Square</p>
 <p class="byline">Harish Balasubramaniam, Jinxuan Wu and Austin Bond</p>
 <nav aria-label="Article navigation">
 <a href="#setup">Setup</a><a href="#methods">Architectures</a><a href="#forecasting">Forecasting</a><a href="#results">Policy results</a><a href="#colab">Code &amp; Colab</a><a href="#references">References</a>
@@ -25,7 +25,7 @@
 <section id="overview" aria-labelledby="overview-title">
 <h2 id="overview-title">The question behind the experiment</h2>
 <p>A robot assembling a nut and peg must reason about relationships: where its fingers are relative to the nut, whether the nut moves with the hand, and how the nut approaches the peg. Graph neural networks (GNNs) make those relationships explicit. We investigate whether that structure helps both predict motion and complete a manipulation task.</p>
-<p>Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting? Does a graph-based policy outperform behavior cloning with a recurrent neural network (BC-RNN), the baseline used by MimicGen? Does a Joint Embedding Predictive Architecture (JEPA)-inspired latent predictor with sliced variance regularization (SVReg) improve action selection on Square D1? Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history.</p>
+<p>Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting? Does a graph-based policy outperform behavior cloning with a recurrent neural network (<a class="reference-term" href="#ref-3" title="Reference 3">BC-RNN</a>), the baseline used by <a class="reference-term" href="#ref-1" title="Reference 1">MimicGen</a>? Does a Joint Embedding Predictive Architecture (<a class="reference-term" href="#ref-4" title="Reference 4">JEPA</a>)-inspired latent predictor with sliced variance regularization (<a class="reference-term" href="#ref-4" title="Reference 4">SVReg</a>) improve action selection on Square D1? Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history.</p>
 <p>The results separate prediction from control. A Temporal GNN achieves the lowest mean forecasting error in every tested data-size/split combination. Across ten training seeds and six sets of 100 Square D1 scenes, Temporal GNN BC averages 65.47% success versus 61.55% for Baseline BC-RNN. Adding SVReg stage scoring yields 63.83%. Graph learning is promising here, while useful latent prediction does not automatically produce better decisions.</p>
 </section>
 <section id="context" aria-labelledby="context-title">
@@ -41,15 +41,15 @@
 </tr>
 <tr>
 <th scope="row">Autonomous driving</th>
-<td>VectorNet <a class="citation" href="#ref-11">[11]</a> encodes road polylines and agent trajectories, then models their interactions.</td>
+<td><a class="reference-term" href="#ref-11" title="Reference 11">VectorNet</a> <a class="citation" href="#ref-11">[11]</a> encodes road polylines and agent trajectories, then models their interactions.</td>
 </tr>
 <tr>
 <th scope="row">Semantic mapping</th>
-<td>ConceptGraphs <a class="citation" href="#ref-12">[12]</a> builds open-vocabulary three-dimensional (3D) object graphs from visual observations for planning.</td>
+<td><a class="reference-term" href="#ref-12" title="Reference 12">ConceptGraphs</a> <a class="citation" href="#ref-12">[12]</a> builds open-vocabulary three-dimensional (3D) object graphs from visual observations for planning.</td>
 </tr>
 <tr>
 <th scope="row">Interactive manipulation</th>
-<td>RoboEXP <a class="citation" href="#ref-13">[13]</a> discovers action-conditioned scene relationships through interaction. Our graph assumes object poses are available.</td>
+<td><a class="reference-term" href="#ref-13" title="Reference 13">RoboEXP</a> <a class="citation" href="#ref-13">[13]</a> discovers action-conditioned scene relationships through interaction. Our graph assumes object poses are available.</td>
 </tr>
 <tr>
 <th scope="row">Multi-robot planning</th>
@@ -71,7 +71,7 @@
 <p>A long short-term memory (LSTM) network supplies global temporal memory in the baseline. A gated recurrent unit (GRU) supplies node-wise memory in the graph policy. Both output a Gaussian mixture model (GMM), a weighted mixture of action distributions. Training uses negative log-likelihood (NLL), which rewards assigning high probability to demonstrated actions.</p>
 <figure><img src="../google-docs/assets/architectures.png" alt="Figure 2. Three architectures. The first two execute imitation actions. SVReg stage scoring combines the independently trained Temporal GNN BC nominal policy with a separate learned latent predictor. GRU means gated recurrent unit; NLL means negative log-likelihood. Clipping limits the global gradient L2 norm to 10 during the graph-policy and scorer fits." loading="lazy" decoding="async"><figcaption>Figure 2. Three architectures. The first two execute imitation actions. SVReg stage scoring combines the independently trained Temporal GNN BC nominal policy with a separate learned latent predictor. GRU means gated recurrent unit; NLL means negative log-likelihood. Clipping limits the global gradient L2 norm to 10 during the graph-policy and scorer fits.</figcaption></figure>
 <h3>Baseline BC-RNN</h3>
-<p>We use MimicGen’s low-dimensional BC-RNN baseline architecture [1, 3]: a two-layer LSTM with 400 hidden units per layer, followed by a five-component GMM over the seven-dimensional action. A vector representation can already learn relationships between the gripper and objects; graph structure must earn its benefit through a useful organization of that information. Our fixed-final, 300-epoch evaluation is a defined comparison protocol, not an exact reproduction of every MimicGen training and reporting choice.</p>
+<p>We use MimicGen’s low-dimensional BC-RNN baseline architecture <span class="citation">[<a href="#ref-1">1</a>, <a href="#ref-3">3</a>]</span>: a two-layer LSTM with 400 hidden units per layer, followed by a five-component GMM over the seven-dimensional action. A vector representation can already learn relationships between the gripper and objects; graph structure must earn its benefit through a useful organization of that information. Our fixed-final, 300-epoch evaluation is a defined comparison protocol, not an exact reproduction of every MimicGen training and reporting choice.</p>
 <h3>Temporal GNN BC</h3>
 <p>The policy applies three spatial message-passing layers at each observation, then a shared GRU separately to every node. This ordering lets each body retain its own recent interaction history. A multilayer perceptron (MLP) is a small feed-forward neural network; we use MLPs to encode nodes, construct messages, and update node features.</p>
 <h4>1. Encode node state and edge geometry</h4>
@@ -366,8 +366,8 @@ chosen = candidates[latent_distances.argmin()]</code></pre></div>
 </thead><tbody>
 <tr>
 <th scope="row">Diffusion and flow action chunks</th>
-<td>Model coordinated, multimodal action sequences from demonstrations [5, 6].</td>
-<td>Run a matched D1 protocol; results on robomimic Square are not interchangeable with MimicGen D1.</td>
+<td>Model coordinated, multimodal action sequences from demonstrations <span class="citation">[<a href="#ref-5">5</a>, <a href="#ref-6">6</a>]</span>.</td>
+<td>Run a matched D1 protocol; results on <a class="reference-term" href="#ref-3" title="Reference 3">robomimic</a> Square are not interchangeable with MimicGen D1.</td>
 </tr>
 <tr>
 <th scope="row">Geometry-aware and equivariant policies</th>

@@ -14,20 +14,43 @@ COLAB = 'https://colab.research.google.com/github/harishbalasub/squared1-eval/bl
 REPO = 'https://github.com/harishbalasub/squared1-eval'
 SECTION_IDS = ['overview', 'context', 'setup', 'methods', 'forecasting', 'results', 'future', 'colab', 'conclusion', 'references']
 esc = html.escape
+REFERENCE_TERMS = {
+    'MimicGen': 1, 'DexMimicGen': 2, 'BC-RNN': 3, 'robomimic': 3,
+    'JEPA': 4, 'SVReg': 4, 'Diffusion Policy': 5, 'ActionFlow': 6,
+    'Live Imitation': 7, 'Play2Perfect': 8, 'π0': 9,
+    'VectorNet': 11, 'ConceptGraphs': 12, 'RoboEXP': 13, 'Dex-S0': 15,
+}
+TERM_REFERENCES = {term.casefold(): number for term, number in REFERENCE_TERMS.items()}
+TERM_PATTERN = r'(?<!\w)(?:' + '|'.join(re.escape(term) for term in sorted(REFERENCE_TERMS, key=len, reverse=True)) + r')(?!\w)'
+linked_terms = set()
 
-def prose(text):
-    # Link URLs and numbered references without changing the scientific prose.
-    pattern = r'https?://[^\s]+|\[\d+\]'
+def prose(text, *, seen_terms=None):
+    # Link first mentions to the article's reference list, including offline copies.
+    seen = linked_terms if seen_terms is None else seen_terms
+    pattern = r'https?://[^\s]+|\[\d+(?:,\s*\d+)*\]|' + TERM_PATTERN
     parts, end = [], 0
-    for match in re.finditer(pattern, text):
+    for match in re.finditer(pattern, text, flags=re.IGNORECASE):
         parts.append(esc(text[end:match.start()]))
         value = match[0]
         if value.startswith('http'):
             url = value.rstrip('.')
             label = url.removeprefix('https://').removeprefix('http://')
             parts.append(f'<a href="{esc(url)}">{esc(label)}</a>' + ('.' if value.endswith('.') else ''))
+        elif value.startswith('['):
+            numbers = re.findall(r'\d+', value)
+            if len(numbers) == 1:
+                parts.append(f'<a class="citation" href="#ref-{numbers[0]}">{esc(value)}</a>')
+            else:
+                links = ', '.join(f'<a href="#ref-{number}">{number}</a>' for number in numbers)
+                parts.append(f'<span class="citation">[{links}]</span>')
         else:
-            parts.append(f'<a class="citation" href="#ref-{value[1:-1]}">{esc(value)}</a>')
+            key = value.casefold()
+            if key in seen:
+                parts.append(esc(value))
+            else:
+                number = TERM_REFERENCES[key]
+                parts.append(f'<a class="reference-term" href="#ref-{number}" title="Reference {number}">{esc(value)}</a>')
+                seen.add(key)
         end = match.end()
     parts.append(esc(text[end:]))
     return ''.join(parts).replace('\n', '<br>')
@@ -117,7 +140,7 @@ output = [f'''<!doctype html>
 <div class="header-inner">
 <p class="eyebrow">CS224W · MACHINE LEARNING WITH GRAPHS · DECEMBER 2026</p>
 <h1>Graph learning for<br>robotic assembly</h1>
-<p class="subtitle">{esc(subtitle)}</p>
+<p class="subtitle">{prose(subtitle, seen_terms=set())}</p>
 <p class="byline">{esc(byline)}</p>
 <nav aria-label="Article navigation">
 <a href="#setup">Setup</a><a href="#methods">Architectures</a><a href="#forecasting">Forecasting</a><a href="#results">Policy results</a><a href="#colab">Code &amp; Colab</a><a href="#references">References</a>
