@@ -6,12 +6,14 @@ from robomimic.config.bc_config import BCConfig
 from robomimic.algo import register_algo_factory_func
 from robomimic.algo.bc import BC_RNN_GMM, algo_config_to_class
 from .graph import CartesianGraphCore, KEY
+from ..gradient_clipping import clipped_step, validate_cap
 
 class TemporalConfig(BCConfig):
     ALGO_NAME = 'bc'
     def algo_config(self):
         super().algo_config()
         self.algo.node_temporal = True
+        self.algo.max_grad_norm = None
 
 @register_algo_factory_func('bc')
 def factory(config):
@@ -66,6 +68,7 @@ class NodeActor(nn.Module):
 
 class NodeTemporalBC(BC_RNN_GMM):
     def _create_networks(self):
+        validate_cap(self.algo_config.get("max_grad_norm", None))
         assert not self.goal_shapes
         self.nets = nn.ModuleDict({'policy': NodeActor(self.obs_shapes, self.ac_dim, self.algo_config, self.obs_config)}).float().to(self.device)
         self._rnn_hidden_state = None
@@ -76,4 +79,8 @@ class NodeTemporalBC(BC_RNN_GMM):
     def _train_step(self, losses):
         if not torch.isfinite(losses['action_loss']):
             raise FloatingPointError('Nonfinite BC loss')
-        return super()._train_step(losses)
+        cap = self.algo_config.get('max_grad_norm', None)
+        if cap is None:
+            return super()._train_step(losses)
+        return {'policy_grad_norms': clipped_step(
+            self.nets['policy'], self.optimizers['policy'], losses['action_loss'], cap)}

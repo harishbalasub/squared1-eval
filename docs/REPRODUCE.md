@@ -27,7 +27,7 @@ Use the **core Square D1 1,000-demo** HDF5. Graph preprocessing restores every r
 
 ## 3. Train all required components
 
-Three training components support the three systems. The planner needs **both** `temporal_bc` and `svreg` from the same training seed. All configurations preserve 300 epochs × 100 updates, batch 100, padded ten-step windows, Adam 0.001, no gradient clipping, 1,000 demonstrations. No stop-gradient/EMA or projector is used by SVReg.
+Three training components support the three systems. The planner needs **both** `temporal_bc` and `svreg` from the same training seed. The default configurations preserve 300 epochs × 100 updates, batch 100, padded ten-step windows, Adam 0.001, no gradient clipping, 1,000 demonstrations. No stop-gradient/EMA or projector is used by SVReg.
 
 ```bash
 for seed in 101 102 103 104 105; do
@@ -38,6 +38,38 @@ done
 ```
 
 To check each trainer before a full run, use `--smoke --output runs/smoke` (two updates, tiny rollout). This does not alter production configs. Output directories cannot be reused silently. An epoch is 100 minibatch updates, not a full traversal of the dataset. Monitoring uses separate reset scenes 960000–960049 every 100 epochs and is isolated from the training RNG. It is not the final evaluation.
+
+### Optional Temporal BC and SVReg gradient clipping
+
+Temporal GNN BC and SVReg support `--max-grad-norm`. Omit it to retain
+historical unclipped training. This option keeps the original spatial graph,
+node-wise GRU, pooled readout, and GMM head unchanged. It does not enable the
+modified relational readout. Seeds 101–110 are accepted.
+
+```bash
+for seed in 101 102 103 104 105 106 107 108 109 110; do
+  bash scripts/run.sh -m squared1.train --model temporal_bc --seed "$seed" \
+    --dataset data/graph/square_d1.hdf5 --output runs/temporal_clipped \
+    --max-grad-norm 10
+done
+mkdir -p runs/clipped_evaluation
+checkpoint=$(python scripts/final_checkpoint.py runs/temporal_clipped/temporal_bc_seed101_clip10)
+bash scripts/run.sh -m squared1.evaluate "$checkpoint" \
+  runs/clipped_evaluation/seed101_950000.json --episodes 100 --seed-start 950000
+```
+
+The cap must be finite and positive and is supported for `temporal_bc` and `svreg`.
+It applies to the combined L2 norm of all policy gradients after backward and
+before each Adam update. Nonfinite gradients abort the clipped update. The
+threshold is saved as `algo.max_grad_norm` in the run config and checkpoint;
+clipped run names include `_clip10` (or the selected threshold). Evaluation
+requires no clipping flag. Old checkpoints without this field remain supported.
+The existing `Policy_Grad_Norms` log reports the sum of squared **post-clipping**
+gradient norms, so a cap of 10 bounds that metric near 100, not 10.
+
+Use `--smoke` with a separate output directory for a short integration check.
+Training schedule, data, learning rate and checkpoint-selection rules otherwise
+remain unchanged. This optional mode does not change the bundled archival scores.
 
 ## 4. Fixed-final imitation evaluations
 
@@ -75,6 +107,47 @@ The target bank uses the exact 80 demo IDs in `configs/target_demos.json`, not t
 
 For a new fully matched three-way comparison, additionally evaluate nongraph BC with `--seed-start 1340000`. Those are **new** results, not the historical blog baseline.
 
+### Clipped SVReg raw scoring with clipped Temporal BC
+
+Train a separate SVReg checkpoint with the same optional cap. This clips the
+**combined** BC + latent-prediction + SVReg loss gradients globally across the
+encoder, temporal GRU, action head, and auxiliary predictor, before each optimizer
+step. It does not clip each loss or module independently. SVReg is joint training,
+not a separate pretraining-only stage. The default loss weights remain unchanged.
+
+```bash
+for seed in 101 102 103 104 105 106 107 108 109 110; do
+  bash scripts/run.sh -m squared1.train --model svreg --seed "$seed" \
+    --dataset data/graph/square_d1.hdf5 --output runs/svreg_clipped \
+    --max-grad-norm 10
+  pure=$(python scripts/final_checkpoint.py "runs/temporal_clipped/temporal_bc_seed${seed}_clip10")
+  scorer=$(python scripts/final_checkpoint.py "runs/svreg_clipped/svreg_seed${seed}_clip10")
+  for start in 2800000 2810000 2820000; do
+    run="runs/clipped_planning/seed${seed}_scenes${start}"
+    bash scripts/run.sh -m squared1.init_planner --pure "$pure" --svreg "$scorer" \
+      --dataset data/graph/square_d1.hdf5 --run "$run" --seed "$seed" \
+      --seed-start "$start" --episodes 100
+    export SQUARED1_RUN="$PWD/$run"
+    bash scripts/run.sh -m squared1.build_targets
+    bash scripts/run.sh -m squared1.evaluate_raw
+done
+done
+```
+
+Run the Temporal BC training block above first, or provide your existing clipped
+Temporal BC checkpoints. The planner accepts training seeds 101–110 and pairs
+both arms on the specified reset scenes. Each report contains `pure_bc` and `raw`;
+the nominal BC policy is identical in both arms. To isolate scorer clipping,
+compare original and clipped SVReg checkpoints using the same pure BC checkpoint,
+scene IDs, and target-demo IDs. Always rebuild targets for a different scorer:
+its latent representation changes during training. Clipping adds no inference
+flag, candidate restriction, or new planner architecture. Both models are frozen
+during scoring. Executing the SVReg action head directly is a different experiment.
+
+These example scene pools have already been evaluated in this project; choose
+new pools in advance for a new held-out test. Cap 10 is an experimental setting,
+not a guarantee of improved success. Bundled archival results remain unchanged.
+
 ## 6. Reporting and limitations
 
 ```bash
@@ -82,6 +155,6 @@ python scripts/report.py  # recomputes bundled archival evidence, not runs/
 python scripts/compare.py runs/planning/seed101/evaluation.json
 ```
 
-Report all five seeds, mean and sample SD; same reset scenes are reused. A rescue means raw succeeds while pure BC fails, and a regression is the converse. Verify hashes before pairing. Never mix fixed-final scores with monitoring or select checkpoints on test success. No claim of statistical independence across 500 repeated seed–scene outcomes.
+Report all evaluated training seeds, mean and sample SD; same reset scenes are reused. A rescue means raw succeeds while pure BC fails, and a regression is the converse. Verify hashes before pairing. Never mix fixed-final scores with monitoring or select checkpoints on test success. No claim of statistical independence across 500 repeated seed–scene outcomes.
 
 No trained checkpoint or full dataset is distributed. Archived checkpoint hashes are included for identification. To regenerate the exact archival scores you need those exact checkpoints, data and runtime; fresh training on another machine may differ. The repository refactor is validated separately from a complete 15-training-run reproduction. See `evidence/repository_validation.json` for the checks actually run; do not interpret a short smoke as confirmation of all reported scores.

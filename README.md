@@ -13,14 +13,15 @@ No retired graph/global-LSTM models, Slow SVReg, SADL, learned value heads, MRGI
 - `squared1/`: training, graph preprocessing, fixed-checkpoint evaluation, target-bank construction and raw planner.
 - `configs/`: original hyperparameters with portable input/output placeholders; the exact 80 target-demo IDs.
 - `evidence/`: per-episode outcomes, checksums and recorded aggregate results, separate from newly generated runs.
-- `publication/blog/`: HTML entry point for the styled, consolidated article.
-- `publication/colab/`: runnable algorithm notebook with interactive recordings and playback assets.
-- `publication/google-docs/`: consolidated ten-seed blog, styled DOCX, Google Doc link, HTML, typeset equations and result records.
-- `docs/REPRODUCE.md`: installation and complete train → evaluate commands for seeds 101–105.
+- `publication/blog/`: standalone HTML/CSS and only the displayed GIFs.
+- `publication/colab/`: runnable offline algorithm notebook and its companion assets ZIP.
+- `docs/REPRODUCE.md`: installation and train → evaluate commands, including optional clipped models for seeds 101–110.
 
 **Start with [the replication guide](docs/REPRODUCE.md).** Training is expensive and is never started automatically by installing or importing this repository. No dataset or trained checkpoint is bundled. Download the official dataset and train locally. Checkpoint hashes identify archived experiments; they are not downloadable weights. Reproducing an exact archived trajectory additionally requires the matching checkpoint and runtime. New training runs reproduce the protocol, not a guarantee of identical percentages across hardware.
 
-## Latest Square D1 results
+Optional **global gradient clipping** is supported for Temporal GNN BC and joint SVReg training with `--max-grad-norm 10`. Defaults remain unclipped, and Temporal BC keeps its original pooled readout. See the [clipping instructions](docs/REPRODUCE.md#optional-temporal-bc-and-svreg-gradient-clipping) and [clipped raw-scoring workflow](docs/REPRODUCE.md#clipped-svreg-raw-scoring-with-clipped-temporal-bc).
+
+## Recorded results (successes / 100)
 
 These results match the [latest blog](publication/blog/index.html): ten training seeds (101–110), six scene sets (A–F) with 100 scenes each, and 6,000 evaluated episodes per method. The 600 unique scenes are reused across the ten training seeds. Each policy/scorer fit uses 1,000 D1 demonstrations and 300 epochs × 100 updates = 30,000 optimization steps; evaluation uses the fixed epoch-300 checkpoint and a 400-step limit.
 
