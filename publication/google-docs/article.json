@@ -9,7 +9,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Harish Balasubramaniam, Jinxuan Wu and Austin Bond\nCS224W Machine Learning with Graphs, December 2026"
+    "text": "By Harish Balasubramaniam, Jinxuan Wu, and Austin Bond as part of the Stanford CS224W course project."
   },
   {
     "kind": "heading",
@@ -22,11 +22,11 @@
   },
   {
     "kind": "paragraph",
-    "text": "Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting, and do geometric canonicalization or latent predictive pretraining add anything on top of it? Does a graph-based policy outperform behavior cloning with a recurrent neural network (BC-RNN), the baseline used by MimicGen? Does a Joint Embedding Predictive Architecture (JEPA)-inspired latent predictor with sliced variance regularization (SVReg) improve action selection on Square D1? Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history."
+    "text": "Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting? Does a graph-based policy outperform behavior cloning with a recurrent neural network (BC-RNN), the baseline used by MimicGen? Does a Joint Embedding Predictive Architecture (JEPA)-inspired latent predictor with sliced variance regularization (SVReg) improve action selection on Square D1? Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history."
   },
   {
     "kind": "paragraph",
-    "text": "The results separate prediction from control. A Temporal GNN achieves the lowest mean forecasting error in every tested data-size/split combination, while neither coordinate canonicalization nor JEPA-style pretraining improves on direct supervision. Across ten training seeds and six sets of 100 Square D1 scenes, Temporal GNN BC averages 65.47% success versus 61.55% for Baseline BC-RNN. Adding SVReg stage scoring yields 63.83%. Graph learning is promising here, while useful latent prediction does not automatically produce better decisions."
+    "text": "The results separate prediction from control. A Temporal GNN achieves the lowest mean forecasting error in every tested data-size/split combination. Across ten training seeds and six sets of 100 Square D1 scenes, Temporal GNN BC averages 65.47% success versus 61.55% for Baseline BC-RNN. Adding SVReg stage scoring yields 63.83%. Graph learning is promising here, while useful latent prediction does not automatically produce better decisions."
   },
   {
     "kind": "heading",
@@ -104,6 +104,11 @@
     "text": "Kinematic edges follow the arm and branch from the hand to the fingers and end effector. Gripper-side nodes connect to the nut and peg; the nut–peg pair carries interaction and assembly-compatibility flags, and the table supports both objects. The graph offers a way to share learned geometric computations across bodies while preserving their identities."
   },
   {
+    "kind": "figure",
+    "path": "https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/colab/assets/temporal_paired.gif",
+    "caption": "Animation 1. Temporal GNN BC on Square D1 (scene 950000): simulation (left) and the 16-node robot–object graph built from the same recorded poses (right). Recorded with an unclipped training checkpoint, as in the Colab."
+  },
+  {
     "kind": "pagebreak"
   },
   {
@@ -169,12 +174,12 @@
   },
   {
     "kind": "paragraph",
-    "text": "PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation; the companion notebook implements mean aggregation with PyG’s MessagePassing interface and checks numerical agreement with the archived implementation."
+    "text": "PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation with the same IncomingMean layer, built on PyG’s MessagePassing interface, that the companion notebook uses; the notebook and checks numerical agreement with the archived implementation."
   },
   {
     "kind": "code",
     "title": "Spatial messages and mean aggregation",
-    "text": "topology = Batch.from_data_list([graph] * (batch * time))\nsrc, dst = topology.edge_index\nfor message, update in zip(messages, updates):\n    msg = message(torch.cat([h[src], h[dst], edge], -1))\n    incoming = pyg_mean(topology.edge_index, msg, len(h))\n    h = h + update(torch.cat([h, incoming], -1))"
+    "text": "class IncomingMean(MessagePassing):\n    \"\"\"Average precomputed edge messages at each destination node.\"\"\"\n    def __init__(self):\n        super().__init__(aggr=\"mean\", flow=\"source_to_target\")\n    def forward(self, edge_index, edge_messages, node_count):\n        return self.propagate(edge_index, edge_attr=edge_messages,\n                              size=(node_count, node_count))\n    def message(self, edge_attr):\n        return edge_attr  # messages come from the learned MLP below\n\ntopology = Batch.from_data_list([graph] * (batch * time))  # one copy per frame\nsrc, dst = topology.edge_index\naggregate = IncomingMean()\nfor message, update in zip(messages, updates):\n    msg = message(torch.cat([h[src], h[dst], edge], -1))\n    incoming = aggregate(topology.edge_index, msg, len(h))\n    h = h + update(torch.cat([h, incoming], -1))"
   },
   {
     "kind": "equation",
@@ -270,6 +275,11 @@
     "kind": "code",
     "title": "Local translation candidates",
     "text": "candidates = nominal.repeat(7, 1)\nfor axis in range(3):\n    candidates[1 + 2 * axis, axis] += 0.08\n    candidates[2 + 2 * axis, axis] -= 0.08\ncandidates[:, :3] = candidates[:, :3].clamp(-1, 1)\n# Each candidate keeps nominal rotation and gripper values.\nchosen = candidates[latent_distances.argmin()]"
+  },
+  {
+    "kind": "figure",
+    "path": "https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/colab/assets/svreg_paired.gif",
+    "caption": "Animation 2. SVReg stage scoring during a rollout: latent distances from the seven translation candidates to the active subgoal; the lowest (green) is executed. Distances are not success probabilities."
   },
   {
     "kind": "paragraph",
@@ -382,104 +392,6 @@
   {
     "kind": "paragraph",
     "text": "The architecture comparison has a qualification: the graph encoder receives the proposed actions before spatial and temporal encoding, whereas the vector GRU receives them after encoding its state history. Their difference therefore includes how actions condition the model. The Messages off comparison holds that conditioning design fixed and more directly tests spatial messages. These offline forecasts evaluate recorded action sequences, not arbitrary interventions or guaranteed control performance."
-  },
-  {
-    "kind": "heading",
-    "text": "Do equivariance or JEPA pretraining add anything?",
-    "level": 2
-  },
-  {
-    "kind": "paragraph",
-    "text": "Our proposal asked whether geometric equivariance and JEPA-style pretraining improve on a supervised temporal GNN. We tested this with a separate 2 × 2 factorial on the same forecasting task: the four models below at three data sizes and three training seeds (36 runs), plus 18 MLP/GRU controls and 6 direct-state pretraining controls, with checkpoint selection and analysis choices frozen before test access. Canonicalization expresses each scene in the observed peg frame and maps predictions back to world coordinates, so forecasts are exactly consistent under a joint yaw rotation and translation of the whole scene. JEPA pretraining follows the I-JEPA recipe [16]: an online encoder sees only the past, an exponential-moving-average teacher encodes the future graph as a stop-gradient target, and variance/covariance regularization [17] discourages collapse. Pretrained models receive 10 JEPA epochs plus 30 fine-tuning epochs, matching the 40 epochs of direct supervision in optimizer updates."
-  },
-  {
-    "kind": "table",
-    "label": "Equivariance and JEPA factorial: position error in centimeters",
-    "plain": true,
-    "headers": [
-      "Split",
-      "Model",
-      "80 demos",
-      "200 demos",
-      "800 demos"
-    ],
-    "rows": [
-      [
-        "D0",
-        "Temporal GNN",
-        "0.3093 ± 0.0053",
-        "0.2312 ± 0.0034",
-        "0.1665 ± 0.0014"
-      ],
-      [
-        "D0",
-        "Canonical Temporal GNN",
-        "0.3077 ± 0.0010",
-        "0.2338 ± 0.0016",
-        "0.1696 ± 0.0007"
-      ],
-      [
-        "D0",
-        "Temporal GNN + JEPA",
-        "0.3219 ± 0.0036",
-        "0.2459 ± 0.0077",
-        "0.1865 ± 0.0031"
-      ],
-      [
-        "D0",
-        "Canonical TGN + JEPA",
-        "0.3219 ± 0.0083",
-        "0.2519 ± 0.0050",
-        "0.1861 ± 0.0044"
-      ],
-      [
-        "D1",
-        "Temporal GNN",
-        "1.2043 ± 0.0126",
-        "1.1856 ± 0.1038",
-        "1.2009 ± 0.0227"
-      ],
-      [
-        "D1",
-        "Canonical Temporal GNN",
-        "1.3184 ± 0.0845",
-        "1.2955 ± 0.0651",
-        "1.1754 ± 0.0541"
-      ],
-      [
-        "D1",
-        "Temporal GNN + JEPA",
-        "1.2990 ± 0.0109",
-        "1.2039 ± 0.0807",
-        "1.1740 ± 0.0838"
-      ],
-      [
-        "D1",
-        "Canonical TGN + JEPA",
-        "1.5421 ± 0.1685",
-        "1.2616 ± 0.0873",
-        "1.2721 ± 0.2158"
-      ]
-    ],
-    "widths": [
-      0.5,
-      1.9,
-      1.45,
-      1.45,
-      1.45
-    ]
-  },
-  {
-    "kind": "paragraph",
-    "text": "Table 2. Mean position error ± sample SD in centimeters across three training seeds (0–2) of the frozen factorial; lower is better. The Temporal GNN rows come from these separate runs, so they differ slightly from the five-seed values in Table 1. TGN means Temporal GNN."
-  },
-  {
-    "kind": "paragraph",
-    "text": "JEPA pretraining makes held-out D0 error worse at every data size for both architectures; with 800 demonstrations the penalty is +0.020 cm for the ordinary model (paired 95% interval +0.016 to +0.024) and +0.017 cm for the canonical model (+0.012 to +0.021). Under the D1 shift, JEPA is clearly worse with 80 demonstrations (+0.095 cm; +0.080 to +0.116) and indistinguishable from direct supervision at 200 and 800, where the intervals span zero. Canonicalization stays within 0.003 cm of the ordinary model on D0, but is worse on D1 with 80 and 200 demonstrations (+0.114 and +0.110 cm; both intervals exclude zero) and indistinguishable at 800. Both properties we built in work as designed: all 18 JEPA runs pass a collapse screen (lowest effective rank 11.4), and every canonical run is consistent under joint yaw/translation to within 6 × 10⁻⁸ m. Neither translates into better forecasts. Paired intervals resample training seeds and shared test episodes jointly; with three seeds they are approximate."
-  },
-  {
-    "kind": "panel",
-    "text": "Interpretation. Both negative results have plausible explanations, which we did not test directly. JEPA-style objectives earn their keep when the target is expensive to label or high-dimensional, such as pixels. Here the supervised target, a six-number displacement, comes free with every trajectory, so direct training already optimizes the exact quantity we evaluate, and a latent target can only approximate it. Passing a collapse screen shows the representation did not degenerate; it does not show that the representation kept the factors a forecast needs. Canonicalization guarantees consistency under one global rotation and translation of the whole scene, but D1 changes where the objects start relative to the fixed robot base and table, and no global symmetry removes that. Expressing a scene in the peg frame relocates this shift rather than removing it. Exact equivariance is a guarantee about one transformation, not about a different distribution."
   },
   {
     "kind": "pagebreak"
@@ -634,60 +546,7 @@
   },
   {
     "kind": "panel",
-    "text": "Interpretation. Both policies receive substantial information about the gripper and task objects, so a competent recurrent vector baseline can already solve much of the problem. Explicit geometry, parameter sharing, and node-wise memory are plausible contributors to the graph policy’s modest advantage. The graph policy also has different observations, capacity, and clipping, so this experiment alone does not isolate message passing as the cause; the matched-input check below addresses part of that question. Square involves only one manipulated nut and one target peg; richer assemblies with more interacting objects or articulated contacts may create greater opportunities for relational learning. That is a hypothesis for a broader, matched-input study—not a conclusion from counting designed graph edges."
-  },
-  {
-    "kind": "heading",
-    "text": "A matched-input check",
-    "level": 3
-  },
-  {
-    "kind": "paragraph",
-    "text": "A separate five-seed study holds the information fixed. Flat GRU and History MLP receive exactly the same 16-node physical state as the Temporal GNN, flattened into a vector (History MLP reads a fixed ten-step window). All three use the same recipe as above: 1,000 D1 demonstrations, batch size 100, Adam at 0.001, 300 × 100 updates, and the fixed epoch-300 checkpoint."
-  },
-  {
-    "kind": "table",
-    "label": "Matched-input behavior cloning on scene set A",
-    "headers": [
-      "Policy",
-      "Input",
-      "Success (%)",
-      "GNN advantage (pp)"
-    ],
-    "rows": [
-      [
-        "Temporal GNN + BC",
-        "16-node scene graph",
-        "67.2 ± 3.4",
-        "—"
-      ],
-      [
-        "Flat GRU + BC",
-        "Same state, flattened",
-        "30.0 ± 6.4",
-        "+37.2 (29.0 to 45.2)"
-      ],
-      [
-        "History MLP + BC",
-        "Same state, 10-step window",
-        "16.4 ± 4.6",
-        "+50.8 (41.0 to 60.0)"
-      ]
-    ],
-    "widths": [
-      1.5,
-      1.9,
-      1.2,
-      1.9
-    ]
-  },
-  {
-    "kind": "paragraph",
-    "text": "Table 3. Official assembly success on scene set A (100 scenes) for training seeds 101–105; values in parentheses are paired 95% intervals that resample training seeds and scenes jointly. These are separate training runs from the ten-seed study above, produced in the forecasting repository’s pipeline, so compare rows within this table only."
-  },
-  {
-    "kind": "paragraph",
-    "text": "With the information held fixed, organizing the state as a graph is worth 37 to 51 points under this recipe. The size of the gap also says something about the baselines: a flattened 16-node state is a long, unstructured vector, and these simple encoders fall far short of both the graph policy and the BC-RNN reference above. The result shows that the graph helps when inputs are matched; it does not show that no flattened encoder could close the gap with more capacity or tuning."
+    "text": "Interpretation. Both policies receive substantial information about the gripper and task objects, so a competent recurrent vector baseline can already solve much of the problem. Explicit geometry, parameter sharing, and node-wise memory are plausible contributors to the graph policy’s modest advantage. The graph policy also has different observations, capacity, and clipping, so this experiment does not isolate message passing as the cause. Square involves only one manipulated nut and one target peg; richer assemblies with more interacting objects or articulated contacts may create greater opportunities for relational learning. That is a hypothesis for a broader, matched-input study—not a conclusion from counting designed graph edges."
   },
   {
     "kind": "pagebreak"
@@ -774,10 +633,6 @@
     "text": "SVReg stage scoring averages 63.83% across all sets, 1.63 pp below Temporal GNN BC. It leads on scene set C by 1.30 pp, but trails on all three sets held out from model selection. Across sets D–F, it averages 63.20% versus 66.27%, a 3.07 pp decrease. Over all 6,000 paired episodes, scoring rescues 705 BC failures but reverses 803 BC successes: 98 fewer successes overall. Paired by seed, the difference is −1.63 pp (95% interval −4.89 to +1.63; 5 of 10 seeds favor scoring), and −3.07 pp on sets D–F (−7.44 to +1.31)."
   },
   {
-    "kind": "paragraph",
-    "text": "A supervised scorer behaves somewhat differently. In a separate five-seed study (seeds 101–105), we replaced the latent predictor with a D0-trained forecaster from Experiment 1’s pipeline and kept the same seven candidates: during the lifted-but-not-aligned phase, it picks the candidate whose predicted horizontal nut position after five steps is closest to the peg. Reranking changed 46 and 44 of 500 outcomes on two scene pools and moved success by +0.8 pp (paired 95% interval −3.4 to +5.0) and +2.4 pp (−1.8 to +6.8). Neither scorer produces a reliable gain; the supervised scorer’s estimates lean positive and the latent scorer’s lean negative, consistent with an explicit physical target ranking nearby actions at least as well as a latent distance."
-  },
-  {
     "kind": "panel",
     "text": "Interpretation. The scorer sometimes finds useful corrections, but its gains vary across seeds and do not outweigh its regressions in this study. A variance floor prevents collapse without ensuring that latent distance captures grasp security, orientation, or contact-sensitive progress. Broader and more diverse JEPA-style pretraining is a plausible next experiment, especially with recovery and contact transitions; it was not tested here. Improving target selection, prediction calibration, and counterfactual action ranking may matter as much as adding data."
   },
@@ -830,7 +685,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "For graph learning, the next decisive experiment extends the matched-input check above to richer contact configurations, with data that includes failed grasps and recovery. Learning from human corrections during execution, as in Live Imitation [7], and local hand–object controllers such as Dex-S0 [15] target exactly the recovery and fine-contact behavior our demonstrations rarely contain. Demonstration diversity and a suitable planning metric should be tested independently."
+    "text": "For graph learning, the next decisive experiment is a matched-input ablation across richer contact configurations, combined with data that includes failed grasps and recovery. Learning from human corrections during execution, as in Live Imitation [7], and local hand–object controllers such as Dex-S0 [15] target exactly the recovery and fine-contact behavior our demonstrations rarely contain. Demonstration diversity and a suitable planning metric should be tested independently."
   },
   {
     "kind": "heading",
@@ -839,7 +694,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "The squared1-eval repository contains the policy, scorer, and simulator reproduction workflow: https://github.com/harishbalasub/squared1-eval. The separate forecasting workflow is in https://github.com/Quinten-Wu504/RobotDynamics-CS224W-Stanford. The equivariance/JEPA factorial, with its frozen protocol and all 60 configurations, is in reports/stage8 of the forecasting repository."
+    "text": "The squared1-eval repository contains the policy, scorer, and simulator reproduction workflow: https://github.com/harishbalasub/squared1-eval. The separate forecasting workflow is in https://github.com/Quinten-Wu504/RobotDynamics-CS224W-Stanford."
   },
   {
     "kind": "paragraph",
@@ -856,7 +711,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Temporal scene graphs provide a practical way to combine relational geometry with memory for robot assembly. Their lowest mean forecasting errors and modest imitation-policy advantage make graph learning a useful direction to pursue. The stronger lesson is that prediction, imitation, and action ranking require separate evidence, and that a property built into a model is not a result: canonicalization and JEPA pretraining both worked as designed yet did not improve forecasts, and SVReg stage scoring did not consistently improve the policy it was meant to assist."
+    "text": "Temporal scene graphs provide a practical way to combine relational geometry with memory for robot assembly. Their lowest mean forecasting errors and modest imitation-policy advantage make graph learning a useful direction to pursue. The stronger lesson is that prediction, imitation, and action ranking require separate evidence: SVReg stage scoring did not consistently improve the policy it was meant to assist."
   },
   {
     "kind": "paragraph",
@@ -897,8 +752,8 @@
   },
   {
     "kind": "reference",
-    "text": "[6] ActionFlow: Equivariant, Accurate, and Efficient Policies with Spatially Symmetric Flow Matching. Funk et al., 2024. SE(3)-equivariant flow-matching policies.",
-    "url": "https://arxiv.org/abs/2409.04576"
+    "text": "[6] ActionFlow supplementary material. Flow matching and state/image robot-policy comparisons.",
+    "url": "https://www.ias.informatik.tu-darmstadt.de/uploads/Team/NiklasFunk/ActionFlowAppendix.pdf"
   },
   {
     "kind": "reference",
@@ -944,15 +799,5 @@
     "kind": "reference",
     "text": "[15] Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions. Houssaini et al., 2026. Related work on local dexterous control.",
     "url": "https://arxiv.org/abs/2611.38281"
-  },
-  {
-    "kind": "reference",
-    "text": "[16] Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture. Assran et al., IEEE/CVF Conference on Computer Vision and Pattern Recognition, 2023. Latent prediction with an exponential-moving-average teacher.",
-    "url": "https://arxiv.org/abs/2301.08243"
-  },
-  {
-    "kind": "reference",
-    "text": "[17] VICReg: Variance-Invariance-Covariance Regularization for Self-Supervised Learning. Bardes, Ponce and LeCun, International Conference on Learning Representations, 2022.",
-    "url": "https://arxiv.org/abs/2105.04906"
   }
 ]
