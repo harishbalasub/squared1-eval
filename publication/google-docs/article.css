@@ -49,7 +49,7 @@ tbody tr:nth-child(even){background:#f4f7f4}
 .comparison .aggregate>*{background:#dcece4;font-weight:750;border-top:2px solid #aac8ba}
 #forecasting .data-table{min-width:800px;font-variant-numeric:tabular-nums}
 #forecasting .data-table td{white-space:nowrap}
-#forecasting tbody tr:nth-child(3),#forecasting tbody tr:nth-child(7){color:#086b6c;font-weight:700}
+#forecasting table:not(.plain) tbody tr:nth-child(3),#forecasting table:not(.plain) tbody tr:nth-child(7){color:#086b6c;font-weight:700}
 #forecasting tbody tr:nth-child(5)>*{border-top:2px solid #a7bdb4}
 .equation{background:var(--mint);border-radius:8px;overflow-x:auto;padding:20px 24px;border-left:3px solid #9ec6b7;max-width:var(--content-width)}
 .equation img{display:block;width:100%;min-width:620px;height:auto}

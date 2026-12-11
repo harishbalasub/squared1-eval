@@ -93,13 +93,13 @@ def code_html(source):
 def table_html(block, section, number):
     headers = block['headers']
     comparison = len(headers) == 5 and '\n' in headers[1]
-    label = ('Imitation policy success by scene set' if 'BC-RNN' in headers[1] else 'Latent planning success by scene set') if comparison else {
+    label = block.get('label') or (('Imitation policy success by scene set' if 'BC-RNN' in headers[1] else 'Latent planning success by scene set') if comparison else {
         'context': 'Graph applications in robotics',
         'forecasting': 'Forecasting position error in centimeters',
         'results': 'Evaluation scene sets',
         'future': 'Research directions for Square D1',
-    }.get(section, 'Experiment comparison')
-    output = [f'<div class="table-scroll" role="region" aria-label="{label}" tabindex="0"><table class="{"comparison" if comparison else "data-table"}">', f'<caption class="sr-only">{label}</caption><thead>']
+    }.get(section, 'Experiment comparison'))
+    output = [f'<div class="table-scroll" role="region" aria-label="{label}" tabindex="0"><table class="{"comparison" if comparison else "data-table"}{" plain" if block.get("plain") else ""}">', f'<caption class="sr-only">{label}</caption><thead>']
     if comparison:
         model_a, metric_a = headers[1].split('\n', 1)
         model_b, metric_b = headers[3].split('\n', 1)
@@ -168,7 +168,7 @@ for block in BLOCKS[3:]:
         else:
             output.append(f'<h{level}>{esc(text)}</h{level}>')
     elif kind == 'paragraph':
-        cls = ' class="table-note"' if text.startswith('Table 1.') else ''
+        cls = ' class="table-note"' if re.match(r'Table \d+\. ', text) else ''
         output.append(f'<p{cls}>{prose(text)}</p>')
     elif kind == 'figure':
         output.append(f'<figure><img src="{esc(block["path"])}" alt="{esc(block["caption"])}" loading="lazy" decoding="async"><figcaption>{prose(block["caption"])}</figcaption></figure>')
