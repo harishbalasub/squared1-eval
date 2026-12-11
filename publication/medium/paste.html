@@ -34,11 +34,31 @@
 âᵥ⁽ℓ⁾ = meanᵤ∈N(v) mᵤ→ᵥ⁽ℓ⁾
 hᵥ⁽ℓ⁾ = hᵥ⁽ℓ−1⁾ + LayerNorm(MLPupd⁽ℓ⁾(hᵥ⁽ℓ−1⁾ ∥ âᵥ⁽ℓ⁾))" height="203" src="https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/google-docs/assets/equation_1.png" width="700"/></figure><p>Here ℓ = 1, 2, 3; N(v) is the set of incoming neighbors; ∥ means concatenation. Messages and node features have 64 values. LayerNorm normalizes the update. Each layer has its own learned weights, shared across nodes and edges within that layer. Three rounds propagate information up to three graph hops.</p>
 <p>PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation; the companion notebook implements mean aggregation with PyG’s MessagePassing interface and checks numerical agreement with the archived implementation.</p>
-<p><strong>Spatial messages and mean aggregation</strong></p><pre><code>topology = Batch.from_data_list([graph] * (batch * time))
+<p><strong>Spatial messages and mean aggregation</strong></p><pre><code>import torch
+from torch_geometric.data import Batch
+from torch_geometric.nn import MessagePassing
+
+
+class IncomingMean(MessagePassing):
+    &quot;&quot;&quot;Average precomputed edge messages at each destination node.&quot;&quot;&quot;
+
+    def __init__(self):
+        super().__init__(aggr=&quot;mean&quot;, flow=&quot;source_to_target&quot;)
+
+    def forward(self, edge_index, edge_messages, node_count):
+        return self.propagate(edge_index, edge_attr=edge_messages,
+                              size=(node_count, node_count))
+
+    def message(self, edge_attr):
+        return edge_attr  # messages come from the learned MLP below
+
+
+topology = Batch.from_data_list([graph] * (batch * time))  # one copy per frame
 src, dst = topology.edge_index
+aggregate = IncomingMean()
 for message, update in zip(messages, updates):
     msg = message(torch.cat([h[src], h[dst], edge], -1))
-    incoming = pyg_mean(topology.edge_index, msg, len(h))
+    incoming = aggregate(topology.edge_index, msg, len(h))
     h = h + update(torch.cat([h, incoming], -1))</code></pre>
 <p><strong>3. Keep separate memory for each node</strong></p><figure><img alt="sᵥ,ₜ = GRU(hᵥ,ₜ⁽³⁾, sᵥ,ₜ₋₁),     hᵥ,ₜ⁽³⁾ and sᵥ,ₜ ∈ ℝ⁶⁴" height="90" src="https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/google-docs/assets/equation_2.png" width="700"/></figure><p>The GRU weights are shared, but each node has a distinct memory state. This can distinguish a nut being lifted from one remaining stationary. Memory resets at episode boundaries and every ten control steps.</p>
 <p><strong>Memory comes before pooling</strong></p><pre><code>sequence = nodes.permute(0, 2, 1, 3)
