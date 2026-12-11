@@ -1,4 +1,4 @@
-<h1>Does Graph Learning Help with Robot Manipulation?</h1><p class="subtitle">Motion forecasting, temporal imitation and latent planning on <a class="reference-term" href="https://arxiv.org/abs/2310.17596" title="Reference 1">MimicGen</a> <a class="citation" href="https://arxiv.org/abs/2310.17596">[1]</a> Square</p><p><em>Harish Balasubramaniam, Jinxuan Wu and Austin Bond · CS224W, December 2026</em></p>
+<h1>Does Graph Learning Help with Robot Manipulation?</h1><p class="subtitle">Motion forecasting, temporal imitation and latent planning on <a class="reference-term" href="https://arxiv.org/abs/2310.17596" title="Reference 1">MimicGen</a> <a class="citation" href="https://arxiv.org/abs/2310.17596">[1]</a> Square</p><p><em>By Harish Balasubramaniam, Jinxuan Wu, and Austin Bond as part of the Stanford CS224W course project.</em></p>
 
 <h3>The question behind the experiment</h3>
 <p>A robot assembling a nut and peg must reason about relationships: where its fingers are relative to the nut, whether the nut moves with the hand, and how the nut approaches the peg. Graph neural networks (GNNs) make those relationships explicit. We investigate whether that structure helps both predict motion and complete a manipulation task.</p>
@@ -18,6 +18,7 @@
 <p>Privileged state is an explicit assumption. We use simulator poses and joint-related observations, rather than images or estimated poses. Baseline BC-RNN receives the end-effector pose, gripper coordinates, and the task’s object-state vector. The graph policy also represents robot links and fixtures explicitly. The inputs overlap, but they are not information-matched. The stage scorer additionally uses simulator geometry and contact heuristics to select a subgoal.</p>
 <figure><img alt="Figure 1. The 16-node policy graph: robot base, eight links, hand, two fingers, end-effector site, table, nut and peg. Each line represents two directed edges. Kinematic, possible-interaction, assembly-compatibility and support relations are designed connections, not detected contacts. This graph connects robot kinematics to object relations, giving the policy a structured scene representation." height="268" src="https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/google-docs/assets/policy_graph.png" width="448"/><figcaption>Figure 1. The 16-node policy graph: robot base, eight links, hand, two fingers, end-effector site, table, nut and peg. Each line represents two directed edges. Kinematic, possible-interaction, assembly-compatibility and support relations are designed connections, not detected contacts. This graph connects robot kinematics to object relations, giving the policy a structured scene representation.</figcaption></figure>
 <p>Kinematic edges follow the arm and branch from the hand to the fingers and end effector. Gripper-side nodes connect to the nut and peg; the nut–peg pair carries interaction and assembly-compatibility flags, and the table supports both objects. The graph offers a way to share learned geometric computations across bodies while preserving their identities.</p>
+<figure><img alt="Temporal GNN BC simulation and its synchronized 16-node robot–object graph" height="304" src="https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/colab/assets/temporal_paired.gif" width="700"/><figcaption>Animation 1. Temporal GNN BC on Square D1 (scene 950000): simulation (left) and the 16-node robot–object graph built from the same recorded poses (right). Recorded with an unclipped training checkpoint, as in the Colab.</figcaption></figure>
 
 
 <h3>Three model architectures, side by side</h3>
@@ -34,11 +35,31 @@
 âᵥ⁽ℓ⁾ = meanᵤ∈N(v) mᵤ→ᵥ⁽ℓ⁾
 hᵥ⁽ℓ⁾ = hᵥ⁽ℓ−1⁾ + LayerNorm(MLPupd⁽ℓ⁾(hᵥ⁽ℓ−1⁾ ∥ âᵥ⁽ℓ⁾))" height="203" src="https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/google-docs/assets/equation_1.png" width="700"/></figure><p>Here ℓ = 1, 2, 3; N(v) is the set of incoming neighbors; ∥ means concatenation. Messages and node features have 64 values. LayerNorm normalizes the update. Each layer has its own learned weights, shared across nodes and edges within that layer. Three rounds propagate information up to three graph hops.</p>
 <p>PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation; the companion notebook implements mean aggregation with PyG’s MessagePassing interface and checks numerical agreement with the archived implementation.</p>
-<p><strong>Spatial messages and mean aggregation</strong></p><pre><code>topology = Batch.from_data_list([graph] * (batch * time))
+<p><strong>Spatial messages and mean aggregation</strong></p><pre><code>import torch
+from torch_geometric.data import Batch
+from torch_geometric.nn import MessagePassing
+
+
+class IncomingMean(MessagePassing):
+    &quot;&quot;&quot;Average precomputed edge messages at each destination node.&quot;&quot;&quot;
+
+    def __init__(self):
+        super().__init__(aggr=&quot;mean&quot;, flow=&quot;source_to_target&quot;)
+
+    def forward(self, edge_index, edge_messages, node_count):
+        return self.propagate(edge_index, edge_attr=edge_messages,
+                              size=(node_count, node_count))
+
+    def message(self, edge_attr):
+        return edge_attr  # messages come from the learned MLP below
+
+
+topology = Batch.from_data_list([graph] * (batch * time))  # one copy per frame
 src, dst = topology.edge_index
+aggregate = IncomingMean()
 for message, update in zip(messages, updates):
     msg = message(torch.cat([h[src], h[dst], edge], -1))
-    incoming = pyg_mean(topology.edge_index, msg, len(h))
+    incoming = aggregate(topology.edge_index, msg, len(h))
     h = h + update(torch.cat([h, incoming], -1))</code></pre>
 <p><strong>3. Keep separate memory for each node</strong></p><figure><img alt="sᵥ,ₜ = GRU(hᵥ,ₜ⁽³⁾, sᵥ,ₜ₋₁),     hᵥ,ₜ⁽³⁾ and sᵥ,ₜ ∈ ℝ⁶⁴" height="90" src="https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/google-docs/assets/equation_2.png" width="700"/></figure><p>The GRU weights are shared, but each node has a distinct memory state. This can distinguish a nut being lifted from one remaining stationary. Memory resets at episode boundaries and every ten control steps.</p>
 <p><strong>Memory comes before pooling</strong></p><pre><code>sequence = nodes.permute(0, 2, 1, 3)
@@ -73,6 +94,7 @@ for axis in range(3):
 candidates[:, :3] = candidates[:, :3].clamp(-1, 1)
 # Each candidate keeps nominal rotation and gripper values.
 chosen = candidates[latent_distances.argmin()]</code></pre>
+<figure><img alt="SVReg rollout with seven translation-candidate latent distances" height="304" src="https://raw.githubusercontent.com/harishbalasub/squared1-eval/main/publication/colab/assets/svreg_paired.gif" width="700"/><figcaption>Animation 2. SVReg stage scoring during a rollout: latent distances from the seven translation candidates to the active subgoal; the lowest (green) is executed. Distances are not success probabilities.</figcaption></figure>
 <p>The hypothesis is that a stage-appropriate target makes latent distance more relevant to immediate progress. Accurate imitation or one-step prediction does not guarantee that the metric correctly ranks nearby, counterfactual actions during contact.</p>
 
 
