@@ -12,10 +12,10 @@
 <a class="skip-link" href="#main">Skip to article</a>
 <header class="hero" id="top">
 <div class="header-inner">
-<p class="byline"><em>By Harish Balasubramaniam, Jinxuan Wu, and Austin Bond as part of the Stanford CS224W course project.</em></p>
 <p class="eyebrow">CS224W · MACHINE LEARNING WITH GRAPHS · DECEMBER 2026</p>
 <h1>Does Graph Learning Help with Robot Manipulation?</h1>
 <p class="subtitle">Motion forecasting, temporal imitation and latent planning on <a class="reference-term" href="#ref-1" title="Reference 1">MimicGen</a> <a class="citation" href="#ref-1">[1]</a> Square</p>
+<p class="byline"><em>By Harish Balasubramaniam, Jinxuan Wu, and Austin Bond as part of the Stanford CS224W course project.</em></p>
 <nav aria-label="Article navigation">
 <a href="#setup">Setup</a><a href="#methods">Architectures</a><a href="#forecasting">Forecasting</a><a href="#results">Policy results</a><a href="#colab">Code &amp; Colab</a><a href="#references">References</a>
 </nav>
@@ -81,16 +81,25 @@
 <h4>2. Exchange spatial messages</h4><div class="equation" role="group" aria-label="2. Exchange spatial messages"><img src="../google-docs/assets/equation_1.svg" alt="mᵤ→ᵥ⁽ℓ⁾ = MLPmsg⁽ℓ⁾(hᵤ⁽ℓ−1⁾ ∥ hᵥ⁽ℓ−1⁾ ∥ eᵤᵥ)
 âᵥ⁽ℓ⁾ = meanᵤ∈N(v) mᵤ→ᵥ⁽ℓ⁾
 hᵥ⁽ℓ⁾ = hᵥ⁽ℓ−1⁾ + LayerNorm(MLPupd⁽ℓ⁾(hᵥ⁽ℓ−1⁾ ∥ âᵥ⁽ℓ⁾))"></div><p class="equation-notes">Here ℓ = 1, 2, 3; N(v) is the set of incoming neighbors; ∥ means concatenation. Messages and node features have 64 values. LayerNorm normalizes the update. Each layer has its own learned weights, shared across nodes and edges within that layer. Three rounds propagate information up to three graph hops.</p>
-<p>PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation with the same IncomingMean layer, built on PyG’s MessagePassing interface, that the companion notebook uses; the notebook and checks numerical agreement with the archived implementation.</p>
-<div class="code-block"><div class="code-caption"><span>Spatial messages and mean aggregation</span><span class="language">Python</span></div><pre tabindex="0"><code><span class="keyword">class</span> IncomingMean(MessagePassing):
+<p>PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation; the companion notebook implements mean aggregation with PyG’s MessagePassing interface and checks numerical agreement with the archived implementation.</p>
+<div class="code-block"><div class="code-caption"><span>Spatial messages and mean aggregation</span><span class="language">Python</span></div><pre tabindex="0"><code><span class="keyword">import</span> torch
+<span class="keyword">from</span> torch_geometric.data <span class="keyword">import</span> Batch
+<span class="keyword">from</span> torch_geometric.nn <span class="keyword">import</span> MessagePassing
+
+
+<span class="keyword">class</span> IncomingMean(MessagePassing):
     <span class="string">&quot;&quot;&quot;Average precomputed edge messages at each destination node.&quot;&quot;&quot;</span>
+
     <span class="keyword">def</span> __init__(self):
         super().__init__(aggr=<span class="string">&quot;mean&quot;</span>, flow=<span class="string">&quot;source_to_target&quot;</span>)
+
     <span class="keyword">def</span> forward(self, edge_index, edge_messages, node_count):
         <span class="keyword">return</span> self.propagate(edge_index, edge_attr=edge_messages,
                               size=(node_count, node_count))
+
     <span class="keyword">def</span> message(self, edge_attr):
         <span class="keyword">return</span> edge_attr  <span class="comment"># messages come from the learned MLP below</span>
+
 
 topology = Batch.from_data_list([graph] * (batch * time))  <span class="comment"># one copy per frame</span>
 src, dst = topology.edge_index
