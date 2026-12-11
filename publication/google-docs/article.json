@@ -408,45 +408,37 @@
     "kind": "table",
     "headers": [
       "Scene set",
-      "Reset scene identifiers",
-      "Role in the study"
+      "Reset scene identifiers"
     ],
     "rows": [
       [
         "Scene set A",
-        "950000–950099",
-        "Used during model selection"
+        "950000–950099"
       ],
       [
         "Scene set B",
-        "2700000–2700099",
-        "Used during model selection"
+        "2700000–2700099"
       ],
       [
         "Scene set C",
-        "2710000–2710099",
-        "Used during model selection"
+        "2710000–2710099"
       ],
       [
         "Scene set D",
-        "2800000–2800099",
-        "Held out from model selection"
+        "2800000–2800099"
       ],
       [
         "Scene set E",
-        "2810000–2810099",
-        "Held out from model selection"
+        "2810000–2810099"
       ],
       [
         "Scene set F",
-        "2820000–2820099",
-        "Held out from model selection"
+        "2820000–2820099"
       ]
     ],
     "widths": [
       1.1,
-      2.3,
-      3.3
+      2.3
     ]
   },
   {

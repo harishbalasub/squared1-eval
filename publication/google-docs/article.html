@@ -199,37 +199,31 @@ chosen = candidates[latent_distances.argmin()]</code></pre></div>
 <p>Temporal GNN BC and the joint SVReg model use global gradient clipping at 10; Baseline BC-RNN is the original baseline without that added clipping. SVReg stage scoring uses the same clipped Temporal GNN BC checkpoint for nominal actions as the direct policy comparison. Evaluation uses seeded mixture sampling, the official success predicate, and a 400-step limit.</p>
 <div class="table-scroll" role="region" aria-label="Evaluation scene sets" tabindex="0"><table class="data-table">
 <caption class="sr-only">Evaluation scene sets</caption><thead>
-<tr><th scope="col">Scene set</th><th scope="col">Reset scene identifiers</th><th scope="col">Role in the study</th></tr>
+<tr><th scope="col">Scene set</th><th scope="col">Reset scene identifiers</th></tr>
 </thead><tbody>
 <tr>
 <th scope="row">Scene set A</th>
 <td>950000–950099</td>
-<td>Used during model selection</td>
 </tr>
 <tr>
 <th scope="row">Scene set B</th>
 <td>2700000–2700099</td>
-<td>Used during model selection</td>
 </tr>
 <tr>
 <th scope="row">Scene set C</th>
 <td>2710000–2710099</td>
-<td>Used during model selection</td>
 </tr>
 <tr>
 <th scope="row">Scene set D</th>
 <td>2800000–2800099</td>
-<td>Held out from model selection</td>
 </tr>
 <tr>
 <th scope="row">Scene set E</th>
 <td>2810000–2810099</td>
-<td>Held out from model selection</td>
 </tr>
 <tr>
 <th scope="row">Scene set F</th>
 <td>2820000–2820099</td>
-<td>Held out from model selection</td>
 </tr>
 </tbody></table></div>
 <p>All sets use the same Square D1 randomization rules. They are distinct samples, not six difficulty levels. Each model has 6,000 evaluated episodes: 600 unique scenes reused across ten training seeds. Matching initial states support paired comparisons. Sets A–C were used during model selection; sets D–F were held out from that process. We report the D–F comparison alongside the descriptive aggregate across all six sets.</p>
