@@ -456,6 +456,38 @@ chosen = candidates[latent_distances.argmin()]</code></pre></div>
 </tbody></table></div>
 <p>SVReg stage scoring averages 63.83% across all sets, 1.63 pp below Temporal GNN BC. It leads on scene set C by 1.30 pp, but trails on all three sets held out from model selection. Across sets D–F, it averages 63.20% versus 66.27%, a 3.07 pp decrease. Over all 6,000 paired episodes, scoring rescues 705 BC failures but reverses 803 BC successes: 98 fewer successes overall. Paired by seed, the difference is −1.63 pp (95% interval −4.89 to +1.63; 5 of 10 seeds favor scoring), and −3.07 pp on sets D–F (−7.44 to +1.31).</p>
 <aside><strong>Interpretation.</strong> SVReg scoring changes outcomes in both directions and finishes 1.63 pp lower overall. The variance floor preserves latent spread, but the learned distance does not consistently rank contact-sensitive actions. Better target selection, calibration, counterfactual scoring, and recovery/contact data are the clearest next steps.</aside>
+<h3>C: Equivariant graph encoder</h3>
+<p>We also tested a rotation-equivariant graph encoder while keeping the recurrent layers and action head unchanged. In an exploratory comparison using three selected training seeds and three previously evaluated scene sets, this variant did not improve success over the geometry-aware Temporal GNN BC.</p>
+<div class="table-scroll" role="region" aria-label="Equivariant graph encoder pilot success by scene set" tabindex="0"><table class="data-table">
+<caption class="sr-only">Equivariant graph encoder pilot success by scene set</caption><thead>
+<tr><th scope="col">Scene set</th><th scope="col">Temporal GNN BC</th><th scope="col">Equivariant encoder</th><th scope="col">Change (pp)</th></tr>
+</thead><tbody>
+<tr>
+<th scope="row">Scene set C</th>
+<td>60.33%</td>
+<td>57.00%</td>
+<td>−3.33</td>
+</tr>
+<tr>
+<th scope="row">Scene set E</th>
+<td>61.33%</td>
+<td>52.67%</td>
+<td>−8.67</td>
+</tr>
+<tr>
+<th scope="row">Scene set F</th>
+<td>64.67%</td>
+<td>55.00%</td>
+<td>−9.67</td>
+</tr>
+<tr class="aggregate">
+<th scope="row">Combined</th>
+<td>62.11%</td>
+<td>54.89%</td>
+<td>−7.22</td>
+</tr>
+</tbody></table></div>
+<p class="table-note">Mean success across three selected training seeds (103, 106, 109), with 100 scenes per set: 900 rollouts per model. Both columns use the same seeds and scenes. Change is equivariant encoder minus Temporal GNN BC in percentage points (pp). This exploratory pilot is separate from the main ten-seed comparison.</p>
 </section>
 <section id="future" aria-labelledby="future-title">
 <h2 id="future-title">Future work: Which modern approaches are relevant for Square D1?</h2>
