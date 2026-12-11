@@ -1,0 +1,4 @@
+Policy,Input,Success (%),GNN advantage (pp)
+Temporal GNN + BC,16-node scene graph,67.2 ± 3.4,—
+Flat GRU + BC,"Same state, flattened",30.0 ± 6.4,+37.2 (29.0 to 45.2)
+History MLP + BC,"Same state, 10-step window",16.4 ± 4.6,+50.8 (41.0 to 60.0)
