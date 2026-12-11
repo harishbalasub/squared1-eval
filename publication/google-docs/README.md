@@ -1,24 +1,28 @@
 # Graph learning for robotic assembly
 
-Consolidated CS224W blog, updated December 10, 2026.
+CS224W HTML blog, updated December 10, 2026. The HTML edition is the primary reading version.
 
+- [Standalone HTML blog](../blog/Graph_Learning_for_Robotic_Assembly.html): download this one file and open it in a browser; its styling, figures, and equations are embedded.
+- [HTML with separate assets](article.html): open locally with `article.css` and `assets/` alongside it.
 - [Editable Google Doc](https://docs.google.com/document/d/1Z47YYpn_I2sZCYWxVKY6qDXpgsb-oiwZA-rzmVk6E7A/edit)
-- [Editable document source](Graph_Learning_for_Robotic_Assembly.docx)
+- [Document snapshot](Graph_Learning_for_Robotic_Assembly.docx): exported from the styled Google Doc.
 - [Companion Google Colab](https://colab.research.google.com/github/harishbalasub/squared1-eval/blob/main/publication/colab/Graph_JEPA_MimicGen.ipynb)
-- [Portable article HTML](article.html): download this directory and open locally to display figures and animated previews.
-- [Media bundle](media_bundle.zip): paired animations and interactive playback files for the visualization section.
 
-The document source and HTML are snapshots. Edits made later in Google Docs do not automatically sync to GitHub.
+The HTML restores the original blog’s full-width teal header, section navigation, spacious layout, shaded monospace code boxes with syntax highlighting, and typeset equations. The imitation and latent-planning tables place models side by side, with mean ± SD and min–max columns; neither includes a variance column. Equations are high-resolution images in the Google Doc and DOCX, and vector SVGs in HTML; their LaTeX sources are retained in `article.json`. Prose, tables, and code remain editable. Google Docs edits do not automatically sync to GitHub.
+
+Interactive recordings appear only in the companion notebook. Run its two visualization cells to activate the original playback buttons, timelines, synchronized views, and graph-node selection. The player files are in `../colab/assets/`. No visualization section or animation preview appears in the article.
 
 ## Evidence and scope
 
-The policy results cover seeds 101–110, three models, and six sets of 100 scenes. Statistics are regenerated from `data/policy_by_seed.csv`. The all-six aggregate first averages the six sets within each training seed, then summarizes the ten seed averages. The forecasting results cover five training seeds and a separate four-node model, not the 16-node policy. The notebook embeds the recorded inputs and result records; it does not require the older `colab_bundle.zip`.
+The policy results cover seeds 101–110, three models, and scene sets A–F, each with 100 scenes. The article maps these neutral labels to exact reset identifiers. Sets A–C were used during model selection; sets D–F were held out from that process. Statistics are regenerated from `data/policy_by_seed.csv`; raw records retain their original machine identifiers for traceability. The all-set aggregate averages the six sets within each training seed, then summarizes the ten seed averages.
 
-All 16 notebook code cells passed locally with outputs retained. They demonstrate PyTorch Geometric aggregation, node-wise recurrence, Gaussian mixture behavior cloning, clipping, sliced variance regularization and candidate scoring. Newly initialized teaching weights are separate from the recorded simulator results. A hosted Colab execution was not part of this validation.
+The forecasting results cover five training seeds and a separate four-node model, not the 16-node policy. The notebook embeds recorded inputs and result records. All 18 code cells passed locally with outputs retained, including the two interactive player outputs. A hosted Colab session was not used for validation. The tutorial models are newly initialized and do not reproduce the full simulator training run.
 
-The document was rendered and all 12 pages were visually checked before native Google Docs import. The imported document was checked for six images, six tables, latest results, and the Colab hyperlink.
+The Google Doc was edited in place and its result tables also use the side-by-side model layout. The DOCX is an exported snapshot. The HTML was checked for complete image assets, section and citation targets, faithful result values, boxed code, and absence of the visualization section. Google Docs and Medium do not preserve the HTML stylesheet automatically.
 
-The archived visualizations use earlier unclipped checkpoints; their captions distinguish them from the current clipped evaluation. The planner scores seven action candidates (nominal plus six translation neighbors); eight refers to demonstration targets.
+To rebuild both HTML editions, run `python3 build_html.py` in this directory; it reads `article.json`, `article.css`, and the figure assets.
+
+The notebook recordings use unclipped checkpoints and are labeled separately from the clipped evaluation. The planner scores seven action candidates (nominal plus six translation neighbors); eight refers to demonstration targets.
 
 ## Source workflows
 
@@ -27,6 +31,6 @@ The archived visualizations use earlier unclipped checkpoints; their captions di
 
 ## Preparing the Medium draft
 
-Google Docs layout is not a Medium template. Check equation symbols and subscripts after transfer; preserve code indentation in code blocks. Wide numerical tables may need readable images or shorter layouts, with CSV data linked for accessibility. Re-upload the original figure files and paired GIFs from `assets/`. The interactive HTML playbacks require external links; they will not become live visualizations merely by pasting the document. Check captions, reference links, headings and mobile layout before publication. The Google Doc contains static previews; the portable HTML uses animated GIF previews.
+Medium will use its own typography and spacing. Re-upload the equation PNGs from `assets/` to preserve mathematical layout; the SVG and LaTeX sources remain available for future edits. Re-create code blocks with their indentation intact. Wide numeric tables may need readable images or smaller tables, with CSV links for accessible data. Check figure captions, citations, links, and mobile layout after transfer. Keep the Colab link for the interactive recordings.
 
-Medium documentation: [story editor and mathematics](https://help.medium.com/hc/en-us/articles/215194537-Using-the-story-editor), [supported embeds](https://help.medium.com/hc/en-us/articles/214981378-Using-embeds), [image and GIF support](https://help.medium.com/hc/en-us/articles/215679797-Using-images).
+Medium documentation: [story editor and mathematics](https://help.medium.com/hc/en-us/articles/215194537-Using-the-story-editor), [supported embeds](https://help.medium.com/hc/en-us/articles/214981378-Using-embeds), [image support](https://help.medium.com/hc/en-us/articles/215679797-Using-images).

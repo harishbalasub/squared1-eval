@@ -9,7 +9,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Harish Balasubramaniam · Jinxuan Wu · Austin Bond\nCS224W Machine Learning with Graphs · December 2026"
+    "text": "Harish Balasubramaniam, Jinxuan Wu and Austin Bond\nCS224W Machine Learning with Graphs, December 2026"
   },
   {
     "kind": "heading",
@@ -158,7 +158,14 @@
     "kind": "equation",
     "title": "2. Exchange spatial messages",
     "text": "mᵤ→ᵥ⁽ℓ⁾ = MLPmsg⁽ℓ⁾(hᵤ⁽ℓ−1⁾ ∥ hᵥ⁽ℓ−1⁾ ∥ eᵤᵥ)\nâᵥ⁽ℓ⁾ = meanᵤ∈N(v) mᵤ→ᵥ⁽ℓ⁾\nhᵥ⁽ℓ⁾ = hᵥ⁽ℓ−1⁾ + LayerNorm(MLPupd⁽ℓ⁾(hᵥ⁽ℓ−1⁾ ∥ âᵥ⁽ℓ⁾))",
-    "notes": "Here ℓ = 1, 2, 3; N(v) is the set of incoming neighbors; ∥ means concatenation. Messages and node features have 64 values. LayerNorm normalizes the update. Each layer has its own learned weights, shared across nodes and edges within that layer. Three rounds propagate information up to three graph hops."
+    "notes": "Here ℓ = 1, 2, 3; N(v) is the set of incoming neighbors; ∥ means concatenation. Messages and node features have 64 values. LayerNorm normalizes the update. Each layer has its own learned weights, shared across nodes and edges within that layer. Three rounds propagate information up to three graph hops.",
+    "latex": [
+      "m_{u\\to v}^{(\\ell)}=\\mathrm{MLP}_{\\mathrm{msg}}^{(\\ell)}\\!\\left(h_u^{(\\ell-1)}\\Vert h_v^{(\\ell-1)}\\Vert e_{uv}\\right)",
+      "\\hat a_v^{(\\ell)}=\\frac{1}{|\\mathcal{N}(v)|}\\sum_{u\\in\\mathcal{N}(v)}m_{u\\to v}^{(\\ell)}",
+      "h_v^{(\\ell)}=h_v^{(\\ell-1)}+\\mathrm{LayerNorm}\\!\\left(\\mathrm{MLP}_{\\mathrm{upd}}^{(\\ell)}\\!\\left(h_v^{(\\ell-1)}\\Vert\\hat a_v^{(\\ell)}\\right)\\right)"
+    ],
+    "math_image": "assets/equation_1.png",
+    "math_svg": "assets/equation_1.svg"
   },
   {
     "kind": "paragraph",
@@ -173,7 +180,12 @@
     "kind": "equation",
     "title": "3. Keep separate memory for each node",
     "text": "sᵥ,ₜ = GRU(hᵥ,ₜ⁽³⁾, sᵥ,ₜ₋₁),     hᵥ,ₜ⁽³⁾ and sᵥ,ₜ ∈ ℝ⁶⁴",
-    "notes": "The GRU weights are shared, but each node has a distinct memory state. This can distinguish a nut being lifted from one remaining stationary. Memory resets at episode boundaries and every ten control steps."
+    "notes": "The GRU weights are shared, but each node has a distinct memory state. This can distinguish a nut being lifted from one remaining stationary. Memory resets at episode boundaries and every ten control steps.",
+    "latex": [
+      "s_{v,t}=\\mathrm{GRU}\\!\\left(h_{v,t}^{(3)},s_{v,t-1}\\right),\\qquad h_{v,t}^{(3)},\\ s_{v,t}\\in\\mathbb{R}^{64}"
+    ],
+    "math_image": "assets/equation_2.png",
+    "math_svg": "assets/equation_2.svg"
   },
   {
     "kind": "code",
@@ -184,7 +196,13 @@
     "kind": "equation",
     "title": "4. Produce a distribution over actions",
     "text": "rₜ = ReLU(W[sEEF,ₜ ∥ mean(snut,ₜ, speg,ₜ) ∥ meanᵥ(sᵥ,ₜ)] + b)\nπ(aₜ | G≤ₜ) = Σₖ₌₁⁵ αₜ,ₖ 𝒩(aₜ; μₜ,ₖ, diag(σₜ,ₖ²))",
-    "notes": "The three pooled vectors form 192 values, projected to a 128-dimensional readout rₜ. ReLU is the rectified linear unit. Separate linear heads produce mixture weights α, means μ, and scales σ. Softmax normalizes the weights, tanh bounds the means, and softplus plus 10⁻⁴ makes training scales positive. Each action has seven values."
+    "notes": "The three pooled vectors form 192 values, projected to a 128-dimensional readout rₜ. ReLU is the rectified linear unit. Separate linear heads produce mixture weights α, means μ, and scales σ. Softmax normalizes the weights, tanh bounds the means, and softplus plus 10⁻⁴ makes training scales positive. Each action has seven values.",
+    "latex": [
+      "r_t=\\mathrm{ReLU}\\!\\left(W\\left[s_{\\mathrm{EEF},t}\\Vert\\frac{s_{\\mathrm{nut},t}+s_{\\mathrm{peg},t}}{2}\\Vert\\frac{1}{|V|}\\sum_{v\\in V}s_{v,t}\\right]+b\\right)",
+      "\\pi(a_t\\mid G_{\\leq t})=\\sum_{k=1}^{5}\\alpha_{t,k}\\,\\mathcal{N}\\!\\left(a_t;\\mu_{t,k},\\mathrm{diag}\\!\\left(\\sigma_{t,k}^{2}\\right)\\right)"
+    ],
+    "math_image": "assets/equation_3.png",
+    "math_svg": "assets/equation_3.svg"
   },
   {
     "kind": "paragraph",
@@ -211,7 +229,13 @@
     "kind": "equation",
     "title": "Predict the next latent while preserving spread",
     "text": "L = LBC + MSE(P(zₜ, aₜ), zₜ₊₁) + Eᵤ[max(0, 1 − std(z · u))²]",
-    "notes": "MSE means mean squared error. Each u is a random unit direction in latent space; std is standard deviation. We use 256 directions and a 128-dimensional action-conditioned GRU predictor. All three loss weights are one. Gradients reach both encoded branches; there is no exponential-moving-average teacher or stop-gradient target."
+    "notes": "MSE means mean squared error. Each u is a random unit direction in latent space; std is standard deviation. We use 256 directions and a 128-dimensional action-conditioned GRU predictor. All three loss weights are one. Gradients reach both encoded branches; there is no exponential-moving-average teacher or stop-gradient target.",
+    "latex": [
+      "\\mathcal{L}=\\mathcal{L}_{\\mathrm{BC}}+\\mathrm{MSE}\\!\\left(P(z_t,a_t),z_{t+1}\\right)",
+      "\\qquad\\quad+\\mathbb{E}_{u}\\!\\left[\\max\\!\\left(0,1-\\mathrm{std}(z\\cdot u)\\right)^{2}\\right]"
+    ],
+    "math_image": "assets/equation_4.png",
+    "math_svg": "assets/equation_4.svg"
   },
   {
     "kind": "paragraph",
@@ -234,7 +258,13 @@
     "kind": "equation",
     "title": "Score a candidate against the active subgoal",
     "text": "d(a) = minᵢ∈{1,…,8} meanⱼ [ (ẑₜ₊H,ⱼ(a) − gᵢ,stage,phase+H,ⱼ) / σⱼ ]²\na* = argminₐ d(a)",
-    "notes": "The predictor repeatedly applies a held candidate action for H = min(5, 9 − phase). Here g is a demonstration target and σ is the saved latent normalization scale. We execute only the first action, observe, and replan. At phase 9, the controller executes nominal BC to avoid predicting across a memory reset. Distance is not a success probability; this raw score has no separately learned distance head."
+    "notes": "The predictor repeatedly applies a held candidate action for H = min(5, 9 − phase). Here g is a demonstration target and σ is the saved latent normalization scale. We execute only the first action, observe, and replan. At phase 9, the controller executes nominal BC to avoid predicting across a memory reset. Distance is not a success probability; this raw score has no separately learned distance head.",
+    "latex": [
+      "d(a)=\\min_{i\\in\\{1,\\ldots,8\\}}\\;\\frac{1}{128}\\sum_{j=1}^{128}\\left[\\frac{\\hat z_{t+H,j}(a)-g_{i,\\mathrm{stage},\\mathrm{phase}+H,j}}{\\sigma_j}\\right]^{2}",
+      "a^{\\ast}=\\underset{a}{\\mathrm{arg\\,min}}\\;d(a)"
+    ],
+    "math_image": "assets/equation_5.png",
+    "math_svg": "assets/equation_5.svg"
   },
   {
     "kind": "code",
@@ -383,34 +413,34 @@
     ],
     "rows": [
       [
-        "Earlier",
+        "Scene set A",
         "950000–950099",
-        "Previously examined"
+        "Used during model selection"
       ],
       [
-        "Development",
+        "Scene set B",
         "2700000–2700099",
-        "Previously examined"
+        "Used during model selection"
       ],
       [
-        "Final",
+        "Scene set C",
         "2710000–2710099",
-        "Previously examined despite its historical name"
+        "Used during model selection"
       ],
       [
-        "New 1",
+        "Scene set D",
         "2800000–2800099",
-        "Fixed after model selection"
+        "Held out from model selection"
       ],
       [
-        "New 2",
+        "Scene set E",
         "2810000–2810099",
-        "Fixed after model selection"
+        "Held out from model selection"
       ],
       [
-        "New 3",
+        "Scene set F",
         "2820000–2820099",
-        "Fixed after model selection"
+        "Held out from model selection"
       ]
     ],
     "widths": [
@@ -421,12 +451,12 @@
   },
   {
     "kind": "paragraph",
-    "text": "All sets use the same Square D1 randomization rules. They are distinct samples, not six difficulty levels. Each model has 6,000 evaluated episodes: 600 unique scenes reused across ten training seeds. Matching initial states support paired comparisons. The first three sets informed experimentation, so we report the new-three-set comparison alongside the descriptive all-six aggregate."
+    "text": "All sets use the same Square D1 randomization rules. They are distinct samples, not six difficulty levels. Each model has 6,000 evaluated episodes: 600 unique scenes reused across ten training seeds. Matching initial states support paired comparisons. Sets A–C were used during model selection; sets D–F were held out from that process. We report the D–F comparison alongside the descriptive aggregate across all six sets."
   },
   {
     "kind": "figure",
     "path": "assets/policy_results.png",
-    "caption": "Figure 4. Mean success and one sample SD across ten training seeds. The dashed line separates previously examined sets from New 1–3. These bars describe training-seed spread, not confidence intervals. Different observations, parameter counts, and clipping prevent attributing the baseline-to-graph difference solely to message passing."
+    "caption": "Figure 4. Mean success and one sample SD across ten training seeds. The dashed line separates sets A–C from sets D–F; the latter were held out from model selection. These bars describe training-seed spread, not confidence intervals. Different observations, parameter counts, and clipping prevent attributing the baseline-to-graph difference solely to message passing."
   },
   {
     "kind": "pagebreak"
@@ -438,128 +468,79 @@
   },
   {
     "kind": "paragraph",
-    "text": "The following statistics summarize ten trained policies per scene set. Success rates and ranges are percentages; SD is in percentage points (pp), and sample variance is in pp². The all-six row first averages each training seed across the six sets, then summarizes those ten averages."
+    "text": "The following statistics summarize ten trained policies per scene set. Success rates and ranges are percentages; SD is in percentage points (pp). The all-six row first averages each training seed across the six sets, then summarizes those ten averages."
   },
   {
     "kind": "table",
     "headers": [
       "Scene set",
-      "Model",
-      "Mean ± SD (%)",
-      "Min–max (%)",
-      "Variance (pp²)"
+      "BC-RNN\nMean ± SD (%)",
+      "BC-RNN\nMin–max (%)",
+      "Temporal GNN BC\nMean ± SD (%)",
+      "Temporal GNN BC\nMin–max (%)"
     ],
     "rows": [
       [
-        "Earlier",
-        "Baseline BC-RNN",
+        "Scene set A",
         "59.40 ± 5.30",
         "48.00–66.00",
-        "28.04"
-      ],
-      [
-        "Earlier",
-        "Temporal GNN BC",
         "67.80 ± 3.68",
-        "59.00–72.00",
-        "13.51"
+        "59.00–72.00"
       ],
       [
-        "Development",
-        "Baseline BC-RNN",
+        "Scene set B",
         "56.20 ± 3.33",
         "50.00–61.00",
-        "11.07"
-      ],
-      [
-        "Development",
-        "Temporal GNN BC",
         "61.90 ± 5.36",
-        "54.00–69.00",
-        "28.77"
+        "54.00–69.00"
       ],
       [
-        "Final",
-        "Baseline BC-RNN",
+        "Scene set C",
         "64.60 ± 6.15",
         "55.00–73.00",
-        "37.82"
-      ],
-      [
-        "Final",
-        "Temporal GNN BC",
         "64.30 ± 5.62",
-        "53.00–73.00",
-        "31.57"
+        "53.00–73.00"
       ],
       [
-        "New 1",
-        "Baseline BC-RNN",
+        "Scene set D",
         "64.30 ± 4.83",
         "56.00–73.00",
-        "23.34"
-      ],
-      [
-        "New 1",
-        "Temporal GNN BC",
         "66.70 ± 5.31",
-        "59.00–74.00",
-        "28.23"
+        "59.00–74.00"
       ],
       [
-        "New 2",
-        "Baseline BC-RNN",
+        "Scene set E",
         "61.60 ± 6.69",
         "52.00–70.00",
-        "44.71"
-      ],
-      [
-        "New 2",
-        "Temporal GNN BC",
         "65.30 ± 7.01",
-        "53.00–74.00",
-        "49.12"
+        "53.00–74.00"
       ],
       [
-        "New 3",
-        "Baseline BC-RNN",
+        "Scene set F",
         "63.20 ± 4.21",
         "56.00–69.00",
-        "17.73"
-      ],
-      [
-        "New 3",
-        "Temporal GNN BC",
         "66.80 ± 7.67",
-        "54.00–80.00",
-        "58.84"
+        "54.00–80.00"
       ],
       [
-        "All six",
-        "Baseline BC-RNN",
+        "All sets",
         "61.55 ± 3.88",
         "54.33–65.67",
-        "15.07"
-      ],
-      [
-        "All six",
-        "Temporal GNN BC",
         "65.47 ± 4.60",
-        "56.17–72.33",
-        "21.15"
+        "56.17–72.33"
       ]
     ],
     "widths": [
-      0.95,
-      1.65,
-      1.45,
-      1.45,
-      1.15
+      0.8,
+      1.6,
+      1.35,
+      1.6,
+      1.35
     ]
   },
   {
     "kind": "paragraph",
-    "text": "Temporal GNN BC leads on five of six set means and by 3.92 pp in the all-six average. On New 1–3, the means are 66.27% versus 63.03%, a 3.23 pp gain. The historical Final set is an exception: BC-RNN averages 64.60% versus 64.30%. This is a modest observed benefit, not a universal win for every seed or scene set."
+    "text": "Temporal GNN BC leads on five of six set means and by 3.92 pp in the all-six average. On scene sets D–F, the means are 66.27% versus 63.03%, a 3.23 pp gain. Scene set C is an exception: BC-RNN averages 64.60% versus 64.30%. This is a modest observed benefit, not a universal win for every seed or scene set."
   },
   {
     "kind": "panel",
@@ -581,162 +562,77 @@
     "kind": "table",
     "headers": [
       "Scene set",
-      "Model",
-      "Mean ± SD (%)",
-      "Min–max (%)",
-      "Variance (pp²)"
+      "Temporal GNN BC\nMean ± SD (%)",
+      "Temporal GNN BC\nMin–max (%)",
+      "SVReg stage scoring\nMean ± SD (%)",
+      "SVReg stage scoring\nMin–max (%)"
     ],
     "rows": [
       [
-        "Earlier",
-        "Temporal GNN BC",
+        "Scene set A",
         "67.80 ± 3.68",
         "59.00–72.00",
-        "13.51"
-      ],
-      [
-        "Earlier",
-        "SVReg stage scoring",
         "66.90 ± 5.43",
-        "58.00–74.00",
-        "29.43"
+        "58.00–74.00"
       ],
       [
-        "Development",
-        "Temporal GNN BC",
+        "Scene set B",
         "61.90 ± 5.36",
         "54.00–69.00",
-        "28.77"
-      ],
-      [
-        "Development",
-        "SVReg stage scoring",
         "60.90 ± 3.70",
-        "56.00–67.00",
-        "13.66"
+        "56.00–67.00"
       ],
       [
-        "Final",
-        "Temporal GNN BC",
+        "Scene set C",
         "64.30 ± 5.62",
         "53.00–73.00",
-        "31.57"
-      ],
-      [
-        "Final",
-        "SVReg stage scoring",
         "65.60 ± 6.08",
-        "57.00–73.00",
-        "36.93"
+        "57.00–73.00"
       ],
       [
-        "New 1",
-        "Temporal GNN BC",
+        "Scene set D",
         "66.70 ± 5.31",
         "59.00–74.00",
-        "28.23"
-      ],
-      [
-        "New 1",
-        "SVReg stage scoring",
         "65.10 ± 6.71",
-        "56.00–80.00",
-        "44.99"
+        "56.00–80.00"
       ],
       [
-        "New 2",
-        "Temporal GNN BC",
+        "Scene set E",
         "65.30 ± 7.01",
         "53.00–74.00",
-        "49.12"
-      ],
-      [
-        "New 2",
-        "SVReg stage scoring",
         "61.80 ± 9.19",
-        "48.00–74.00",
-        "84.40"
+        "48.00–74.00"
       ],
       [
-        "New 3",
-        "Temporal GNN BC",
+        "Scene set F",
         "66.80 ± 7.67",
         "54.00–80.00",
-        "58.84"
-      ],
-      [
-        "New 3",
-        "SVReg stage scoring",
         "62.70 ± 5.54",
-        "53.00–71.00",
-        "30.68"
+        "53.00–71.00"
       ],
       [
-        "All six",
-        "Temporal GNN BC",
+        "All sets",
         "65.47 ± 4.60",
         "56.17–72.33",
-        "21.15"
-      ],
-      [
-        "All six",
-        "SVReg stage scoring",
         "63.83 ± 4.76",
-        "56.83–71.00",
-        "22.69"
+        "56.83–71.00"
       ]
     ],
     "widths": [
-      0.95,
-      1.65,
-      1.45,
-      1.45,
-      1.15
+      0.8,
+      1.6,
+      1.35,
+      1.6,
+      1.35
     ]
   },
   {
     "kind": "paragraph",
-    "text": "SVReg stage scoring averages 63.83% across all sets, 1.63 pp below Temporal GNN BC. It leads on the historical Final set by 1.30 pp, but trails on all three new sets. Across New 1–3, it averages 63.20% versus 66.27%, a 3.07 pp decrease. Over all 6,000 paired episodes, scoring rescues 705 BC failures but reverses 803 BC successes: 98 fewer successes overall."
+    "text": "SVReg stage scoring averages 63.83% across all sets, 1.63 pp below Temporal GNN BC. It leads on scene set C by 1.30 pp, but trails on all three sets held out from model selection. Across sets D–F, it averages 63.20% versus 66.27%, a 3.07 pp decrease. Over all 6,000 paired episodes, scoring rescues 705 BC failures but reverses 803 BC successes: 98 fewer successes overall."
   },
   {
     "kind": "panel",
     "text": "Interpretation. The scorer sometimes finds useful corrections, but its gains vary across seeds and do not outweigh its regressions in this study. A variance floor prevents collapse without ensuring that latent distance captures grasp security, orientation, or contact-sensitive progress. Broader and more diverse JEPA-style pretraining is a plausible next experiment, especially with recovery and contact transitions; it was not tested here. Improving target selection, prediction calibration, and counterfactual action ranking may matter as much as adding data."
-  },
-  {
-    "kind": "pagebreak"
-  },
-  {
-    "kind": "heading",
-    "text": "Visualizations",
-    "level": 1
-  },
-  {
-    "kind": "heading",
-    "text": "See Temporal GNN BC policy on one evaluation scene",
-    "level": 2
-  },
-  {
-    "kind": "figure",
-    "path": "assets/temporal_preview.png",
-    "caption": "Figure 5. Simulator and synchronized 3D robot–scene graph, side by side. Archived training seed 101, epoch 300, scene 950000: successful insertion. Edge width visualizes message magnitude, not causal importance. This is an earlier unclipped-policy illustration, not a rollout of the current clipped checkpoint."
-  },
-  {
-    "kind": "paragraph",
-    "text": "The animated version lets the reader follow the robot and graph together; selecting a node highlights its incoming messages. Open the paired playback from the companion notebook or the accompanying media bundle."
-  },
-  {
-    "kind": "heading",
-    "text": "SVReg: watch a candidate decision",
-    "level": 2
-  },
-  {
-    "kind": "figure",
-    "path": "assets/svreg_preview.png",
-    "caption": "Figure 6. Simulation and seven candidate-distance scores, side by side. Archived seed 101, epoch 300, scene 1340000: success in 218 actions. The highlighted bar selects the lowest normalized latent distance. This earlier unclipped scoring example illustrates the mechanism; it is not part of the six-set results above."
-  },
-  {
-    "kind": "paragraph",
-    "text": "The active stage chooses the target set. Rotation and gripper remain the nominal policy’s commands; every tenth step uses nominal BC without scoring. The animation shows why a small translation choice can change a longer interaction."
   },
   {
     "kind": "pagebreak"
@@ -796,15 +692,15 @@
   },
   {
     "kind": "paragraph",
-    "text": "The squared1-eval repository contains the policy, scorer, and simulator reproduction workflow: https://github.com/harishbalasub/squared1-eval. The clipping and ten-seed extension is recorded in pull request 1. The separate forecasting workflow is in https://github.com/Quinten-Wu504/RobotDynamics-CS224W-Stanford."
+    "text": "The squared1-eval repository contains the policy, scorer, and simulator reproduction workflow: https://github.com/harishbalasub/squared1-eval. The separate forecasting workflow is in https://github.com/Quinten-Wu504/RobotDynamics-CS224W-Stanford."
   },
   {
     "kind": "paragraph",
-    "text": "The companion notebook includes a real recorded pose/action excerpt, documented PyG batching and mean aggregation, the node-wise GRU and GMM head, clipped BC and SVReg updates, candidate scoring, and regenerated result tables and plots. All 16 code cells passed locally. Teaching models are newly initialized; the reported experiment results come from embedded per-seed records. Full simulator training and evaluation use the linked repository environments and checkpoints. A hosted Colab run is a separate verification step."
+    "text": "The companion notebook includes a real recorded pose/action excerpt, documented PyG batching and mean aggregation, the node-wise GRU and GMM head, clipped BC and SVReg updates, candidate scoring, and regenerated result tables and plots. Teaching models are newly initialized; the reported experiment results come from embedded per-seed records. Full simulator training and evaluation use the linked repository environments and checkpoints."
   },
   {
     "kind": "colab_link",
-    "text": "https://colab.research.google.com/github/harishbalasub/squared1-eval/blob/main/publication/colab/Graph_JEPA_MimicGen.ipynb"
+    "text": "Open the companion notebook in Google Colab"
   },
   {
     "kind": "heading",
