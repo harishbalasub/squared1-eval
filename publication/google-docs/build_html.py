@@ -9,7 +9,7 @@ import re
 import tokenize
 
 ROOT = Path(__file__).resolve().parent
-BLOCKS = json.loads((ROOT / 'article.json').read_text())
+BLOCKS = json.loads((ROOT / 'article.json').read_text(encoding='utf-8'))
 COLAB = 'https://colab.research.google.com/github/harishbalasub/squared1-eval/blob/main/publication/colab/Graph_JEPA_MimicGen.ipynb'
 REPO = 'https://github.com/harishbalasub/squared1-eval'
 SECTION_IDS = ['overview', 'context', 'setup', 'methods', 'forecasting', 'results', 'future', 'colab', 'conclusion', 'references']
@@ -192,12 +192,19 @@ for block in BLOCKS[3:]:
         raise ValueError(f'Unknown block: {kind}')
 output.append('</section></main><footer><p>CS224W · Stanford University · December 2026</p><a href="#top">Back to top ↑</a></footer></body></html>')
 article = '\n'.join(output)
-(ROOT / 'article.html').write_text(article)
-standalone = article.replace('<link rel="stylesheet" href="article.css">', '<style>\n' + (ROOT / 'article.css').read_text() + '\n</style>')
+(ROOT / 'article.html').write_text(article, encoding='utf-8')
+standalone = article.replace('<link rel="stylesheet" href="article.css">', '<style>\n' + (ROOT / 'article.css').read_text(encoding='utf-8') + '\n</style>')
 def embed(match):
     path = ROOT / match[1]
     mime = 'image/svg+xml' if path.suffix == '.svg' else 'image/png'
     return 'src="data:' + mime + ';base64,' + base64.b64encode(path.read_bytes()).decode() + '"'
 standalone = re.sub(r'src="(assets/[^"<>]+)"', embed, standalone)
-(ROOT / 'Graph_Learning_for_Robotic_Assembly.html').write_text(standalone)
-print(f'Built article.html and standalone HTML: {section_index} sections, {table_number} tables.')
+(ROOT / 'Graph_Learning_for_Robotic_Assembly.html').write_text(standalone, encoding='utf-8')
+
+blog_root = ROOT.parent / 'blog'
+(blog_root / 'Graph_Learning_for_Robotic_Assembly.html').write_text(standalone, encoding='utf-8')
+blog_article = article.replace('src="assets/', 'src="../google-docs/assets/')
+for filename in ('article.html', 'index.html', 'medium.html'):
+    (blog_root / filename).write_text(blog_article, encoding='utf-8')
+
+print(f'Built article HTML, standalone HTML, and blog mirrors: {section_index} sections, {table_number} tables.')

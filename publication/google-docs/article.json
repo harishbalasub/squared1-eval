@@ -72,7 +72,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Our contribution is at the boundary between dynamics and control: we compare explicit spatial messages, node-wise memory, and latent candidate scoring, and examine where their benefits stop."
+    "text": "Our project connects dynamics and control by studying explicit spatial messages, node-wise memory, and latent candidate scoring in motion forecasting and robotic assembly."
   },
   {
     "kind": "pagebreak"
@@ -84,7 +84,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "MimicGen adapts object-centric segments of a small collection of human demonstrations to generate trajectories for new configurations [1]; DexMimicGen [2] extends the same idea to bimanual dexterous manipulation. In Square, a Panda arm grasps a square nut, lifts it, aligns it with a peg, and inserts it. D0 and D1 use the same Square assembly task but differ in their initial configurations. Therefore, the D1 evaluation measures robustness to an initialization shift rather than generalization to an unseen task."
+    "text": "MimicGen adapts object-centric segments of a small collection of human demonstrations to generate trajectories for new configurations [1]; DexMimicGen [2] extends the same idea to bimanual dexterous manipulation. In Square, a Panda arm grasps a square nut, lifts it, aligns it with a peg, and inserts it. D0 and D1 use the same task but different initial configurations, so D1 evaluates robustness to an initialization shift."
   },
   {
     "kind": "paragraph",
@@ -92,7 +92,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Privileged state is an explicit assumption. We use simulator poses and joint-related observations, rather than images or estimated poses. Baseline BC-RNN receives the end-effector pose, gripper coordinates, and the task’s object-state vector. The graph policy also represents robot links and fixtures explicitly. The inputs overlap, but they are not information-matched. The stage scorer additionally uses simulator geometry and contact heuristics to select a subgoal."
+    "text": "We use simulator poses and joint observations. Baseline BC-RNN receives the end-effector pose, gripper coordinates, and the task’s object-state vector. The graph policy also represents robot links and fixtures, giving it a richer state representation. The stage scorer uses simulator geometry and contact heuristics to select a subgoal."
   },
   {
     "kind": "figure",
@@ -113,12 +113,12 @@
   },
   {
     "kind": "paragraph",
-    "text": "A long short-term memory (LSTM) network supplies global temporal memory in the baseline. A gated recurrent unit (GRU) supplies node-wise memory in the graph policy. Both output a Gaussian mixture model (GMM), a weighted mixture of action distributions. Training uses negative log-likelihood (NLL), which rewards assigning high probability to demonstrated actions."
+    "text": "A two-layer long short-term memory (LSTM) network gives the baseline one recurrent state over each ten-step window. The graph policy instead applies a shared gated recurrent unit (GRU) with separate state for each node. Both policies output a Gaussian mixture model (GMM) and are trained with action negative log-likelihood (NLL)."
   },
   {
     "kind": "figure",
     "path": "assets/architectures.png",
-    "caption": "Figure 2. Three architectures. The first two execute imitation actions. SVReg stage scoring combines the independently trained Temporal GNN BC nominal policy with a separate learned latent predictor. GRU means gated recurrent unit; NLL means negative log-likelihood. Clipping limits the global gradient L2 norm to 10 during the graph-policy and scorer fits."
+    "caption": "Figure 2. Three architectures. The first two execute imitation actions. SVReg stage scoring uses a Temporal GNN BC checkpoint for the nominal action and a separately trained SVReg checkpoint for latent encoding and prediction. GRU means gated recurrent unit; NLL means negative log-likelihood. Both graph-based fits clip the global gradient L2 norm at 10."
   },
   {
     "kind": "heading",
@@ -127,7 +127,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "We use MimicGen’s low-dimensional BC-RNN baseline architecture [1, 3]: a two-layer LSTM with 400 hidden units per layer, followed by a five-component GMM over the seven-dimensional action. A vector representation can already learn relationships between the gripper and objects; graph structure must earn its benefit through a useful organization of that information. Our fixed-final, 300-epoch evaluation is a defined comparison protocol, not an exact reproduction of every MimicGen training and reporting choice."
+    "text": "We use MimicGen’s low-dimensional BC-RNN baseline architecture [1, 3]: a two-layer LSTM with 400 hidden units per layer, followed by a five-component GMM over the seven-dimensional action. A vector model can, in principle, learn interactions between the gripper and objects; the graph model organizes these relationships explicitly. Our fixed-final, 300-epoch evaluation is a defined comparison protocol, not an exact reproduction of every MimicGen training and reporting choice."
   },
   {
     "kind": "pagebreak"
@@ -139,7 +139,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "The policy applies three spatial message-passing layers at each observation, then a shared GRU separately to every node. This ordering lets each body retain its own recent interaction history. A multilayer perceptron (MLP) is a small feed-forward neural network; we use MLPs to encode nodes, construct messages, and update node features."
+    "text": "The policy applies three spatial message-passing layers at each observation, then applies the same GRU separately to every node. This gives each node its own recent interaction history. A multilayer perceptron (MLP) is a small feed-forward neural network; we use MLPs to encode nodes, construct messages, and update node features."
   },
   {
     "kind": "heading",
@@ -148,7 +148,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Each node starts with 14 values: position (3), a rotation matrix (9), and finger coordinates (2, populated at the end effector). We subtract the robot-base position, then append a learned 16-dimensional type embedding and three role flags. The resulting 33 values map to a 64-dimensional node feature. These channels are learned features, not predefined physical measurements."
+    "text": "Each node starts with 14 measured values: position (3), a rotation matrix (9), and finger coordinates (2, populated at the end effector). After subtracting the robot-base position, we append a learned 16-dimensional type embedding and three fixed role flags. A node MLP maps these 33 inputs to a learned 64-dimensional feature."
   },
   {
     "kind": "paragraph",
@@ -196,7 +196,7 @@
     "kind": "equation",
     "title": "4. Produce a distribution over actions",
     "text": "rₜ = ReLU(W[sEEF,ₜ ∥ mean(snut,ₜ, speg,ₜ) ∥ meanᵥ(sᵥ,ₜ)] + b)\nπ(aₜ | G≤ₜ) = Σₖ₌₁⁵ αₜ,ₖ 𝒩(aₜ; μₜ,ₖ, diag(σₜ,ₖ²))",
-    "notes": "The three pooled vectors form 192 values, projected to a 128-dimensional readout rₜ. ReLU is the rectified linear unit. Separate linear heads produce mixture weights α, means μ, and scales σ. Softmax normalizes the weights, tanh bounds the means, and softplus plus 10⁻⁴ makes training scales positive. Each action has seven values.",
+    "notes": "The three pooled vectors form 192 values, projected to a 128-dimensional readout rₜ. ReLU is the rectified linear unit. Separate linear heads produce mixture weights α, means μ, and scales σ. Softmax normalizes the weights, tanh bounds the means, and softplus plus 10⁻⁴ makes training scales positive. Each action has seven values. Here G≤ₜ denotes only the history retained since the latest ten-step reset.",
     "latex": [
       "r_t=\\mathrm{ReLU}\\!\\left(W\\left[s_{\\mathrm{EEF},t}\\Vert\\frac{s_{\\mathrm{nut},t}+s_{\\mathrm{peg},t}}{2}\\Vert\\frac{1}{|V|}\\sum_{v\\in V}s_{v,t}\\right]+b\\right)",
       "\\pi(a_t\\mid G_{\\leq t})=\\sum_{k=1}^{5}\\alpha_{t,k}\\,\\mathcal{N}\\!\\left(a_t;\\mu_{t,k},\\mathrm{diag}\\!\\left(\\sigma_{t,k}^{2}\\right)\\right)"
@@ -206,7 +206,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "The policy has 143,995 parameters. We train with action NLL and global gradient clipping at L2 norm 10. During low-noise evaluation, each mixture component uses scale 10⁻⁴, while component selection remains sampled with a fixed random seed."
+    "text": "The policy has 143,995 parameters. We train with action NLL and global gradient clipping at L2 norm 10. During low-noise evaluation, each mixture component uses scale 10⁻⁴, while component selection follows a reproducible, scene-seeded sampling stream."
   },
   {
     "kind": "code",
@@ -229,7 +229,7 @@
     "kind": "equation",
     "title": "Predict the next latent while preserving spread",
     "text": "L = LBC + MSE(P(zₜ, aₜ), zₜ₊₁) + Eᵤ[max(0, 1 − std(z · u))²]",
-    "notes": "MSE means mean squared error. Each u is a random unit direction in latent space; std is standard deviation. We use 256 directions and a 128-dimensional action-conditioned GRU predictor. All three loss weights are one. Gradients reach both encoded branches; there is no exponential-moving-average teacher or stop-gradient target.",
+    "notes": "MSE means mean squared error. Each u is a random unit direction in latent space; std is standard deviation. We use 256 directions and a 128-dimensional action-conditioned GRU predictor. The predictor also carries recurrent state from earlier executed latent–action pairs. All three loss weights are one. Gradients reach both encoded branches; there is no exponential-moving-average teacher or stop-gradient target.",
     "latex": [
       "\\mathcal{L}=\\mathcal{L}_{\\mathrm{BC}}+\\mathrm{MSE}\\!\\left(P(z_t,a_t),z_{t+1}\\right)+\\mathbb{E}_{u}\\!\\left[\\max\\!\\left(0,1-\\mathrm{std}(z\\cdot u)\\right)^{2}\\right]"
     ],
@@ -252,7 +252,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Targets and normalization come from 80 policy-training demonstrations. At each step we select eight demonstrations whose initial horizontal nut positions are nearest the current nut position. Their target latents are indexed by the active stage and memory phase. The controller considers seven actions: the nominal Temporal GNN BC action plus six neighbors obtained by adding ±0.08 along one translation axis. Rotation and gripper commands stay unchanged."
+    "text": "We screen 80 designated policy-training demonstrations and retain successful trajectories with all required milestones; their latents form the target bank and normalization statistics. At episode initialization, we choose eight retained trajectories whose initial horizontal nut positions are closest to the reset nut position and reuse them throughout the rollout. Targets are indexed by stage and memory phase. The controller considers seven actions: the nominal Temporal GNN BC action and six alternatives formed by adding ±0.08 along one translation axis. Rotation and gripper commands remain unchanged."
   },
   {
     "kind": "equation",
@@ -273,7 +273,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "The hypothesis is that a stage-appropriate target makes latent distance more relevant to immediate progress. Accurate imitation or one-step prediction does not guarantee that the metric correctly ranks nearby, counterfactual actions during contact."
+    "text": "The stage-appropriate target is designed to make latent distance reflect immediate progress when ranking nearby actions during contact."
   },
   {
     "kind": "pagebreak"
@@ -285,7 +285,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "We first test prediction separately from policy execution. Four observed state frames and a supplied future action sequence predict end-effector and nut displacement after 1, 5, or 10 steps (0.05, 0.25, or 0.50 seconds). This experiment uses a separate compact four-node forecasting model; its results must not be attributed to the 16-node policy above. The future actions are legitimate conditioning inputs: the question is what happens if that sequence is applied."
+    "text": "We first study prediction with a compact four-node model. Given four observed state frames and a future action sequence, it predicts end-effector and nut displacement after 1, 5, or 10 steps (0.05, 0.25, or 0.50 seconds). Experiment 2 evaluates the separate 16-node control policy."
   },
   {
     "kind": "paragraph",
@@ -373,15 +373,15 @@
   },
   {
     "kind": "paragraph",
-    "text": "Table 1. Mean position error ± sample SD in centimeters. History MLP flattens the four frames; GRU reads the same state sequence as a vector; Messages off retains the graph architecture but zeroes incoming messages. That ablation preserves allocated parameters, although the disabled message parameters no longer affect predictions."
+    "text": "Table 1. Mean position error ± sample SD in centimeters. History MLP flattens the four frames; GRU reads the same state sequence as a vector; Messages off retains the graph architecture and parameter allocation but zeroes incoming messages."
   },
   {
     "kind": "paragraph",
-    "text": "Temporal GNN has the lowest mean in all six split/data-size comparisons. At 800 demonstrations, its error is 7.1% below GRU on D0 and 17.8% below GRU on D1. Paired 95% intervals support the message-passing improvement for all D0 sizes and D1 at 80 demonstrations. For D1 at 200 and 800, the additional gains over Messages off are only 0.0116 and 0.0279 cm, with intervals spanning zero. The ranking of means is consistent; the incremental message benefit under shift is less certain."
+    "text": "Temporal GNN has the lowest mean in all six split/data-size comparisons. At 800 demonstrations, its error is 7.1% below GRU on D0 and 17.8% below GRU on D1. Paired 95% intervals exclude zero for all D0 sizes and D1 at 80 demonstrations. For D1 at 200 and 800, the gains over Messages off are 0.0116 and 0.0279 cm, with intervals spanning zero."
   },
   {
     "kind": "paragraph",
-    "text": "The architecture comparison has a qualification: the graph encoder receives the proposed actions before spatial and temporal encoding, whereas the vector GRU receives them after encoding its state history. Their difference therefore includes how actions condition the model. The Messages off comparison holds that conditioning design fixed and more directly tests spatial messages. These offline forecasts evaluate recorded action sequences, not arbitrary interventions or guaranteed control performance."
+    "text": "The graph encoder receives the proposed actions before spatial and temporal encoding, whereas the vector GRU receives them after encoding its state history. Their comparison therefore reflects both architecture and action-conditioning design. Messages off keeps the conditioning design fixed and more directly isolates spatial message passing."
   },
   {
     "kind": "pagebreak"
@@ -398,11 +398,11 @@
   },
   {
     "kind": "paragraph",
-    "text": "We compare exactly three systems: Baseline BC-RNN, Temporal GNN BC, and SVReg stage scoring. Training seeds are 101–110. Each policy/scorer fit uses 1,000 D1 demonstrations, padded ten-step sequences, batch size 100, Adam at learning rate 0.001, and 300 epochs × 100 updates = 30,000 optimization steps. An epoch denotes this fixed update budget, not a full pass through the dataset. We evaluate the fixed epoch-300 checkpoint."
+    "text": "We compare three systems: Baseline BC-RNN, Temporal GNN BC, and SVReg stage scoring. Training seeds are 101–110. Each policy/scorer fit uses 1,000 D1 demonstrations, padded ten-step sequences, batch size 100, Adam at learning rate 0.001, and 300 epochs × 100 updates = 30,000 optimization steps. An epoch denotes this fixed update budget, not a full pass through the dataset. We evaluate the fixed epoch-300 checkpoint."
   },
   {
     "kind": "paragraph",
-    "text": "Temporal GNN BC and the joint SVReg model use global gradient clipping at 10; Baseline BC-RNN is the original baseline without that added clipping. SVReg stage scoring uses the same clipped Temporal GNN BC checkpoint for nominal actions as the direct policy comparison. Evaluation uses seeded mixture sampling, the official success predicate, and a 400-step limit."
+    "text": "Temporal GNN BC and the joint SVReg model use global gradient clipping at 10; Baseline BC-RNN does not. SVReg stage scoring uses the same clipped Temporal GNN BC checkpoint for nominal actions as the direct policy comparison. Evaluation uses seeded mixture sampling, the official success predicate, and a 400-step limit."
   },
   {
     "kind": "table",
@@ -443,12 +443,12 @@
   },
   {
     "kind": "paragraph",
-    "text": "All sets use the same Square D1 randomization rules. They are distinct samples, not six difficulty levels. Each model has 6,000 evaluated episodes: 600 unique scenes reused across ten training seeds. Matching initial states support paired comparisons."
+    "text": "The six scene sets are distinct samples from the same Square D1 randomization, with 100 scenes per set. Each model has 6,000 evaluated episodes: 600 scenes reused across ten training seeds. Initial states are matched across models for paired comparisons."
   },
   {
     "kind": "figure",
     "path": "assets/policy_results.png",
-    "caption": "Figure 4. Mean success and one sample SD across ten training seeds. The dashed line separates sets A–C from sets D–F; the latter were held out from model selection. These bars describe training-seed spread, not confidence intervals. Different observations, parameter counts, and clipping prevent attributing the baseline-to-graph difference solely to message passing."
+    "caption": "Figure 4. Mean success and one sample SD across ten training seeds. The dashed line separates sets A–C from sets D–F; the latter were held out from model selection."
   },
   {
     "kind": "pagebreak"
@@ -460,7 +460,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "The following statistics summarize ten trained policies per scene set. Success rates and ranges are percentages; SD is in percentage points (pp). The all-six row first averages each training seed across the six sets, then summarizes those ten averages. Paired intervals compare models seed by seed: each seed’s difference is averaged over the relevant scene sets, and a t-interval is taken over the ten differences, so training seeds rather than individual episodes are the unit of replication."
+    "text": "The table summarizes ten trained policies per scene set. Success rates are percentages; SD and paired 95% intervals are in percentage points (pp) and are computed across training seeds. For combined rows, we first average scene sets within each seed and then summarize the ten seed-level values."
   },
   {
     "kind": "table",
@@ -532,11 +532,11 @@
   },
   {
     "kind": "paragraph",
-    "text": "Temporal GNN BC leads on five of six set means and by 3.92 pp in the all-six average (paired 95% interval +0.33 to +7.50 pp; 9 of 10 seeds favor the graph policy). On scene sets D–F, which were held out from model selection, the means are 66.27% versus 63.03%, a 3.23 pp gain whose interval spans zero (−1.04 to +7.50 pp; 7 of 10 seeds). Scene set C is an exception: BC-RNN averages 64.60% versus 64.30%. This is a modest observed benefit, clearest on the sets used during model selection, not a universal win for every seed or scene set."
+    "text": "Temporal GNN BC leads on five of six set means and by 3.92 pp in the all-six average (paired 95% interval +0.33 to +7.50 pp; 9 of 10 seeds favor the graph policy). On scene sets D–F, which were held out from model selection, the means are 66.27% versus 63.03%, a 3.23 pp gain whose interval spans zero (−1.04 to +7.50 pp; 7 of 10 seeds). Scene set C is nearly tied: BC-RNN averages 64.60% versus 64.30%."
   },
   {
     "kind": "panel",
-    "text": "Interpretation. Both policies receive substantial information about the gripper and task objects, so a competent recurrent vector baseline can already solve much of the problem. Explicit geometry, parameter sharing, and node-wise memory are plausible contributors to the graph policy’s modest advantage. The graph policy also has different observations, capacity, and clipping, so this experiment does not isolate message passing as the cause. Square involves only one manipulated nut and one target peg; richer assemblies with more interacting objects or articulated contacts may create greater opportunities for relational learning. That is a hypothesis for a broader, matched-input study—not a conclusion from counting designed graph edges."
+    "text": "Interpretation. Both policies observe gripper and object state, while the graph policy adds explicit robot–object geometry, shared relational computation, and node-wise memory. It achieves a 3.92 pp all-set gain. Because observations, capacity, and clipping also differ, a matched-input ablation is needed to identify which design choices drive the gain. Richer assemblies may provide more opportunities for relational learning."
   },
   {
     "kind": "pagebreak"
@@ -624,7 +624,7 @@
   },
   {
     "kind": "panel",
-    "text": "Interpretation. The scorer sometimes finds useful corrections, but its gains vary across seeds and do not outweigh its regressions in this study. A variance floor prevents collapse without ensuring that latent distance captures grasp security, orientation, or contact-sensitive progress. Broader and more diverse JEPA-style pretraining is a plausible next experiment, especially with recovery and contact transitions; it was not tested here. Improving target selection, prediction calibration, and counterfactual action ranking may matter as much as adding data."
+    "text": "Interpretation. SVReg scoring changes outcomes in both directions and finishes 1.63 pp lower overall. The variance floor preserves latent spread, but the learned distance does not consistently rank contact-sensitive actions. Better target selection, calibration, counterfactual scoring, and recovery/contact data are the clearest next steps."
   },
   {
     "kind": "pagebreak"
