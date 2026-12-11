@@ -1,73 +1,418 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Do Predictive Scene Graphs Help Robot Manipulation?</title><link href="square.css" rel="stylesheet"/><meta name="robots" content="noindex"><link rel="canonical" href="https://harishbalasub.github.io/squared1-eval/publication/blog/index.html"></head><body>
-<p class="eyebrow">CS224W · FINDINGS FROM SQUARE D1 · DECEMBER 2026</p><h1>Do Predictive Scene Graphs<br/>Help Robot Manipulation?</h1><p class="subtitle">Temporal graph neural networks (GNNs) and latent planning on Square D1</p><p>Harish Balasubramaniam · Jinxuan Wu · Austin Bond</p>
-<h2>The question behind the experiment</h2><p>When a robot moves, it changes its relationship to nearby objects. A graph makes those relationships explicit: the hand approaches the nut, the fingers secure it, and the nut must clear and align with the peg. Our project milestone asked whether a model of these interactions could help select actions. Here we move from predicting motion to measuring whether the robot actually completes a manipulation task.</p><p>Behavior cloning (BC) learns to imitate demonstration actions. We compare a vector-input imitation policy, a policy with spatial message passing and memory at every node, and a controller that uses predicted latent states to rank candidate actions. The central finding is qualified: <strong>Temporal GNN BC is a useful compact policy, but our sliced variance regularization (SVReg) distance planner does not consistently improve it across five training seeds.</strong></p>
-<h2>Where graphs fit in robotics</h2><p>The <a href="https://arxiv.org/html/2310.04294v1">2023 graph-learning survey</a> organizes a broad field: graphs can describe robot structure, interacting objects, maps, or teams. Graph representations are not always learned GNNs, and a scene graph alone is not a dynamics model. These representative examples place our work in context; this is a brief survey, not a comprehensive literature review.</p>
-<figure><img alt="Use | What the graph represents | Example and connection" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/table-0.png"/><figcaption>Use | What the graph represents | Example and connection</figcaption></figure>
-<p><strong>Our contribution sits at the dynamics–control boundary:</strong> geometric message passing plus node-wise memory produces a manipulation policy; an action-conditioned latent predictor is then tested for decision utility. We do not construct an open-vocabulary map or solve general task planning.</p>
-<h2>Experiment setup: pick, lift, align, insert</h2><p><a href="https://arxiv.org/html/2310.17596v1">MimicGen</a> transforms and composes object-centric segments of a small set of human demonstrations to generate more demonstrations for new scene configurations. We train on 1,000 generated Square D1 demonstrations. A Panda arm must pick up a square nut and place it onto a peg. D1 varies the initialization distribution; this is one task with randomized starting configurations, not unseen task learning.</p>
-<figure><img alt="Recorded Square nut assembly rollout from the nongraph BC-RNN policy" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/original_bc_seed101.gif" width="512"/><figcaption>Square example: nongraph behavior cloning with a recurrent neural network (BC-RNN), training seed 101, reset scene 950000. An illustrative archived rollout, not the all-stage planner.</figcaption></figure>
-<p>Control runs at 20 hertz (Hz) with a maximum of 400 steps (20 seconds). Actions contain three translation commands, three rotation commands, and a gripper command. We count an episode as successful if the simulator's official task-success predicate becomes true during the rollout.</p>
-<h3>Privileged state is an explicit assumption</h3><p>All three systems here use simulator state, not images or poses estimated from red–green–blue color and depth (RGB-D) inputs. Nongraph BC receives end-effector pose, gripper coordinates and the task's object-state vector. The graph policy additionally represents robot links and fixtures explicitly. Those are different observation encodings, not a perfectly matched information ablation. The planner also uses simulator geometry and contact heuristics to choose its current stage.</p><p><a href="https://arxiv.org/abs/2310.17596">The original MimicGen paper</a> evaluates both image-based and low-dimensional policies; ground-truth object state is appropriate to its low-dimensional baseline. Our baseline follows that BC-RNN architecture but uses a shorter training budget and different checkpoint reporting. It is not an exact reproduction of the paper's 80.7% Square D1 low-dimensional result.</p>
-<h2>Three architectures, side by side</h2><p>All policies learn imitation from demonstrations. The third controller adds a second learned model to rank translations; it is not simply the SVReg-trained policy executing its own BC actions.</p><p>In the diagrams, EEF means end effector; LSTM means long short-term memory; GRU means gated recurrent unit; GMM means Gaussian mixture model; and NLL means negative log-likelihood. Dimensions are abbreviated as D (for example, 64D means 64 dimensions), and H denotes the prediction horizon in control steps.</p>
-<figure><img alt="Three architectures: nongraph BC-RNN, Temporal GNN BC with node-wise GRU, and SVReg raw all-stage scoring." src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/architectures.png"/><figcaption>Three architectures: nongraph BC-RNN, Temporal GNN BC with node-wise GRU, and SVReg raw all-stage scoring.</figcaption></figure>
-<h3 id="scene-graph">The robot–object graph in 3D</h3><p>The 16 nodes represent the robot base, eight links, hand, two fingers, end-effector site, table, nut and peg. The spatial graph remains relevant to the current node-wise GRU policies.</p><figure><img alt="A real demonstration frame plotted in 3D: robot base, articulated links, end effector, table, nut and peg form a 16-node scene graph" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/scene-graph.png" width="1100"/><figcaption>One recorded demonstration frame in world coordinates. Lines show designed graph relations, not measured contacts. The policy centers positions on the robot base; this plot is not a claim of rotation equivariance.</figcaption></figure>
-<h3>Temporal GNN BC with GRU memory</h3>
-<p>Our spatial encoder is a <strong>message-passing neural network (MPNN)</strong> with mean aggregation and residual updates. It uses <strong>three message-passing layers</strong> per observation, followed by a gated recurrent unit (GRU) at each node. All three layers process the same timestep; the GRU carries information across timesteps.</p>
-<p><strong>Node vector.</strong> Each of the 16 nodes starts with 14 values: position (3), a rotation matrix (9), and gripper coordinates (2, populated at the end-effector node). We center positions on the robot base and append a learned type embedding (16 values) and role flags (3 values). A multilayer perceptron (MLP) maps this 33-value input to a learned 64-dimensional node vector, h<sub>v,t</sub><sup>(0)</sup>. Its channels are learned features, not predefined quantities such as grasp strength.</p>
-<p><strong>Geometry-aware messages.</strong> For a directed edge u → v, the 17-value edge vector e<sub>uv,t</sub> contains relative position (3), distance (1), relative rotation (9), and relation flags (4). Messages therefore depend explicitly on how two robot or object nodes are positioned and oriented relative to each other. This supplies geometric information but does not guarantee rotation equivariance.</p>
-<p>For each layer ℓ = 1, 2, 3, let N(v) be the incoming neighbors of node v and [· ∥ ·] denote concatenation:</p>
-<figure><img alt="Message passing and memory equation" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/equation-0.png"/><figcaption>Message passing and memory equation</figcaption></figure>
-<figure><img alt="Message passing and memory equation" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/equation-1.png"/><figcaption>Message passing and memory equation</figcaption></figure>
-<figure><img alt="Message passing and memory equation" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/equation-2.png"/><figcaption>Message passing and memory equation</figcaption></figure>
-<p>Each layer has its own learned weights, shared across edges and nodes within that layer. LayerNorm applies layer normalization to the update. Three rounds allow information to travel up to three graph hops. This is a custom MPNN: relation flags enter the message MLP, but there are no separate relation-specific networks or learned attention weights.</p>
-<figure><img alt="Message passing and memory equation" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/equation-3.png"/><figcaption>Message passing and memory equation</figcaption></figure>
-<p><strong>Why memory?</strong> A shared 64-dimensional GRU processes every node with the same weights, while maintaining a separate hidden state s<sub>v,t</sub> for each node. It summarizes recent spatial features, helping the policy distinguish motion histories that a single pose cannot reveal—for example, a nut being lifted versus one remaining stationary. Memory resets at episode boundaries and every ten control steps. After memory, we concatenate the end-effector state, mean nut/peg state and mean over all nodes (192 values), then project to a 128-dimensional readout for the action distribution.</p>
-<h3>SVReg: predicting the future without collapsing the representation</h3><p>A latent encoder maps graph history to <em>z</em>. A predictor takes <em>z</em> and action <em>a</em> and predicts the next latent. Prediction alone has a trivial solution: every observation maps to the same vector. Sliced variance regularization penalizes latent projections whose standard deviation falls below a floor. Random directions test whether the representation retains spread.</p>
-<figure><img alt="SVReg training objective" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/equation-4.png"/><figcaption>SVReg training objective</figcaption></figure>
-<p>Our adaptation uses 256 random directions, a 128D action-conditioned GRU predictor, and gradients through both encoded branches. It uses neither an EMA teacher nor a stop-gradient target. This is inspired by <a href="https://arxiv.org/abs/2611.35007">The Content–Geometry Tradeoff in World Models (2026)</a>, not an exact reproduction of its visual-control architecture. The paper distinguishes smooth latent geometry from retaining task-relevant content; SVReg alone can lose object information.</p>
-<p><strong>SVReg ordinary execution.</strong> The policy uses the same spatial GNN and node-wise GRU architecture as Temporal GNN BC, but is trained jointly with BC, latent-prediction and variance losses. At evaluation, its own BC action head chooses actions directly; the auxiliary predictor is not used for action selection. There are no explicit subgoals or candidate scores.</p>
-<figure><img alt="Policy pipeline" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/equation-5.png"/><figcaption>Policy pipeline</figcaption></figure>
-<p><strong>SVReg raw all-stage scoring.</strong> A separately trained pure Temporal GNN BC policy proposes the nominal action and six translation alternatives. The frozen SVReg encoder and predictor forecast candidate future latents. The controller selects the candidate closest to demonstration targets for the active subgoal, executes its first action, then observes and replans.</p>
-<figure><img alt="Policy pipeline" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/equation-6.png"/><figcaption>Policy pipeline</figcaption></figure>
-<p><strong>Why use subgoals?</strong> Square requires approaching, securing and lifting the nut before aligning and inserting it. Distance to a single final insertion target may not reflect useful progress during earlier stages: moving toward the peg before securing the nut is not necessarily helpful. We therefore tested whether stage-specific demonstration targets make latent-distance ranking more relevant to the current part of the task. The same encoder, predictor and normalized distance rule serve every stage; only the target set changes. The raw scorer does <em>not</em> train a separate metric for each subgoal, and these targets do not guarantee optimal action ranking. Our results did not establish a consistent advantage over pure Temporal BC.</p>
-<h3>From latent prediction to an all-stage controller</h3><p>We take pure Temporal BC's action and add six local alternatives: ±0.08 along each translation axis. We predict each held-action candidate for H = min(5, 9 − memory phase), compare its future latent to eight nearby demonstration targets using the archived normalized distance, execute only its first action, and replan. In phase 9 of each 10-step memory block we fall back to BC to avoid predicting across a memory reset.</p><ol><li><strong>Approach:</strong> move near the nut.</li><li><strong>Initial lift / securing proxy:</strong> use the initial-lift target until sustained contact; this is not a verified grasp objective.</li><li><strong>Lift clear:</strong> retain contact while raising the nut beyond 4 cm.</li><li><strong>Alignment:</strong> bring the elevated nut near the peg in the horizontal (XY) plane.</li><li><strong>Final goal:</strong> target a completed demonstration state until official success.</li></ol><p>These are heuristic stages, not official benchmark phases; final-stage selection does not certify orientation alignment. Targets and normalization come from 80 original policy-training demonstrations. All stages receive scoring when eligible, but only translation is varied.</p><p>The paper's Reacher, PushT and Cube visual-goal tasks offer useful contrasts. Reaching has a more direct relationship between pose and goal distance; pushing and cube manipulation still involve difficult contact and representation issues. Our hypothesis is that Square compounds these problems: moving closer to the peg before a secure grasp may be useless, and insertion can require precise orientation and contact. This does not prove that those benchmarks are universally easier, or that subgoals alone solve Square.</p>
-<h2>How we train and evaluate</h2><figure><img alt="Component | Training | At evaluation" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/table-1.png"/><figcaption>Component | Training | At evaluation</figcaption></figure>
-<p>Each policy uses seeds 101–105, 1,000 demonstrations, padded 10-step sequences, batch size 100, Adam at 0.001, and 300 epochs × 100 updates = 30,000 optimization steps. “Epoch” is this fixed update budget, not a full pass through every trajectory. Padding repeats terminal data so near-terminal starting windows remain eligible. No gradient clipping is applied in these runs. Memory resets every 10 control steps and at episode boundaries.</p><p>We use the declared final checkpoint, not whichever test score is best. Deterministic evaluation controls arithmetic and sampling random number generators (RNGs); low-noise mixture inference still needs seeded sampling. Each result uses 100 reset scenes and official success. Reusing the same scenes across training seeds supports paired comparisons but does not create 500 unique scenes.</p><aside><strong>Why not compare directly with 80.7%?</strong> MimicGen's low-dimensional Square D1 result uses a longer 2,000-epoch training recipe and best-checkpoint reporting over 50 rollouts, averaged over three seeds. Our initial study uses 300 epochs, followed by the explicitly labeled 600-epoch continuations below, with fixed-final evaluation on 100 scenes. The official success predicate is not the main discrepancy. We have not established how much of the gap each protocol difference explains. <a href="https://arxiv.org/html/2310.17596v1">Paper and appendix</a> · <a href="https://github.com/NVlabs/mimicgen/blob/main/mimicgen/utils/config_utils.py">Official configuration helper</a>.</aside>
-<h2>Five training seeds: separate the comparisons</h2><h3>A · Imitation Policies</h3><p>Both columns use reset seeds 950000–950099. Tables report the mean and sample standard deviation (SD) across training seeds. Architecture, capacity and observation encodings differ, so this compares complete systems.</p><figure><img alt="Training seed | BC-RNN (no graph) | Temporal GNN BC" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/table-2.png"/><figcaption>Training seed | BC-RNN (no graph) | Temporal GNN BC</figcaption></figure>
-<h3>Why is BC-RNN below MimicGen’s roughly 80%?</h3><p>Our five-seed mean is <strong>60.4%</strong>, compared with the paper’s <strong>80.7%</strong> for low-dimensional Square D1—a 20.3 percentage-point gap, not merely a small rounding difference. Our 300 epochs provide 30,000 updates, versus the official 2,000-epoch recipe’s 200,000 updates. We also report the fixed final checkpoint on 100 reset scenes, while the paper reports best-checkpoint performance over 50 rollouts across three seeds. The task-success definition is the same. Shorter training and checkpoint selection make this an unmatched reproduction; their individual contributions remain unmeasured. We cannot promise that longer training alone recovers 80.7%.</p><h3>B · Does latent planning help?</h3><p>Both columns use reset seeds 1340000–1340099. Pure BC supplies the nominal actions for the raw-distance controller. The continuation comparison below now adds a matched nongraph evaluation on these scenes.</p><figure><img alt="Training seed | Pure Temporal GNN BC | SVReg raw all-stage scoring" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/table-3.png"/><figcaption>Training seed | Pure Temporal GNN BC | SVReg raw all-stage scoring</figcaption></figure>
-<h3>C · Does another 300 epochs help?</h3><p><strong>Temporal GNN BC improves from 66.4 ± 5.4% to 71.4 ± 4.4%, gaining 5.0 percentage points and improving four of five seeds.</strong> Seed 103 declines by one point. This supports a benefit from the additional training protocol for this model, not a guarantee that longer training always helps.</p><figure><img alt="Training seed | BC-RNN (no graph) | Temporal GNN BC | SVReg ordinary execution | SVReg raw all-stage" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/table-4.png"/><figcaption>Training seed | BC-RNN (no graph) | Temporal GNN BC | SVReg ordinary execution | SVReg raw all-stage</figcaption></figure>
-<p>Cells show official successes/100 at 300 → 600 epochs on the same reset scenes 1340000–1340099. The 600-epoch means are BC-RNN <strong>63.2 ± 6.1%</strong>, Temporal BC <strong>71.4 ± 4.4%</strong>, SVReg ordinary execution <strong>67.2 ± 9.6%</strong>, and raw all-stage scoring <strong>66.2 ± 6.2%</strong>. Sample SD is across five trained policies. Temporal BC is the highest mean among these four systems; this is not an isolated architecture ablation.</p>
-<p>For Temporal BC, 85 seed–scene outcomes change from failure to success and 60 change from success to failure, giving a net 25 additional successes across five policies. All 40 reports have matching ordered reset seeds and initial-state hashes, with no reported physics errors. The same 100 scenes are reused, not 500 distinct scenes; these scenes had already been inspected in earlier studies.</p>
-<p>The ordinary SVReg policy mean increases by 2.8 points, while raw scoring increases by only 1.0 point and remains below pure Temporal BC. More training therefore strengthens the case for the compact imitation baseline, without establishing a consistent JEPA planning advantage. All earlier tables and recordings remain archived 300-epoch evidence.</p>
-<h3>Interpretation: evidence versus hypotheses</h3><p><strong>Observed:</strong> the Temporal GNN mean on reset set A is higher than the nongraph mean on the same reset set, but seed 103 is lower. The newer raw planner improves seeds 101 and 104 and hurts the other three. There is no consistent planning gain across seeds.</p><p><strong>Possible explanation for useful Temporal BC performance:</strong> ground-truth poses already expose much of the information needed for imitation. Relative geometry and node-wise memory may organize it efficiently. This is not evidence that graphs are necessary: a larger vector policy is competitive, and the systems receive different state encodings.</p><p><strong>Possible explanation for SVReg variability:</strong> an auxiliary prediction objective may devote capacity to predictable motion rather than the small contact/orientation differences that decide insertion. Random initialization, optimization and recurrent trajectories can change the learned geometry. A latent-distance optimizer may also choose actions outside its training support. Already-structured inputs reduce the need to learn perception, but that alone does not explain the failures.</p>
-
-<h2>See Temporal GNN BC policy on 3 evaluation scenes</h2><p>One Temporal GNN BC policy (training seed 101, epoch 300) runs on three different evaluation scenes: 950000–950002. Each successful example pairs a looping simulation with its synchronized 3D robot–object graph. The animations below show the recorded poses. In the linked interactive version, edge width shows message magnitude and selecting a node highlights its incoming messages. These examples illustrate behavior, not the overall success rate of 71/100. All three replays match the archived initial states and outcomes, and diagnostic recording preserves the native actions. Original recordings remain archived.</p><figure class="paired-scene"><figcaption><strong>Evaluation scene 950000</strong> · success · training seed 101 · epoch 300</figcaption><figure><img alt="Recorded simulation with synchronized robot–object graph." src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/temporal-950000.gif"/><figcaption>Recorded simulation with synchronized robot–object graph.</figcaption></figure><p><a href="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/temporal_scene950000_paired.html">Open the interactive playback</a></p></figure><figure class="paired-scene"><figcaption><strong>Evaluation scene 950001</strong> · success · training seed 101 · epoch 300</figcaption><figure><img alt="Recorded simulation with synchronized robot–object graph." src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/temporal-950001.gif"/><figcaption>Recorded simulation with synchronized robot–object graph.</figcaption></figure><p><a href="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/temporal_scene950001_paired.html">Open the interactive playback</a></p></figure><figure class="paired-scene"><figcaption><strong>Evaluation scene 950002</strong> · success · training seed 101 · epoch 300</figcaption><figure><img alt="Recorded simulation with synchronized robot–object graph." src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/temporal-950002.gif"/><figcaption>Recorded simulation with synchronized robot–object graph.</figcaption></figure><p><a href="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/temporal_scene950002_paired.html">Open the interactive playback</a></p></figure>
-<h2>SVReg: watch a candidate decision</h2><p>This recorded Square D1 rollout pairs the simulation with the seven candidate scores used by raw all-stage scoring. The active subgoal selects the demonstration targets; the green bar marks the candidate with the lowest normalized latent distance. Use Play or scrub through the scene to inspect how the choice changes.</p><p>Training seed 101, epoch 300, evaluation scene 1340000: successful insertion in 218 actions. Rotation and gripper follow pure Temporal BC. Distance is not a success probability; every tenth step uses BC without scoring.</p><figure><img alt="Actual candidate scores synchronized with the recorded SVReg rollout." src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/svreg-decision.gif"/><figcaption>Actual candidate scores synchronized with the recorded SVReg rollout.</figcaption></figure><p><a href="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/svreg_candidate_decision.html">Open the interactive playback</a></p>
-<h2>How far is Square from the best published policies?</h2><p><strong>Benchmark identity matters:</strong> RoboMimic Square PH (proficient-human demonstrations), MimicGen Square D0, D1 and D2 are not interchangeable. Neither are image-based and simulator-state policies, or best-checkpoint and fixed-final scores. We have not verified a definitive diffusion/flow-matching state-of-the-art number for the exact MimicGen Square D1 protocol used here.</p>
-<figure><img alt="Published reference | Task / input | Reported success | How to interpret it" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/table-5.png"/><figcaption>Published reference | Task / input | Reported success | How to interpret it</figcaption></figure>
-<p>The latter two numbers come from <a href="https://www.ias.informatik.tu-darmstadt.de/uploads/Team/NiklasFunk/ActionFlowAppendix.pdf">ActionFlow’s appendix, Table II</a>, with three training seeds and 50 initial configurations, using best-checkpoint selection. This corrects any earlier interpretation of the approximately 90–95% figures as state-input MimicGen D1 results. They show that Square-like insertion can exceed 90% under some protocols, not that our experiment should necessarily reach those numbers.</p>
-<h3>Which modern approaches are relevant?</h3><p>Square D1 is parallel-gripper, contact-rich assembly, rather than multifinger in-hand manipulation. There is no single universal SOTA architecture across these settings. Strong research directions address different parts of the problem:</p><figure><img alt="Approach | Strength and relevance | Evidence boundary" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/table-6.png"/><figcaption>Approach | Strength and relevance | Evidence boundary</figcaption></figure>
-<p><strong>Our assessment:</strong> diffusion/flow remains worth a faithful protocol reproduction. Our limited trials do not establish its ceiling. For improving this system, contact handling and recovery are plausible priorities, including task-specific RL fine-tuning; these are hypotheses to test, not demonstrated improvements. Changing the action generator alone does not guarantee precise insertion.</p>
-<p><a href="https://aneeshers.github.io/live-imitation/">Live Imitation</a> combines a diffusion policy with human-gated Dataset Aggregation (DAgger): an operator takes over when the robot goes wrong, and the policy learns from human corrections collected during successful episodes. Training and data collection run concurrently, with updated weights deployed during execution. This could help Square D1 learn recovery from mistakes its own policy makes, rather than only imitate successful demonstrations. <strong>Our Square D1 setup does not yet have a reliable teacher to correct unsuccessful episodes.</strong> We would need human teleoperation or a validated recovery expert; MimicGen demonstration generation does not automatically provide that capability.</p>
-<p><a href="https://arxiv.org/html/2611.38281v1">Dex-S0</a> adds a learned local hand–object controller beneath a higher-level policy. Trained on robot play data, its diffusion Transformer refines a coarse motion trajectory and skill label into precise wrist and finger actions using wrist-depth observations and proprioception. For Square D1, this suggests learning local grasp or insertion corrections around a BC proposal; the paper evaluates a different, multifinger setting and does not establish a Square D1 result.</p>
-<h3>Could graphs help diffusion or flow matching?</h3><p>A graph encoder could supply robot–nut–peg geometry and node histories as conditioning to a diffusion denoiser or a flow-matching vector field. The generative model would produce an action sequence, execute a short prefix, then replan from the next observation.</p><figure><img alt="Policy pipeline" src="https://harishbalasub.github.io/squared1-eval/publication/blog/assets/medium/equation-7.png"/><figcaption>Policy pipeline</figcaption></figure>
-
-<h2>Code and Colab</h2><p>The <a href="https://github.com/harishbalasub/squared1-eval">squared1-eval GitHub repository</a> contains the model code and instructions for training and evaluation.</p><p>The updated notebook exposes spatial message passing, the actual node-wise GRU actor, SVReg objective and candidate-distance selection. It imports sample loading and plotting helpers. Its central processing unit (CPU) examples use a real recorded observation excerpt but newly initialized teaching models; they are not new trained checkpoint results or simulator rollouts.</p><p><a class="button" download="" href="https://harishbalasub.github.io/squared1-eval/publication/colab/Graph_JEPA_MimicGen.ipynb">Download Colab notebook</a> <a class="button" download="" href="https://harishbalasub.github.io/squared1-eval/publication/colab/colab_bundle.zip">Notebook assets</a></p><p>To run the tutorial in Colab, download the notebook and companion <code>colab_bundle.zip</code>, upload the notebook to Colab, and upload the ZIP when prompted. Use a Python 3 runtime with PyTorch, NumPy, pandas and matplotlib; a CPU runtime is sufficient for the teaching examples. Run the cells in order. Full training and simulator evaluation additionally require the dataset, simulator environment and trained checkpoints described in the repository. The notebook is tested locally; hosted Colab execution is a separate verification step.</p>
-<h2>Conclusion</h2><p>Temporal scene graphs provide a practical way to combine relational geometry with memory for Square D1. Our results support their use as a compact imitation-policy representation, with clear comparison limits. They do not establish that adding JEPA-style prediction or raw latent-distance planning reliably increases task success.</p><p>Temporal GNN BC achieves the highest mean success rate among the four systems in this matched comparison. Relational geometry and node-wise memory offer a useful compact imitation-policy representation, although observation and capacity differences prevent attributing the result solely to graphs.</p><p>Neither auxiliary JEPA-style prediction nor raw all-stage latent-distance scoring provides a consistent advantage over pure Temporal BC. Published diffusion/flow results and play-pretrained RL show promising routes for coordinated actions and contact-rich assembly.</p>
-<h2>Reference papers and reading guide</h2><p>The list distinguishes the MimicGen task/data source, its related dexterous extension, the robomimic baseline study, and the representation/planning papers.</p><ol>
-<li><a href="https://arxiv.org/abs/2310.17596">MimicGen: A Data Generation System for Scalable Robot Learning using Human Demonstrations</a> — Mandlekar et al., Conference on Robot Learning (CoRL), 2023. Source of generated data, Square D1, and low-dimensional/image BC-RNN results. See policy training details and low-dimensional appendix.</li>
-<li><a href="https://arxiv.org/abs/2410.24185">DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning</a> — ICRA 2025. Related MimicGen-family extension to bimanual dexterous manipulation; not the source of our single-arm Square D1 baseline.</li>
-<li><a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation</a> — Mandlekar et al., CoRL 2021. The robomimic study and baseline implementation lineage; distinct from MimicGen.</li>
-<li><a href="https://arxiv.org/abs/2611.35007">The Content–Geometry Tradeoff in World Models: When JEPA Learns Latent Maps</a> — Ren et al., 2026 technical report. Introduces SVReg and Slow SVReg; motivates our adapted latent prediction objectives. <a href="https://agenticlearning.ai/content-geometry-tradeoff/">Project page</a>.</li>
-<li><a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a> — Chi et al., Robotics: Science and Systems (RSS), 2023. Conditional action diffusion and receding-horizon execution.</li>
-<li><a href="https://www.ias.informatik.tu-darmstadt.de/uploads/Team/NiklasFunk/ActionFlowAppendix.pdf">ActionFlow — supplementary material</a>. Tables I–II distinguish state and image RoboMimic results, including diffusion versus flow matching. The cited 95% result is Square PH, not MimicGen D1.</li>
-<li><a href="https://aneeshers.github.io/live-imitation/">Live Imitation — project site</a>. Combines a diffusion policy with human-gated DAgger to learn from human corrections during robot execution.</li>
-<li><a href="https://arxiv.org/abs/2606.26428">Play2Perfect: What Matters in Dexterous Play Pretraining for Precise Assembly?</a> — Lum et al., 2026. Task-agnostic play pretraining followed by assembly RL; distinct robot and evaluation from Square D1.</li>
-<li><a href="https://www.pi.website/blog/pi0">π0: a general-purpose robot foundation model</a> — Physical Intelligence, 2024. Vision–language–action modeling with flow-based action generation.</li>
-<li><a href="https://arxiv.org/html/2310.04294v1">Graph learning in robotics: a survey</a> — 2023. Broad background on relational learning for robotics.</li>
-<li><a href="https://arxiv.org/abs/2005.04259">VectorNet: Encoding HD Maps and Agent Dynamics from Vectorized Representation</a> — Gao et al., Conference on Computer Vision and Pattern Recognition (CVPR), 2020. Graph-based road and trajectory representations; HD means high-definition.</li>
-<li><a href="https://concept-graphs.github.io/">ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning</a> — Gu et al., ICRA 2024.</li>
-<li><a href="https://arxiv.org/abs/2402.15487">RoboEXP: Action-Conditioned Scene Graph via Interactive Exploration for Robotic Manipulation</a> — Jiang et al., 2024.</li>
-<li><a href="https://arxiv.org/abs/2506.07454">Language-Grounded Hierarchical Planning and Execution with Multi-Robot 3D Scene Graphs</a> — Strader et al., 2025.</li><li><a href="https://arxiv.org/abs/2611.38281">Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions</a> — Houssaini et al., 2026. Play-trained diffusion controller for local dexterous action refinement. <a href="https://dexs0.com/">Project page</a>.</li></ol>
-</body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A CS224W study of graph-based motion forecasting, temporal imitation policies, and latent planning for robotic assembly on MimicGen Square.">
+<meta name="theme-color" content="#153e47">
+<title>Does Graph Learning Help with Robot Manipulation? · CS224W</title>
+<link rel="stylesheet" href="../google-docs/article.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to article</a>
+<header class="hero" id="top">
+<div class="header-inner">
+<p class="eyebrow">CS224W · MACHINE LEARNING WITH GRAPHS · DECEMBER 2026</p>
+<h1>Does Graph Learning Help with Robot Manipulation?</h1>
+<p class="subtitle">Motion forecasting, temporal imitation and latent planning on <a class="reference-term" href="#ref-1" title="Reference 1">MimicGen</a> <a class="citation" href="#ref-1">[1]</a> Square</p>
+<p class="byline">Harish Balasubramaniam, Jinxuan Wu and Austin Bond</p>
+<nav aria-label="Article navigation">
+<a href="#setup">Setup</a><a href="#methods">Architectures</a><a href="#forecasting">Forecasting</a><a href="#results">Policy results</a><a href="#colab">Code &amp; Colab</a><a href="#references">References</a>
+</nav>
+</div>
+</header>
+<main id="main">
+<section id="overview" aria-labelledby="overview-title">
+<h2 id="overview-title">The question behind the experiment</h2>
+<p>A robot assembling a nut and peg must reason about relationships: where its fingers are relative to the nut, whether the nut moves with the hand, and how the nut approaches the peg. Graph neural networks (GNNs) make those relationships explicit. We investigate whether that structure helps both predict motion and complete a manipulation task.</p>
+<p>Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting Does a graph-based policy outperform behavior cloning with a recurrent neural network (<a class="reference-term" href="#ref-3" title="Reference 3">BC-RNN</a> <a class="citation" href="#ref-3">[3]</a>), the baseline used by <a class="reference-term" href="#ref-1" title="Reference 1">MimicGen</a> <a class="citation" href="#ref-1">[1]</a> Does a Joint Embedding Predictive Architecture (<a class="reference-term" href="#ref-4" title="Reference 4">JEPA</a> <a class="citation" href="#ref-4">[4]</a>)-inspired latent predictor with sliced variance regularization (<a class="reference-term" href="#ref-4" title="Reference 4">SVReg</a> <a class="citation" href="#ref-4">[4]</a>) improve action selection on Square D1 Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history.</p>
+<p>The results separate prediction from control. A Temporal GNN achieves the lowest mean forecasting error in every tested data-size/split combination. Across ten training seeds and six sets of 100 Square D1 scenes, Temporal GNN BC averages 65.47% success versus 61.55% for Baseline BC-RNN. Adding SVReg stage scoring yields 63.83%. Graph learning is promising here, while useful latent prediction does not automatically produce better decisions.</p>
+</section>
+<section id="context" aria-labelledby="context-title">
+<h2 id="context-title">Where graphs fit in robotics</h2>
+<p>Graphs can represent robot structure, interacting objects, maps, or teams. A scene graph is a representation; learning messages on it is an additional modeling choice. The robotics survey <a class="citation" href="#ref-10">[10]</a> places our work among these applications.</p>
+<div class="table-scroll" role="region" aria-label="Graph applications in robotics" tabindex="0"><table class="data-table">
+<caption class="sr-only">Graph applications in robotics</caption><thead>
+<tr><th scope="col">Application</th><th scope="col">Graph representation and example</th></tr>
+</thead><tbody>
+<tr>
+<th scope="row">Dynamics and control</th>
+<td>Bodies or robot links exchange geometric context. Our study uses robot–object pose histories for forecasting and action prediction.</td>
+</tr>
+<tr>
+<th scope="row">Autonomous driving</th>
+<td><a class="reference-term" href="#ref-11" title="Reference 11">VectorNet</a> <a class="citation" href="#ref-11">[11]</a> encodes road polylines and agent trajectories, then models their interactions.</td>
+</tr>
+<tr>
+<th scope="row">Semantic mapping</th>
+<td><a class="reference-term" href="#ref-12" title="Reference 12">ConceptGraphs</a> <a class="citation" href="#ref-12">[12]</a> builds open-vocabulary three-dimensional (3D) object graphs from visual observations for planning.</td>
+</tr>
+<tr>
+<th scope="row">Interactive manipulation</th>
+<td><a class="reference-term" href="#ref-13" title="Reference 13">RoboEXP</a> <a class="citation" href="#ref-13">[13]</a> discovers action-conditioned scene relationships through interaction. Our graph assumes object poses are available.</td>
+</tr>
+<tr>
+<th scope="row">Multi-robot planning</th>
+<td>Shared 3D scene graphs connect robot capabilities and object maps to task and motion planning <a class="citation" href="#ref-14">[14]</a>.</td>
+</tr>
+</tbody></table></div>
+<p>Our contribution is at the boundary between dynamics and control: we compare explicit spatial messages, node-wise memory, and latent candidate scoring, and examine where their benefits stop.</p>
+</section>
+<section id="setup" aria-labelledby="setup-title">
+<h2 id="setup-title">Experiment setup: pick, lift, align, insert</h2>
+<p>MimicGen adapts object-centric segments of a small collection of human demonstrations to generate trajectories for new configurations <a class="citation" href="#ref-1">[1]</a>. In Square, a Panda arm grasps a square nut, lifts it, aligns it with a peg, and inserts it. D0 and D1 denote two initialization distributions; D1 changes the starting configurations. These are variations of one task, rather than unseen-task learning.</p>
+<p>The policy study uses 1,000 public Square D1 demonstrations. Control runs at 20 hertz, with at most 400 steps per episode. Each action contains three translation commands, three rotation commands, and one gripper command. Success means the simulator’s official task-success predicate becomes true during the rollout.</p>
+<p>Privileged state is an explicit assumption. We use simulator poses and joint-related observations, rather than images or estimated poses. Baseline BC-RNN receives the end-effector pose, gripper coordinates, and the task’s object-state vector. The graph policy also represents robot links and fixtures explicitly. The inputs overlap, but they are not information-matched. The stage scorer additionally uses simulator geometry and contact heuristics to select a subgoal.</p>
+<figure><img src="../google-docs/assets/policy_graph.png" alt="Figure 1. The 16-node policy graph: robot base, eight links, hand, two fingers, end-effector site, table, nut and peg. Each line represents two directed edges. Kinematic, possible-interaction, assembly-compatibility and support relations are designed connections, not detected contacts. This graph connects robot kinematics to object relations, giving the policy a structured scene representation." loading="lazy" decoding="async"><figcaption>Figure 1. The 16-node policy graph: robot base, eight links, hand, two fingers, end-effector site, table, nut and peg. Each line represents two directed edges. Kinematic, possible-interaction, assembly-compatibility and support relations are designed connections, not detected contacts. This graph connects robot kinematics to object relations, giving the policy a structured scene representation.</figcaption></figure>
+<p>Kinematic edges follow the arm and branch from the hand to the fingers and end effector. Gripper-side nodes connect to the nut and peg; the nut–peg pair carries interaction and assembly-compatibility flags, and the table supports both objects. The graph offers a way to share learned geometric computations across bodies while preserving their identities.</p>
+</section>
+<section id="methods" aria-labelledby="methods-title">
+<h2 id="methods-title">Three model architectures, side by side</h2>
+<p>A long short-term memory (LSTM) network supplies global temporal memory in the baseline. A gated recurrent unit (GRU) supplies node-wise memory in the graph policy. Both output a Gaussian mixture model (GMM), a weighted mixture of action distributions. Training uses negative log-likelihood (NLL), which rewards assigning high probability to demonstrated actions.</p>
+<figure><img src="../google-docs/assets/architectures.png" alt="Figure 2. Three architectures. The first two execute imitation actions. SVReg stage scoring combines the independently trained Temporal GNN BC nominal policy with a separate learned latent predictor. GRU means gated recurrent unit; NLL means negative log-likelihood. Clipping limits the global gradient L2 norm to 10 during the graph-policy and scorer fits." loading="lazy" decoding="async"><figcaption>Figure 2. Three architectures. The first two execute imitation actions. SVReg stage scoring combines the independently trained Temporal GNN BC nominal policy with a separate learned latent predictor. GRU means gated recurrent unit; NLL means negative log-likelihood. Clipping limits the global gradient L2 norm to 10 during the graph-policy and scorer fits.</figcaption></figure>
+<h3>Baseline BC-RNN</h3>
+<p>We use MimicGen’s low-dimensional BC-RNN baseline architecture <span class="citation">[<a href="#ref-1">1</a>, <a href="#ref-3">3</a>]</span>: a two-layer LSTM with 400 hidden units per layer, followed by a five-component GMM over the seven-dimensional action. A vector representation can already learn relationships between the gripper and objects; graph structure must earn its benefit through a useful organization of that information. Our fixed-final, 300-epoch evaluation is a defined comparison protocol, not an exact reproduction of every MimicGen training and reporting choice.</p>
+<h3>Temporal GNN BC</h3>
+<p>The policy applies three spatial message-passing layers at each observation, then a shared GRU separately to every node. This ordering lets each body retain its own recent interaction history. A multilayer perceptron (MLP) is a small feed-forward neural network; we use MLPs to encode nodes, construct messages, and update node features.</p>
+<h4>1. Encode node state and edge geometry</h4>
+<p>Each node starts with 14 values: position (3), a rotation matrix (9), and finger coordinates (2, populated at the end effector). We subtract the robot-base position, then append a learned 16-dimensional type embedding and three role flags. The resulting 33 values map to a 64-dimensional node feature. These channels are learned features, not predefined physical measurements.</p>
+<p>For an edge u → v, the 17-value edge feature eᵤᵥ contains relative displacement (3), Euclidean distance (1), relative rotation RᵥᵀRᵤ (9), and four relation flags. Ordinary MLPs process these geometric inputs; the design does not enforce rotation equivariance.</p>
+<h4>2. Exchange spatial messages</h4><div class="equation" role="group" aria-label="2. Exchange spatial messages"><img src="../google-docs/assets/equation_1.svg" alt="mᵤ→ᵥ⁽ℓ⁾ = MLPmsg⁽ℓ⁾(hᵤ⁽ℓ−1⁾ ∥ hᵥ⁽ℓ−1⁾ ∥ eᵤᵥ)
+âᵥ⁽ℓ⁾ = meanᵤ∈N(v) mᵤ→ᵥ⁽ℓ⁾
+hᵥ⁽ℓ⁾ = hᵥ⁽ℓ−1⁾ + LayerNorm(MLPupd⁽ℓ⁾(hᵥ⁽ℓ−1⁾ ∥ âᵥ⁽ℓ⁾))"></div><p class="equation-notes">Here ℓ = 1, 2, 3; N(v) is the set of incoming neighbors; ∥ means concatenation. Messages and node features have 64 values. LayerNorm normalizes the update. Each layer has its own learned weights, shared across nodes and edges within that layer. Three rounds propagate information up to three graph hops.</p>
+<p>PyTorch Geometric (PyG) batches independent copies of the graph. The following snippet shows the spatial computation; the companion notebook implements mean aggregation with PyG’s MessagePassing interface and checks numerical agreement with the archived implementation.</p>
+<div class="code-block"><div class="code-caption"><span>Spatial messages and mean aggregation</span><span class="language">Python</span></div><pre tabindex="0"><code>topology = Batch.from_data_list([graph] * (batch * time))
+src, dst = topology.edge_index
+<span class="keyword">for</span> message, update <span class="keyword">in</span> zip(messages, updates):
+    msg = message(torch.cat([h[src], h[dst], edge], -<span class="number">1</span>))
+    incoming = pyg_mean(topology.edge_index, msg, len(h))
+    h = h + update(torch.cat([h, incoming], -<span class="number">1</span>))</code></pre></div>
+<h4>3. Keep separate memory for each node</h4><div class="equation" role="group" aria-label="3. Keep separate memory for each node"><img src="../google-docs/assets/equation_2.svg" alt="sᵥ,ₜ = GRU(hᵥ,ₜ⁽³⁾, sᵥ,ₜ₋₁),     hᵥ,ₜ⁽³⁾ and sᵥ,ₜ ∈ ℝ⁶⁴"></div><p class="equation-notes">The GRU weights are shared, but each node has a distinct memory state. This can distinguish a nut being lifted from one remaining stationary. Memory resets at episode boundaries and every ten control steps.</p>
+<div class="code-block"><div class="code-caption"><span>Memory comes before pooling</span><span class="language">Python</span></div><pre tabindex="0"><code>sequence = nodes.permute(<span class="number">0</span>, <span class="number">2</span>, <span class="number">1</span>, <span class="number">3</span>)
+sequence = sequence.reshape(batch * <span class="number">16</span>, time, <span class="number">64</span>)
+sequence, memory = node_gru(sequence, memory)
+sequence = sequence.reshape(batch, <span class="number">16</span>, time, <span class="number">64</span>)
+sequence = sequence.permute(<span class="number">0</span>, <span class="number">2</span>, <span class="number">1</span>, <span class="number">3</span>)
+pooled = torch.cat([sequence[:, :, eef],
+                    sequence[:, :, [nut, peg]].mean(<span class="number">2</span>),
+                    sequence.mean(<span class="number">2</span>)], -<span class="number">1</span>)</code></pre></div>
+<h4>4. Produce a distribution over actions</h4><div class="equation" role="group" aria-label="4. Produce a distribution over actions"><img src="../google-docs/assets/equation_3.svg" alt="rₜ = ReLU(W[sEEF,ₜ ∥ mean(snut,ₜ, speg,ₜ) ∥ meanᵥ(sᵥ,ₜ)] + b)
+π(aₜ | G≤ₜ) = Σₖ₌₁⁵ αₜ,ₖ 𝒩(aₜ; μₜ,ₖ, diag(σₜ,ₖ²))"></div><p class="equation-notes">The three pooled vectors form 192 values, projected to a 128-dimensional readout rₜ. ReLU is the rectified linear unit. Separate linear heads produce mixture weights α, means μ, and scales σ. Softmax normalizes the weights, tanh bounds the means, and softplus plus 10⁻⁴ makes training scales positive. Each action has seven values.</p>
+<p>The policy has 143,995 parameters. We train with action NLL and global gradient clipping at L2 norm 10. During low-noise evaluation, each mixture component uses scale 10⁻⁴, while component selection remains sampled with a fixed random seed.</p>
+<div class="code-block"><div class="code-caption"><span>Clipped imitation update</span><span class="language">Python</span></div><pre tabindex="0"><code>loss = -action_distribution.log_prob(demo_actions).mean()
+optimizer.zero_grad()
+loss.backward()
+torch.nn.utils.clip_grad_norm_(policy.parameters(), <span class="number">10.0</span>)
+optimizer.step()</code></pre></div>
+<h3>SVReg: predicting the future without collapsing the representation</h3>
+<p>A JEPA-style model predicts a future latent rather than reconstructing the full observation. An encoder maps graph history to z; an action-conditioned predictor P forecasts the next latent. Prediction error alone admits an unhelpful solution: every observation maps to the same vector. SVReg discourages that collapse by penalizing projections whose standard deviation falls below a floor <a class="citation" href="#ref-4">[4]</a>.</p>
+<h4>Predict the next latent while preserving spread</h4><div class="equation compact" role="group" aria-label="Predict the next latent while preserving spread"><img src="../google-docs/assets/equation_4.svg" alt="L = LBC + MSE(P(zₜ, aₜ), zₜ₊₁) + Eᵤ[max(0, 1 − std(z · u))²]"></div><p class="equation-notes">MSE means mean squared error. Each u is a random unit direction in latent space; std is standard deviation. We use 256 directions and a 128-dimensional action-conditioned GRU predictor. All three loss weights are one. Gradients reach both encoded branches; there is no exponential-moving-average teacher or stop-gradient target.</p>
+<p>Our scorer is trained jointly with BC, prediction, and variance losses, with clipping at 10. It is then frozen for action scoring. We did not run a separate, large-scale JEPA pretraining phase. The adaptation is inspired by the content–geometry tradeoff studied by Ren and colleagues <a class="citation" href="#ref-4">[4]</a>: a smooth latent map can still lose object information that matters for manipulation.</p>
+<h4>Why split the task into subgoals?</h4>
+<p>Distance to a final insertion state can encourage moving toward the peg before the nut is secured. We instead use demonstration targets for five heuristic subgoals: approach, initial lift/securing, lift clear, alignment, and final goal. The initial-lift target is a proxy, not a certified grasp objective. The encoder and distance rule are shared across stages; only the selected target set changes.</p>
+<p>Targets and normalization come from 80 policy-training demonstrations. At each step we select eight demonstrations whose initial horizontal nut positions are nearest the current nut position. Their target latents are indexed by the active stage and memory phase. The controller considers seven actions: the nominal Temporal GNN BC action plus six neighbors obtained by adding ±0.08 along one translation axis. Rotation and gripper commands stay unchanged.</p>
+<h4>Score a candidate against the active subgoal</h4><div class="equation" role="group" aria-label="Score a candidate against the active subgoal"><img src="../google-docs/assets/equation_5.svg" alt="d(a) = minᵢ∈{1,…,8} meanⱼ [ (ẑₜ₊H,ⱼ(a) − gᵢ,stage,phase+H,ⱼ) / σⱼ ]²
+a* = argminₐ d(a)"></div><p class="equation-notes">The predictor repeatedly applies a held candidate action for H = min(5, 9 − phase). Here g is a demonstration target and σ is the saved latent normalization scale. We execute only the first action, observe, and replan. At phase 9, the controller executes nominal BC to avoid predicting across a memory reset. Distance is not a success probability; this raw score has no separately learned distance head.</p>
+<div class="code-block"><div class="code-caption"><span>Local translation candidates</span><span class="language">Python</span></div><pre tabindex="0"><code>candidates = nominal.repeat(<span class="number">7</span>, <span class="number">1</span>)
+<span class="keyword">for</span> axis <span class="keyword">in</span> range(<span class="number">3</span>):
+    candidates[<span class="number">1</span> + <span class="number">2</span> * axis, axis] += <span class="number">0.08</span>
+    candidates[<span class="number">2</span> + <span class="number">2</span> * axis, axis] -= <span class="number">0.08</span>
+candidates[:, :<span class="number">3</span>] = candidates[:, :<span class="number">3</span>].clamp(-<span class="number">1</span>, <span class="number">1</span>)
+<span class="comment"># Each candidate keeps nominal rotation and gripper values.</span>
+chosen = candidates[latent_distances.argmin()]</code></pre></div>
+<p>The hypothesis is that a stage-appropriate target makes latent distance more relevant to immediate progress. Accurate imitation or one-step prediction does not guarantee that the metric correctly ranks nearby, counterfactual actions during contact.</p>
+</section>
+<section id="forecasting" aria-labelledby="forecasting-title">
+<h2 id="forecasting-title">Experiment 1: Message passing improves action-conditioned motion forecasts</h2>
+<p>We first test prediction separately from policy execution. Four observed state frames and a supplied future action sequence predict end-effector and nut displacement after 1, 5, or 10 steps (0.05, 0.25, or 0.50 seconds). This experiment uses a separate compact four-node forecasting model; its results must not be attributed to the 16-node policy above. The future actions are legitimate conditioning inputs: the question is what happens if that sequence is applied.</p>
+<p>We train on nested subsets of 80, 200, or 800 D0 demonstrations for 40 epochs, choose checkpoints using D0 validation, and evaluate held-out D0 trajectories and 1,000 D1 trajectories. Each configuration has five training seeds. Position normalization is fitted only on the training split.</p>
+<figure><img src="../google-docs/assets/forecast_data_efficiency.png" alt="Figure 3. Recorded forecasting results, reused from the five-seed experiment. Errors are averaged equally over episodes, the end effector and nut, and the three horizons. Points are seed means; bars show one sample standard deviation (SD). D1 is a distribution-shift test. Lower is better." loading="lazy" decoding="async"><figcaption>Figure 3. Recorded forecasting results, reused from the five-seed experiment. Errors are averaged equally over episodes, the end effector and nut, and the three horizons. Points are seed means; bars show one sample standard deviation (SD). D1 is a distribution-shift test. Lower is better.</figcaption></figure>
+<div class="table-scroll" role="region" aria-label="Forecasting position error in centimeters" tabindex="0"><table class="data-table">
+<caption class="sr-only">Forecasting position error in centimeters</caption><thead>
+<tr><th scope="col">Split</th><th scope="col">Predictor</th><th scope="col">80 demos</th><th scope="col">200 demos</th><th scope="col">800 demos</th></tr>
+</thead><tbody>
+<tr>
+<th scope="row">D0</th>
+<td>History MLP</td>
+<td>0.3296 ± 0.0049</td>
+<td>0.2548 ± 0.0051</td>
+<td>0.1984 ± 0.0023</td>
+</tr>
+<tr>
+<th scope="row">D0</th>
+<td>GRU</td>
+<td>0.3243 ± 0.0060</td>
+<td>0.2468 ± 0.0028</td>
+<td>0.1806 ± 0.0018</td>
+</tr>
+<tr>
+<th scope="row">D0</th>
+<td>Temporal GNN</td>
+<td>0.3095 ± 0.0058</td>
+<td>0.2334 ± 0.0033</td>
+<td>0.1677 ± 0.0013</td>
+</tr>
+<tr>
+<th scope="row">D0</th>
+<td>Messages off</td>
+<td>0.3253 ± 0.0015</td>
+<td>0.2505 ± 0.0033</td>
+<td>0.1824 ± 0.0024</td>
+</tr>
+<tr>
+<th scope="row">D1</th>
+<td>History MLP</td>
+<td>2.5218 ± 0.2770</td>
+<td>2.2051 ± 0.1550</td>
+<td>2.6104 ± 0.4003</td>
+</tr>
+<tr>
+<th scope="row">D1</th>
+<td>GRU</td>
+<td>1.7248 ± 0.1803</td>
+<td>1.5360 ± 0.0605</td>
+<td>1.4381 ± 0.0627</td>
+</tr>
+<tr>
+<th scope="row">D1</th>
+<td>Temporal GNN</td>
+<td>1.2005 ± 0.0275</td>
+<td>1.1715 ± 0.0649</td>
+<td>1.1815 ± 0.0377</td>
+</tr>
+<tr>
+<th scope="row">D1</th>
+<td>Messages off</td>
+<td>1.2552 ± 0.0490</td>
+<td>1.1831 ± 0.0524</td>
+<td>1.2094 ± 0.0467</td>
+</tr>
+</tbody></table></div>
+<p class="table-note">Table 1. Mean position error ± sample SD in centimeters. History MLP flattens the four frames; GRU reads the same state sequence as a vector; Messages off retains the graph architecture but zeroes incoming messages. That ablation preserves allocated parameters, although the disabled message parameters no longer affect predictions.</p>
+<p>Temporal GNN has the lowest mean in all six split/data-size comparisons. At 800 demonstrations, its error is 7.1% below GRU on D0 and 17.8% below GRU on D1. Paired 95% intervals support the message-passing improvement for all D0 sizes and D1 at 80 demonstrations. For D1 at 200 and 800, the additional gains over Messages off are only 0.0116 and 0.0279 cm, with intervals spanning zero. The ranking of means is consistent; the incremental message benefit under shift is less certain.</p>
+<p>The architecture comparison has a qualification: the graph encoder receives the proposed actions before spatial and temporal encoding, whereas the vector GRU receives them after encoding its state history. Their difference therefore includes how actions condition the model. The Messages off comparison holds that conditioning design fixed and more directly tests spatial messages. These offline forecasts evaluate recorded action sequences, not arbitrary interventions or guaranteed control performance.</p>
+</section>
+<section id="results" aria-labelledby="results-title">
+<h2 id="results-title">Experiment 2: Impact of GNN and latent planning on Square D1</h2>
+<h3>How we train and evaluate</h3>
+<p>We compare exactly three systems: Baseline BC-RNN, Temporal GNN BC, and SVReg stage scoring. Training seeds are 101–110. Each policy/scorer fit uses 1,000 D1 demonstrations, padded ten-step sequences, batch size 100, Adam at learning rate 0.001, and 300 epochs × 100 updates = 30,000 optimization steps. An epoch denotes this fixed update budget, not a full pass through the dataset. We evaluate the fixed epoch-300 checkpoint.</p>
+<p>Temporal GNN BC and the joint SVReg model use global gradient clipping at 10; Baseline BC-RNN is the original baseline without that added clipping. SVReg stage scoring uses the same clipped Temporal GNN BC checkpoint for nominal actions as the direct policy comparison. Evaluation uses seeded mixture sampling, the official success predicate, and a 400-step limit.</p>
+<div class="table-scroll" role="region" aria-label="Evaluation scene sets" tabindex="0"><table class="data-table">
+<caption class="sr-only">Evaluation scene sets</caption><thead>
+<tr><th scope="col">Scene set</th><th scope="col">Reset scene identifiers</th></tr>
+</thead><tbody>
+<tr>
+<th scope="row">Scene set A</th>
+<td>950000–950099</td>
+</tr>
+<tr>
+<th scope="row">Scene set B</th>
+<td>2700000–2700099</td>
+</tr>
+<tr>
+<th scope="row">Scene set C</th>
+<td>2710000–2710099</td>
+</tr>
+<tr>
+<th scope="row">Scene set D</th>
+<td>2800000–2800099</td>
+</tr>
+<tr>
+<th scope="row">Scene set E</th>
+<td>2810000–2810099</td>
+</tr>
+<tr>
+<th scope="row">Scene set F</th>
+<td>2820000–2820099</td>
+</tr>
+</tbody></table></div>
+<p>All sets use the same Square D1 randomization rules. They are distinct samples, not six difficulty levels. Each model has 6,000 evaluated episodes: 600 unique scenes reused across ten training seeds. Matching initial states support paired comparisons.</p>
+<figure><img src="../google-docs/assets/policy_results.png" alt="Figure 4. Mean success and one sample SD across ten training seeds. The dashed line separates sets A–C from sets D–F; the latter were held out from model selection. These bars describe training-seed spread, not confidence intervals. Different observations, parameter counts, and clipping prevent attributing the baseline-to-graph difference solely to message passing." loading="lazy" decoding="async"><figcaption>Figure 4. Mean success and one sample SD across ten training seeds. The dashed line separates sets A–C from sets D–F; the latter were held out from model selection. These bars describe training-seed spread, not confidence intervals. Different observations, parameter counts, and clipping prevent attributing the baseline-to-graph difference solely to message passing.</figcaption></figure>
+<h3>A: Imitation policies</h3>
+<p>The following statistics summarize ten trained policies per scene set. Success rates and ranges are percentages; SD is in percentage points (pp). The all-six row first averages each training seed across the six sets, then summarizes those ten averages.</p>
+<div class="table-scroll" role="region" aria-label="Imitation policy success by scene set" tabindex="0"><table class="comparison">
+<caption class="sr-only">Imitation policy success by scene set</caption><thead>
+<tr><th scope="col" rowspan="2">Scene set</th><th scope="colgroup" colspan="2">BC-RNN</th><th scope="colgroup" colspan="2" class="model-divider">Temporal GNN BC</th></tr>
+<tr>
+<th scope="col">Mean ± SD (%)</th>
+<th scope="col">Min–max (%)</th>
+<th scope="col" class="model-divider">Mean ± SD (%)</th>
+<th scope="col">Min–max (%)</th>
+</tr>
+</thead><tbody>
+<tr>
+<th scope="row">Scene set A</th>
+<td>59.40 ± 5.30</td>
+<td>48.00–66.00</td>
+<td class="model-divider">67.80 ± 3.68</td>
+<td>59.00–72.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set B</th>
+<td>56.20 ± 3.33</td>
+<td>50.00–61.00</td>
+<td class="model-divider">61.90 ± 5.36</td>
+<td>54.00–69.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set C</th>
+<td>64.60 ± 6.15</td>
+<td>55.00–73.00</td>
+<td class="model-divider">64.30 ± 5.62</td>
+<td>53.00–73.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set D</th>
+<td>64.30 ± 4.83</td>
+<td>56.00–73.00</td>
+<td class="model-divider">66.70 ± 5.31</td>
+<td>59.00–74.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set E</th>
+<td>61.60 ± 6.69</td>
+<td>52.00–70.00</td>
+<td class="model-divider">65.30 ± 7.01</td>
+<td>53.00–74.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set F</th>
+<td>63.20 ± 4.21</td>
+<td>56.00–69.00</td>
+<td class="model-divider">66.80 ± 7.67</td>
+<td>54.00–80.00</td>
+</tr>
+<tr class="aggregate">
+<th scope="row">All sets</th>
+<td>61.55 ± 3.88</td>
+<td>54.33–65.67</td>
+<td class="model-divider">65.47 ± 4.60</td>
+<td>56.17–72.33</td>
+</tr>
+</tbody></table></div>
+<p>Temporal GNN BC leads on five of six set means and by 3.92 pp in the all-six average. On scene sets D–F, the means are 66.27% versus 63.03%, a 3.23 pp gain. Scene set C is an exception: BC-RNN averages 64.60% versus 64.30%. This is a modest observed benefit, not a universal win for every seed or scene set.</p>
+<aside><strong>Interpretation.</strong> Both policies receive substantial information about the gripper and task objects, so a competent recurrent vector baseline can already solve much of the problem. Explicit geometry, parameter sharing, and node-wise memory are plausible contributors to the graph policy’s modest advantage. The graph policy also has different observations, capacity, and clipping, so this experiment does not isolate message passing as the cause. Square involves only one manipulated nut and one target peg; richer assemblies with more interacting objects or articulated contacts may create greater opportunities for relational learning. That is a hypothesis for a broader, matched-input study—not a conclusion from counting designed graph edges.</aside>
+<h3>B: Does latent planning help?</h3>
+<p>We now hold the nominal policy fixed and compare executing Temporal GNN BC directly with reranking its translation candidates using SVReg stage scoring. The table reports the same statistics as the imitation comparison.</p>
+<div class="table-scroll" role="region" aria-label="Latent planning success by scene set" tabindex="0"><table class="comparison">
+<caption class="sr-only">Latent planning success by scene set</caption><thead>
+<tr><th scope="col" rowspan="2">Scene set</th><th scope="colgroup" colspan="2">Temporal GNN BC</th><th scope="colgroup" colspan="2" class="model-divider">SVReg stage scoring</th></tr>
+<tr>
+<th scope="col">Mean ± SD (%)</th>
+<th scope="col">Min–max (%)</th>
+<th scope="col" class="model-divider">Mean ± SD (%)</th>
+<th scope="col">Min–max (%)</th>
+</tr>
+</thead><tbody>
+<tr>
+<th scope="row">Scene set A</th>
+<td>67.80 ± 3.68</td>
+<td>59.00–72.00</td>
+<td class="model-divider">66.90 ± 5.43</td>
+<td>58.00–74.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set B</th>
+<td>61.90 ± 5.36</td>
+<td>54.00–69.00</td>
+<td class="model-divider">60.90 ± 3.70</td>
+<td>56.00–67.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set C</th>
+<td>64.30 ± 5.62</td>
+<td>53.00–73.00</td>
+<td class="model-divider">65.60 ± 6.08</td>
+<td>57.00–73.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set D</th>
+<td>66.70 ± 5.31</td>
+<td>59.00–74.00</td>
+<td class="model-divider">65.10 ± 6.71</td>
+<td>56.00–80.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set E</th>
+<td>65.30 ± 7.01</td>
+<td>53.00–74.00</td>
+<td class="model-divider">61.80 ± 9.19</td>
+<td>48.00–74.00</td>
+</tr>
+<tr>
+<th scope="row">Scene set F</th>
+<td>66.80 ± 7.67</td>
+<td>54.00–80.00</td>
+<td class="model-divider">62.70 ± 5.54</td>
+<td>53.00–71.00</td>
+</tr>
+<tr class="aggregate">
+<th scope="row">All sets</th>
+<td>65.47 ± 4.60</td>
+<td>56.17–72.33</td>
+<td class="model-divider">63.83 ± 4.76</td>
+<td>56.83–71.00</td>
+</tr>
+</tbody></table></div>
+<p>SVReg stage scoring averages 63.83% across all sets, 1.63 pp below Temporal GNN BC. It leads on scene set C by 1.30 pp, but trails on all three sets held out from model selection. Across sets D–F, it averages 63.20% versus 66.27%, a 3.07 pp decrease. Over all 6,000 paired episodes, scoring rescues 705 BC failures but reverses 803 BC successes: 98 fewer successes overall.</p>
+<aside><strong>Interpretation.</strong> The scorer sometimes finds useful corrections, but its gains vary across seeds and do not outweigh its regressions in this study. A variance floor prevents collapse without ensuring that latent distance captures grasp security, orientation, or contact-sensitive progress. Broader and more diverse JEPA-style pretraining is a plausible next experiment, especially with recovery and contact transitions; it was not tested here. Improving target selection, prediction calibration, and counterfactual action ranking may matter as much as adding data.</aside>
+</section>
+<section id="future" aria-labelledby="future-title">
+<h2 id="future-title">Future work: Which modern approaches are relevant for Square D1?</h2>
+<p>Square D1 is parallel-gripper assembly. These four research directions address different limits; their published benchmarks do not establish superiority under our exact protocol.</p>
+<div class="table-scroll" role="region" aria-label="Research directions for Square D1" tabindex="0"><table class="data-table">
+<caption class="sr-only">Research directions for Square D1</caption><thead>
+<tr><th scope="col">Approach</th><th scope="col">Why it is relevant</th><th scope="col">What remains to test</th></tr>
+</thead><tbody>
+<tr>
+<th scope="row">Diffusion and flow action chunks</th>
+<td>Model coordinated, multimodal action sequences from demonstrations <span class="citation">[<a href="#ref-5">5</a>, <a href="#ref-6">6</a>]</span>.</td>
+<td>Run a matched D1 protocol; results on <a class="reference-term" href="#ref-3" title="Reference 3">robomimic</a> <a class="citation" href="#ref-3">[3]</a> Square are not interchangeable with MimicGen D1.</td>
+</tr>
+<tr>
+<th scope="row">Geometry-aware and equivariant policies</th>
+<td>Build transformation consistency into geometric computation <a class="citation" href="#ref-6">[6]</a>.</td>
+<td>Our encoder already uses relative geometry. Explicit equivariance must add value beyond those inputs.</td>
+</tr>
+<tr>
+<th scope="row">Play pretraining and reinforcement learning (RL)</th>
+<td>Learn reusable manipulation behavior, then practice precise contact and recovery <a class="citation" href="#ref-8">[8]</a>.</td>
+<td>Transfer to this robot and task with an appropriate interaction budget.</td>
+</tr>
+<tr>
+<th scope="row">Pretrained vision–language–action models</th>
+<td>Transfer visual and instruction-conditioned skills across tasks <a class="citation" href="#ref-9">[9]</a>.</td>
+<td>Measure whether broader pretraining helps this privileged-state insertion task.</td>
+</tr>
+</tbody></table></div>
+<p>For graph learning, the next decisive experiment is a matched-input ablation across richer contact configurations, combined with data that includes failed grasps and recovery. Demonstration diversity and a suitable planning metric should be tested independently.</p>
+</section>
+<section id="colab" aria-labelledby="colab-title">
+<h2 id="colab-title">Code and Colab</h2>
+<p>The squared1-eval repository contains the policy, scorer, and simulator reproduction workflow: <a href="https://github.com/harishbalasub/squared1-eval">github.com/harishbalasub/squared1-eval</a>. The separate forecasting workflow is in <a href="https://github.com/Quinten-Wu504/RobotDynamics-CS224W-Stanford">github.com/Quinten-Wu504/RobotDynamics-CS224W-Stanford</a>.</p>
+<p>The companion notebook includes a real recorded pose/action excerpt, documented PyG batching and mean aggregation, the node-wise GRU and GMM head, clipped BC and SVReg updates, candidate scoring, and regenerated result tables and plots. Teaching models are newly initialized; the reported experiment results come from embedded per-seed records. Full simulator training and evaluation use the linked repository environments and checkpoints.</p>
+<div class="actions"><a class="button primary" href="https://colab.research.google.com/github/harishbalasub/squared1-eval/blob/main/publication/colab/Graph_JEPA_MimicGen.ipynb">Open the companion Colab <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/harishbalasub/squared1-eval">View source on GitHub <span aria-hidden="true">↗</span></a></div>
+</section>
+<section id="conclusion" aria-labelledby="conclusion-title">
+<h2 id="conclusion-title">Conclusion</h2>
+<p>Temporal scene graphs provide a practical way to combine relational geometry with memory for robot assembly. Their lowest mean forecasting errors and modest imitation-policy advantage make graph learning a useful direction to pursue. The stronger lesson is that prediction, imitation, and action ranking require separate evidence: SVReg stage scoring did not consistently improve the policy it was meant to assist.</p>
+<p>Contact-rich assembly remains a promising setting for graph learning, particularly as tasks add interacting parts, articulated structures, and recovery behavior. Our results motivate richer data and better-controlled comparisons, while keeping the encouraging empirical finding in view: a compact geometry-aware temporal graph policy is competitive and, on average, improves on the chosen recurrent baseline.</p>
+</section>
+<section id="references" aria-labelledby="references-title">
+<h2 id="references-title">References</h2>
+<p class="reference" id="ref-1">[1] MimicGen: A Data Generation System for Scalable Robot Learning using Human Demonstrations. Mandlekar et al., Conference on Robot Learning, 2023. Task, dataset and baseline. <a href="https://arxiv.org/abs/2310.17596">Source ↗</a></p>
+<p class="reference" id="ref-2">[2] DexMimicGen: Automated Data Generation for Bimanual Dexterous Manipulation via Imitation Learning. Jiang et al., IEEE International Conference on Robotics and Automation, 2025. Related bimanual extension. <a href="https://arxiv.org/abs/2410.24185">Source ↗</a></p>
+<p class="reference" id="ref-3">[3] What Matters in Learning from Offline Human Demonstrations for Robot Manipulation. Mandlekar et al., Conference on Robot Learning, 2021. robomimic baseline lineage. <a href="https://arxiv.org/abs/2108.03298">Source ↗</a></p>
+<p class="reference" id="ref-4">[4] The Content–Geometry Tradeoff in World Models: When JEPA Learns Latent Maps. Ren et al., technical report, 2026. SVReg and the distinction between latent geometry and retained content. <a href="https://arxiv.org/abs/2611.35007">Source ↗</a></p>
+<p class="reference" id="ref-5">[5] Diffusion Policy: Visuomotor Policy Learning via Action Diffusion. Chi et al., Robotics: Science and Systems, 2023. <a href="https://diffusion-policy.cs.columbia.edu/">Source ↗</a></p>
+<p class="reference" id="ref-6">[6] ActionFlow supplementary material. Flow matching and state/image robot-policy comparisons. <a href="https://www.ias.informatik.tu-darmstadt.de/uploads/Team/NiklasFunk/ActionFlowAppendix.pdf">Source ↗</a></p>
+<p class="reference" id="ref-7">[7] Live Imitation: Robot Learning in Minutes. Related work on learning from human corrections during execution. <a href="https://aneeshers.github.io/live-imitation/">Source ↗</a></p>
+<p class="reference" id="ref-8">[8] Play2Perfect: What Matters in Dexterous Play Pretraining for Precise Assembly?. Lum et al., 2026. Play pretraining and task-specific reinforcement learning. <a href="https://arxiv.org/abs/2606.26428">Source ↗</a></p>
+<p class="reference" id="ref-9">[9] π0: Our First Generalist Policy. Physical Intelligence, 2024. Vision–language–action modeling. <a href="https://www.pi.website/blog/pi0">Source ↗</a></p>
+<p class="reference" id="ref-10">[10] Graph learning in robotics: a survey. Pistilli and Averta, 2023. <a href="https://arxiv.org/abs/2310.04294">Source ↗</a></p>
+<p class="reference" id="ref-11">[11] VectorNet: Encoding HD Maps and Agent Dynamics from Vectorized Representation. Gao et al., Conference on Computer Vision and Pattern Recognition, 2020. HD means high-definition. <a href="https://arxiv.org/abs/2005.04259">Source ↗</a></p>
+<p class="reference" id="ref-12">[12] ConceptGraphs: Open-Vocabulary 3D Scene Graphs for Perception and Planning. Gu et al., IEEE International Conference on Robotics and Automation, 2024. <a href="https://concept-graphs.github.io/">Source ↗</a></p>
+<p class="reference" id="ref-13">[13] RoboEXP: Action-Conditioned Scene Graph via Interactive Exploration for Robotic Manipulation. Jiang et al., 2024. <a href="https://arxiv.org/abs/2402.15487">Source ↗</a></p>
+<p class="reference" id="ref-14">[14] Language-Grounded Hierarchical Planning and Execution with Multi-Robot 3D Scene Graphs. Strader et al., 2025. <a href="https://arxiv.org/abs/2506.07454">Source ↗</a></p>
+<p class="reference" id="ref-15">[15] Dex-S0: A Hand-Object Interaction Controller to Map Coarse Behaviors into Fine-Grained Actions. Houssaini et al., 2026. Related work on local dexterous control. <a href="https://arxiv.org/abs/2611.38281">Source ↗</a></p>
+</section></main><footer><p>CS224W · Stanford University · December 2026</p><a href="#top">Back to top ↑</a></footer></body></html>

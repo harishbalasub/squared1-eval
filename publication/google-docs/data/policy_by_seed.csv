@@ -1,0 +1,181 @@
+pool,scene_start,training_seed,model,model_label,success_pct,episodes
+earlier,950000,101,bcrnn,Baseline BC-RNN,64,100
+earlier,950000,101,temporal,Temporal GNN BC,67,100
+earlier,950000,101,svreg,SVReg stage scoring,73,100
+earlier,950000,102,bcrnn,Baseline BC-RNN,58,100
+earlier,950000,102,temporal,Temporal GNN BC,70,100
+earlier,950000,102,svreg,SVReg stage scoring,74,100
+earlier,950000,103,bcrnn,Baseline BC-RNN,66,100
+earlier,950000,103,temporal,Temporal GNN BC,67,100
+earlier,950000,103,svreg,SVReg stage scoring,68,100
+earlier,950000,104,bcrnn,Baseline BC-RNN,55,100
+earlier,950000,104,temporal,Temporal GNN BC,72,100
+earlier,950000,104,svreg,SVReg stage scoring,58,100
+earlier,950000,105,bcrnn,Baseline BC-RNN,59,100
+earlier,950000,105,temporal,Temporal GNN BC,72,100
+earlier,950000,105,svreg,SVReg stage scoring,70,100
+earlier,950000,106,bcrnn,Baseline BC-RNN,58,100
+earlier,950000,106,temporal,Temporal GNN BC,69,100
+earlier,950000,106,svreg,SVReg stage scoring,71,100
+earlier,950000,107,bcrnn,Baseline BC-RNN,63,100
+earlier,950000,107,temporal,Temporal GNN BC,67,100
+earlier,950000,107,svreg,SVReg stage scoring,66,100
+earlier,950000,108,bcrnn,Baseline BC-RNN,64,100
+earlier,950000,108,temporal,Temporal GNN BC,68,100
+earlier,950000,108,svreg,SVReg stage scoring,65,100
+earlier,950000,109,bcrnn,Baseline BC-RNN,48,100
+earlier,950000,109,temporal,Temporal GNN BC,59,100
+earlier,950000,109,svreg,SVReg stage scoring,59,100
+earlier,950000,110,bcrnn,Baseline BC-RNN,59,100
+earlier,950000,110,temporal,Temporal GNN BC,67,100
+earlier,950000,110,svreg,SVReg stage scoring,65,100
+development,2700000,101,bcrnn,Baseline BC-RNN,55,100
+development,2700000,101,temporal,Temporal GNN BC,61,100
+development,2700000,101,svreg,SVReg stage scoring,56,100
+development,2700000,102,bcrnn,Baseline BC-RNN,56,100
+development,2700000,102,temporal,Temporal GNN BC,57,100
+development,2700000,102,svreg,SVReg stage scoring,58,100
+development,2700000,103,bcrnn,Baseline BC-RNN,60,100
+development,2700000,103,temporal,Temporal GNN BC,54,100
+development,2700000,103,svreg,SVReg stage scoring,56,100
+development,2700000,104,bcrnn,Baseline BC-RNN,57,100
+development,2700000,104,temporal,Temporal GNN BC,63,100
+development,2700000,104,svreg,SVReg stage scoring,59,100
+development,2700000,105,bcrnn,Baseline BC-RNN,61,100
+development,2700000,105,temporal,Temporal GNN BC,62,100
+development,2700000,105,svreg,SVReg stage scoring,62,100
+development,2700000,106,bcrnn,Baseline BC-RNN,53,100
+development,2700000,106,temporal,Temporal GNN BC,69,100
+development,2700000,106,svreg,SVReg stage scoring,67,100
+development,2700000,107,bcrnn,Baseline BC-RNN,54,100
+development,2700000,107,temporal,Temporal GNN BC,69,100
+development,2700000,107,svreg,SVReg stage scoring,64,100
+development,2700000,108,bcrnn,Baseline BC-RNN,58,100
+development,2700000,108,temporal,Temporal GNN BC,57,100
+development,2700000,108,svreg,SVReg stage scoring,64,100
+development,2700000,109,bcrnn,Baseline BC-RNN,50,100
+development,2700000,109,temporal,Temporal GNN BC,59,100
+development,2700000,109,svreg,SVReg stage scoring,60,100
+development,2700000,110,bcrnn,Baseline BC-RNN,58,100
+development,2700000,110,temporal,Temporal GNN BC,68,100
+development,2700000,110,svreg,SVReg stage scoring,63,100
+final,2710000,101,bcrnn,Baseline BC-RNN,63,100
+final,2710000,101,temporal,Temporal GNN BC,73,100
+final,2710000,101,svreg,SVReg stage scoring,73,100
+final,2710000,102,bcrnn,Baseline BC-RNN,68,100
+final,2710000,102,temporal,Temporal GNN BC,64,100
+final,2710000,102,svreg,SVReg stage scoring,72,100
+final,2710000,103,bcrnn,Baseline BC-RNN,72,100
+final,2710000,103,temporal,Temporal GNN BC,60,100
+final,2710000,103,svreg,SVReg stage scoring,64,100
+final,2710000,104,bcrnn,Baseline BC-RNN,62,100
+final,2710000,104,temporal,Temporal GNN BC,67,100
+final,2710000,104,svreg,SVReg stage scoring,61,100
+final,2710000,105,bcrnn,Baseline BC-RNN,73,100
+final,2710000,105,temporal,Temporal GNN BC,66,100
+final,2710000,105,svreg,SVReg stage scoring,70,100
+final,2710000,106,bcrnn,Baseline BC-RNN,60,100
+final,2710000,106,temporal,Temporal GNN BC,68,100
+final,2710000,106,svreg,SVReg stage scoring,73,100
+final,2710000,107,bcrnn,Baseline BC-RNN,68,100
+final,2710000,107,temporal,Temporal GNN BC,62,100
+final,2710000,107,svreg,SVReg stage scoring,61,100
+final,2710000,108,bcrnn,Baseline BC-RNN,68,100
+final,2710000,108,temporal,Temporal GNN BC,69,100
+final,2710000,108,svreg,SVReg stage scoring,66,100
+final,2710000,109,bcrnn,Baseline BC-RNN,55,100
+final,2710000,109,temporal,Temporal GNN BC,53,100
+final,2710000,109,svreg,SVReg stage scoring,57,100
+final,2710000,110,bcrnn,Baseline BC-RNN,57,100
+final,2710000,110,temporal,Temporal GNN BC,61,100
+final,2710000,110,svreg,SVReg stage scoring,59,100
+new1,2800000,101,bcrnn,Baseline BC-RNN,70,100
+new1,2800000,101,temporal,Temporal GNN BC,64,100
+new1,2800000,101,svreg,SVReg stage scoring,65,100
+new1,2800000,102,bcrnn,Baseline BC-RNN,63,100
+new1,2800000,102,temporal,Temporal GNN BC,72,100
+new1,2800000,102,svreg,SVReg stage scoring,63,100
+new1,2800000,103,bcrnn,Baseline BC-RNN,73,100
+new1,2800000,103,temporal,Temporal GNN BC,64,100
+new1,2800000,103,svreg,SVReg stage scoring,62,100
+new1,2800000,104,bcrnn,Baseline BC-RNN,64,100
+new1,2800000,104,temporal,Temporal GNN BC,74,100
+new1,2800000,104,svreg,SVReg stage scoring,62,100
+new1,2800000,105,bcrnn,Baseline BC-RNN,61,100
+new1,2800000,105,temporal,Temporal GNN BC,66,100
+new1,2800000,105,svreg,SVReg stage scoring,80,100
+new1,2800000,106,bcrnn,Baseline BC-RNN,63,100
+new1,2800000,106,temporal,Temporal GNN BC,74,100
+new1,2800000,106,svreg,SVReg stage scoring,73,100
+new1,2800000,107,bcrnn,Baseline BC-RNN,65,100
+new1,2800000,107,temporal,Temporal GNN BC,64,100
+new1,2800000,107,svreg,SVReg stage scoring,62,100
+new1,2800000,108,bcrnn,Baseline BC-RNN,67,100
+new1,2800000,108,temporal,Temporal GNN BC,69,100
+new1,2800000,108,svreg,SVReg stage scoring,65,100
+new1,2800000,109,bcrnn,Baseline BC-RNN,61,100
+new1,2800000,109,temporal,Temporal GNN BC,59,100
+new1,2800000,109,svreg,SVReg stage scoring,63,100
+new1,2800000,110,bcrnn,Baseline BC-RNN,56,100
+new1,2800000,110,temporal,Temporal GNN BC,61,100
+new1,2800000,110,svreg,SVReg stage scoring,56,100
+new2,2810000,101,bcrnn,Baseline BC-RNN,63,100
+new2,2810000,101,temporal,Temporal GNN BC,61,100
+new2,2810000,101,svreg,SVReg stage scoring,67,100
+new2,2810000,102,bcrnn,Baseline BC-RNN,63,100
+new2,2810000,102,temporal,Temporal GNN BC,67,100
+new2,2810000,102,svreg,SVReg stage scoring,74,100
+new2,2810000,103,bcrnn,Baseline BC-RNN,58,100
+new2,2810000,103,temporal,Temporal GNN BC,57,100
+new2,2810000,103,svreg,SVReg stage scoring,50,100
+new2,2810000,104,bcrnn,Baseline BC-RNN,52,100
+new2,2810000,104,temporal,Temporal GNN BC,70,100
+new2,2810000,104,svreg,SVReg stage scoring,48,100
+new2,2810000,105,bcrnn,Baseline BC-RNN,67,100
+new2,2810000,105,temporal,Temporal GNN BC,65,100
+new2,2810000,105,svreg,SVReg stage scoring,63,100
+new2,2810000,106,bcrnn,Baseline BC-RNN,70,100
+new2,2810000,106,temporal,Temporal GNN BC,74,100
+new2,2810000,106,svreg,SVReg stage scoring,73,100
+new2,2810000,107,bcrnn,Baseline BC-RNN,68,100
+new2,2810000,107,temporal,Temporal GNN BC,71,100
+new2,2810000,107,svreg,SVReg stage scoring,64,100
+new2,2810000,108,bcrnn,Baseline BC-RNN,67,100
+new2,2810000,108,temporal,Temporal GNN BC,73,100
+new2,2810000,108,svreg,SVReg stage scoring,68,100
+new2,2810000,109,bcrnn,Baseline BC-RNN,56,100
+new2,2810000,109,temporal,Temporal GNN BC,53,100
+new2,2810000,109,svreg,SVReg stage scoring,57,100
+new2,2810000,110,bcrnn,Baseline BC-RNN,52,100
+new2,2810000,110,temporal,Temporal GNN BC,62,100
+new2,2810000,110,svreg,SVReg stage scoring,54,100
+new3,2820000,101,bcrnn,Baseline BC-RNN,64,100
+new3,2820000,101,temporal,Temporal GNN BC,66,100
+new3,2820000,101,svreg,SVReg stage scoring,63,100
+new3,2820000,102,bcrnn,Baseline BC-RNN,63,100
+new3,2820000,102,temporal,Temporal GNN BC,69,100
+new3,2820000,102,svreg,SVReg stage scoring,63,100
+new3,2820000,103,bcrnn,Baseline BC-RNN,65,100
+new3,2820000,103,temporal,Temporal GNN BC,60,100
+new3,2820000,103,svreg,SVReg stage scoring,67,100
+new3,2820000,104,bcrnn,Baseline BC-RNN,60,100
+new3,2820000,104,temporal,Temporal GNN BC,71,100
+new3,2820000,104,svreg,SVReg stage scoring,53,100
+new3,2820000,105,bcrnn,Baseline BC-RNN,68,100
+new3,2820000,105,temporal,Temporal GNN BC,72,100
+new3,2820000,105,svreg,SVReg stage scoring,71,100
+new3,2820000,106,bcrnn,Baseline BC-RNN,59,100
+new3,2820000,106,temporal,Temporal GNN BC,80,100
+new3,2820000,106,svreg,SVReg stage scoring,69,100
+new3,2820000,107,bcrnn,Baseline BC-RNN,67,100
+new3,2820000,107,temporal,Temporal GNN BC,73,100
+new3,2820000,107,svreg,SVReg stage scoring,63,100
+new3,2820000,108,bcrnn,Baseline BC-RNN,69,100
+new3,2820000,108,temporal,Temporal GNN BC,62,100
+new3,2820000,108,svreg,SVReg stage scoring,63,100
+new3,2820000,109,bcrnn,Baseline BC-RNN,56,100
+new3,2820000,109,temporal,Temporal GNN BC,54,100
+new3,2820000,109,svreg,SVReg stage scoring,57,100
+new3,2820000,110,bcrnn,Baseline BC-RNN,61,100
+new3,2820000,110,temporal,Temporal GNN BC,61,100
+new3,2820000,110,svreg,SVReg stage scoring,58,100

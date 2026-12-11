@@ -1,0 +1,5 @@
+Approach,Why it is relevant,What remains to test
+Diffusion and flow action chunks,"Model coordinated, multimodal action sequences from demonstrations [5, 6].",Run a matched D1 protocol; results on robomimic Square are not interchangeable with MimicGen D1.
+Geometry-aware and equivariant policies,Build transformation consistency into geometric computation [6].,Our encoder already uses relative geometry. Explicit equivariance must add value beyond those inputs.
+Play pretraining and reinforcement learning (RL),"Learn reusable manipulation behavior, then practice precise contact and recovery [8].",Transfer to this robot and task with an appropriate interaction budget.
+Pretrained vision–language–action models,Transfer visual and instruction-conditioned skills across tasks [9].,Measure whether broader pretraining helps this privileged-state insertion task.
