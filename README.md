@@ -8,6 +8,8 @@ A focused Square D1 replication repository for **three systems**:
 
 No retired graph/global-LSTM models, Slow SVReg, SADL, learned value heads, MRGIN, experiment queues or remote-host automation are included. The nongraph baseline legitimately still uses an LSTM.
 
+For model explanations, tensor shapes, and a guided workflow, read the [User Guide](docs/USER_GUIDE.md).
+
 ## Layout
 
 - `squared1/`: training, graph preprocessing, fixed-checkpoint evaluation, target-bank construction and raw planner.
