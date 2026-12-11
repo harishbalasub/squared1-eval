@@ -22,7 +22,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting Does a graph-based policy outperform behavior cloning with a recurrent neural network (BC-RNN), the baseline used by MimicGen Does a Joint Embedding Predictive Architecture (JEPA)-inspired latent predictor with sliced variance regularization (SVReg) improve action selection on Square D1 Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history."
+    "text": "Our study asks three questions. Does graph message passing improve action-conditioned motion forecasting? Does a graph-based policy outperform behavior cloning with a recurrent neural network (BC-RNN), the baseline used by MimicGen? Does a Joint Embedding Predictive Architecture (JEPA)-inspired latent predictor with sliced variance regularization (SVReg) improve action selection on Square D1? Behavior cloning (BC) means learning to imitate demonstration actions; a latent is a learned feature vector that summarizes an observation or history."
   },
   {
     "kind": "paragraph",
@@ -84,7 +84,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "MimicGen adapts object-centric segments of a small collection of human demonstrations to generate trajectories for new configurations [1]. In Square, a Panda arm grasps a square nut, lifts it, aligns it with a peg, and inserts it. D0 and D1 denote two initialization distributions; D1 changes the starting configurations. These are variations of one task, rather than unseen-task learning."
+    "text": "MimicGen adapts object-centric segments of a small collection of human demonstrations to generate trajectories for new configurations [1]; DexMimicGen [2] extends the same idea to bimanual dexterous manipulation. In Square, a Panda arm grasps a square nut, lifts it, aligns it with a peg, and inserts it. D0 and D1 denote two initialization distributions; D1 changes the starting configurations. These are variations of one task, rather than unseen-task learning."
   },
   {
     "kind": "paragraph",
@@ -460,7 +460,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "The following statistics summarize ten trained policies per scene set. Success rates and ranges are percentages; SD is in percentage points (pp). The all-six row first averages each training seed across the six sets, then summarizes those ten averages."
+    "text": "The following statistics summarize ten trained policies per scene set. Success rates and ranges are percentages; SD is in percentage points (pp). The all-six row first averages each training seed across the six sets, then summarizes those ten averages. Paired intervals compare models seed by seed: each seed’s difference is averaged over the relevant scene sets, and a t-interval is taken over the ten differences, so training seeds rather than individual episodes are the unit of replication."
   },
   {
     "kind": "table",
@@ -532,7 +532,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "Temporal GNN BC leads on five of six set means and by 3.92 pp in the all-six average. On scene sets D–F, the means are 66.27% versus 63.03%, a 3.23 pp gain. Scene set C is an exception: BC-RNN averages 64.60% versus 64.30%. This is a modest observed benefit, not a universal win for every seed or scene set."
+    "text": "Temporal GNN BC leads on five of six set means and by 3.92 pp in the all-six average (paired 95% interval +0.33 to +7.50 pp; 9 of 10 seeds favor the graph policy). On scene sets D–F, which were held out from model selection, the means are 66.27% versus 63.03%, a 3.23 pp gain whose interval spans zero (−1.04 to +7.50 pp; 7 of 10 seeds). Scene set C is an exception: BC-RNN averages 64.60% versus 64.30%. This is a modest observed benefit, clearest on the sets used during model selection, not a universal win for every seed or scene set."
   },
   {
     "kind": "panel",
@@ -620,7 +620,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "SVReg stage scoring averages 63.83% across all sets, 1.63 pp below Temporal GNN BC. It leads on scene set C by 1.30 pp, but trails on all three sets held out from model selection. Across sets D–F, it averages 63.20% versus 66.27%, a 3.07 pp decrease. Over all 6,000 paired episodes, scoring rescues 705 BC failures but reverses 803 BC successes: 98 fewer successes overall."
+    "text": "SVReg stage scoring averages 63.83% across all sets, 1.63 pp below Temporal GNN BC. It leads on scene set C by 1.30 pp, but trails on all three sets held out from model selection. Across sets D–F, it averages 63.20% versus 66.27%, a 3.07 pp decrease. Over all 6,000 paired episodes, scoring rescues 705 BC failures but reverses 803 BC successes: 98 fewer successes overall. Paired by seed, the difference is −1.63 pp (95% interval −4.89 to +1.63; 5 of 10 seeds favor scoring), and −3.07 pp on sets D–F (−7.44 to +1.31)."
   },
   {
     "kind": "panel",
@@ -675,7 +675,7 @@
   },
   {
     "kind": "paragraph",
-    "text": "For graph learning, the next decisive experiment is a matched-input ablation across richer contact configurations, combined with data that includes failed grasps and recovery. Demonstration diversity and a suitable planning metric should be tested independently."
+    "text": "For graph learning, the next decisive experiment is a matched-input ablation across richer contact configurations, combined with data that includes failed grasps and recovery. Learning from human corrections during execution, as in Live Imitation [7], and local hand–object controllers such as Dex-S0 [15] target exactly the recovery and fine-contact behavior our demonstrations rarely contain. Demonstration diversity and a suitable planning metric should be tested independently."
   },
   {
     "kind": "heading",
